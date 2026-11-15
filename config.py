@@ -1,0 +1,82 @@
+"""All tunable settings in one place.
+
+Values here are configuration defaults from SPEC.md, not measured facts.
+Secrets (API keys, tokens) come only from environment variables; `.env` is
+loaded by python-dotenv inside `Settings.from_env()` and never printed.
+"""
+import os
+from dataclasses import dataclass, field
+
+
+def _bool(v: str | None, default: bool = False) -> bool:
+    if v is None or v == "":
+        return default
+    return v.strip().lower() in ("1", "true", "yes", "on")
+
+
+def _list(v: str | None) -> list[str]:
+    return [x.strip() for x in (v or "").split(",") if x.strip()]
+
+
+@dataclass
+class Settings:
+    # --- provider secrets (empty = provider not configured) ---
+    groq_api_key: str = ""
+    gemini_api_key: str = ""
+    groq_model: str = "llama-3.1-8b-instant"
+    gemini_model: str = "gemini-2.5-flash"
+
+    # --- gateway access ---
+    gateway_api_key: str = ""
+    chaos_token: str = ""
+
+    # --- routing ---
+    provider_order: list[str] = field(default_factory=lambda: ["groq", "gemini", "mock"])
+    connect_timeout_s: float = 2.0
+    read_timeout_s: float = 10.0
+    retries_per_provider: int = 1  # one retry on timeout / 5xx
+    backoff_base_s: float = 0.2  # first retry waits ~base * 2**0 + jitter
+
+    # --- circuit breaker ---
+    breaker_window: int = 10
+    breaker_min_samples: int = 5
+    breaker_failure_ratio: float = 0.5
+    breaker_open_s: float = 30.0
+    breaker_half_open_probes: int = 3
+
+    # --- shared state ---
+    redis_url: str = "redis://localhost:6379"
+    redis_timeout_s: float = 0.25
+
+    # --- public demo safety ---
+    demo_use_real_providers: bool = False
+    allowed_origins: list[str] = field(default_factory=lambda: ["http://localhost:5173"])
+    rate_limit_per_min: int = 30
+    daily_cap: int = 500
+    max_input_chars: int = 4000
+    max_output_tokens: int = 256
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        # Load .env into os.environ (does not override real env vars).
+        from dotenv import load_dotenv
+
+        load_dotenv()
+        e = os.environ.get
+        s = cls()
+        s.groq_api_key = e("GROQ_API_KEY", "")
+        s.gemini_api_key = e("GEMINI_API_KEY", "")
+        s.groq_model = e("GROQ_MODEL", s.groq_model)
+        s.gemini_model = e("GEMINI_MODEL", s.gemini_model)
+        s.gateway_api_key = e("GATEWAY_API_KEY", "")
+        s.chaos_token = e("CHAOS_TOKEN", "")
+        s.provider_order = _list(e("PROVIDER_ORDER")) or s.provider_order
+        s.redis_url = e("REDIS_URL", s.redis_url)
+        s.demo_use_real_providers = _bool(e("DEMO_USE_REAL_PROVIDERS"))
+        s.allowed_origins = _list(e("ALLOWED_ORIGINS")) or s.allowed_origins
+        s.rate_limit_per_min = int(e("RATE_LIMIT_PER_MIN", s.rate_limit_per_min))
+        s.daily_cap = int(e("DAILY_CAP", s.daily_cap))
+        s.max_input_chars = int(e("MAX_INPUT_CHARS", s.max_input_chars))
+        s.max_output_tokens = int(e("MAX_OUTPUT_TOKENS", s.max_output_tokens))
+        s.breaker_open_s = float(e("BREAKER_OPEN_S", s.breaker_open_s))
+        return s
