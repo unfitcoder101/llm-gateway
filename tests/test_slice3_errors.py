@@ -7,7 +7,9 @@ from fastapi.testclient import TestClient
 
 from core.errors import (AUTH, BAD_REQUEST, RATE_LIMITED, SERVER_ERROR, TIMEOUT,
                          ProviderError, classify_status, parse_retry_after)
-from core.failover import Cooldowns, route
+from core.breaker import Breaker
+from core.failover import route
+from core.health import HealthGate, MemoryStore
 from main import create_app
 from providers.openai_compat import OpenAICompatProvider
 from tests.conftest import BODY, HEADERS, FakeProvider
@@ -66,7 +68,7 @@ async def test_5xx_retried_then_next_provider():
 
 async def test_429_skips_without_retry_and_respects_retry_after():
     now = [1000.0]
-    gate = Cooldowns(clock=lambda: now[0])
+    gate = HealthGate(MemoryStore(), Breaker(), clock=lambda: now[0])
     p1 = FakeProvider("p1", [ProviderError("p1", RATE_LIMITED, 429, retry_after=20)])
     p2 = FakeProvider("p2", ["b", "c", "d"])
     sleep = SleepRecorder()

@@ -1,7 +1,8 @@
 """Failover: try providers in order until one answers.
 
 For each provider, in order:
-  1. Ask the gate whether to skip it (cooling down after a 429, breaker open, ...).
+  1. Ask the gate (core/health.py) whether to skip it: cooling down after a 429,
+     or circuit breaker open.
   2. Call it. What happens next depends on the error kind (core/errors.py):
        ok                    -> stop, return this answer
        timeout/server_error  -> retry the SAME provider up to `retries` times with
@@ -18,7 +19,7 @@ import random
 import time
 from dataclasses import dataclass, field
 
-from core.errors import AUTH, BAD_REQUEST, RATE_LIMITED, SERVER_ERROR, TIMEOUT, ProviderError
+from core.errors import AUTH, BAD_REQUEST, SERVER_ERROR, TIMEOUT, ProviderError
 
 RETRYABLE = {TIMEOUT, SERVER_ERROR}
 STOP = {AUTH, BAD_REQUEST}
@@ -47,23 +48,6 @@ class RouteResult:
             if not a.outcome.startswith("skipped") and (not called or called[-1] != a.provider):
                 called.append(a.provider)
         return max(0, len(called) - 1)
-
-
-class Cooldowns:
-    """Simplest gate: remembers 'do not call X until time T' after a 429."""
-
-    def __init__(self, clock=time.monotonic, default_s: float = 10.0):
-        self.clock = clock
-        self.default_s = default_s
-        self.until: dict[str, float] = {}
-
-    async def skip_reason(self, name: str) -> str | None:
-        return "cooldown" if self.clock() < self.until.get(name, 0) else None
-
-    async def record(self, name: str, outcome: str, retry_after: float | None = None):
-        if outcome == RATE_LIMITED:
-            self.until[name] = self.clock() + (retry_after if retry_after is not None
-                                               else self.default_s)
 
 
 def backoff_delay(attempt: int, base: float) -> float:

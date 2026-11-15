@@ -9,7 +9,9 @@ from fastapi.responses import JSONResponse
 
 from config import Settings
 from core.errors import AUTH
-from core.failover import Cooldowns, route
+from core.breaker import Breaker
+from core.failover import route
+from core.health import HealthGate, MemoryStore
 from core.headers import missing_header, too_long_header
 from providers.openai_compat import build_real_providers
 
@@ -29,7 +31,10 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
     app = FastAPI(title="Self-Healing LLM Gateway")
     app.state.settings = s
     app.state.providers = providers
-    app.state.gate = Cooldowns()
+    app.state.breaker = Breaker(s.breaker_window, s.breaker_min_samples,
+                                s.breaker_failure_ratio, s.breaker_open_s,
+                                s.breaker_half_open_probes)
+    app.state.gate = HealthGate(MemoryStore(), app.state.breaker)
 
     @app.get("/health")
     async def health():

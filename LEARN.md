@@ -81,3 +81,33 @@ Each slice: what was built, 3 questions you should be able to answer, 2 ways to 
    naming groq, and **no** Gemini answer.
 2. Set `read_timeout_s` very low (e.g. 0.01 in config) → every real call times out, is
    retried once, then fails over; watch the `attempts` list in the 503 body.
+
+## Slice 4 — circuit breaker
+
+**Built**
+- `core/breaker.py` (pure logic, no I/O, takes `now` as an argument):
+  - CLOSED: sliding window of last 10 results. ≥5 samples and ≥50% failures → OPEN.
+  - OPEN: skip the provider for 30 s (`cooldown_left()` tells the UI how long).
+  - HALF_OPEN: let up to 3 probe calls through. First success → CLOSED (window cleared);
+    any failure → OPEN with a fresh 30 s timer.
+  - Safety net: if probes were admitted but never reported (cancelled request), re-arm
+    them after another `open_s`, so the breaker can't get stuck half-open.
+  - `BreakerState` ↔ dict, ready to store in Redis (slice 6).
+- `core/health.py`: `HealthGate` = 429 cooldown + breaker, stored in a key/value store
+  (`MemoryStore` for now). Only `ok`, `timeout`, `server_error` move the breaker;
+  429 uses the cooldown, 401/403/400 never touch it.
+- Slice-3 `Cooldowns` was folded into `HealthGate` (one gate, less code).
+- Test `test_breaker_opens_skips_then_closes_after_recovery` covers the definition-of-done
+  item "breaker closes again after recovery".
+- All thresholds are config defaults from SPEC.md, not measured values.
+
+**3 questions**
+1. Why require a minimum of 5 samples before the breaker can open?
+2. Why should a 401 or a 429 *not* count as a breaker failure?
+3. Why does the breaker take `now` as a parameter instead of calling `time.time()` itself?
+
+**2 ways to break it**
+1. Send requests while a provider returns 500s: after 3 requests (each = 1 call + 1 retry)
+   the breaker opens and the provider shows `skipped_breaker_open` in the attempts list.
+2. Set `BREAKER_OPEN_S=1` and flap the provider (fail/ok every second): watch it bounce
+   between OPEN and HALF_OPEN — that's why open time shouldn't be too short.
