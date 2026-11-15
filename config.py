@@ -31,11 +31,22 @@ class Settings:
     chaos_token: str = ""
 
     # --- routing ---
-    provider_order: list[str] = field(default_factory=lambda: ["groq", "gemini", "mock"])
+    # Names starting with "mock" are mock providers (no key, canned replies).
+    provider_order: list[str] = field(
+        default_factory=lambda: ["groq", "gemini", "mock-a", "mock-b"])
     connect_timeout_s: float = 2.0
     read_timeout_s: float = 10.0
     retries_per_provider: int = 1  # one retry on timeout / 5xx
     backoff_base_s: float = 0.2  # first retry waits ~base * 2**0 + jitter
+
+    @property
+    def call_timeout_s(self) -> float:
+        """Hard deadline the gateway puts on any single provider call."""
+        return self.connect_timeout_s + self.read_timeout_s
+
+    # --- mock + chaos (simulated, not measured) ---
+    mock_latency_s: float = 0.05
+    chaos_slow_s: float = 3.0
 
     # --- circuit breaker ---
     breaker_window: int = 10
@@ -79,4 +90,6 @@ class Settings:
         s.max_input_chars = int(e("MAX_INPUT_CHARS", s.max_input_chars))
         s.max_output_tokens = int(e("MAX_OUTPUT_TOKENS", s.max_output_tokens))
         s.breaker_open_s = float(e("BREAKER_OPEN_S", s.breaker_open_s))
+        s.mock_latency_s = float(e("MOCK_LATENCY_S", s.mock_latency_s))
+        s.chaos_slow_s = float(e("CHAOS_SLOW_S", s.chaos_slow_s))
         return s

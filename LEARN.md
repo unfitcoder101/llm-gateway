@@ -111,3 +111,40 @@ Each slice: what was built, 3 questions you should be able to answer, 2 ways to 
    the breaker opens and the provider shows `skipped_breaker_open` in the attempts list.
 2. Set `BREAKER_OPEN_S=1` and flap the provider (fail/ok every second): watch it bounce
    between OPEN and HALF_OPEN — that's why open time shouldn't be too short.
+
+## Slice 5 — mock provider + chaos switch + /status
+
+**Built**
+- `providers/mock.py`: **mock** provider, not a real LLM. Canned OpenAI-style reply starting
+  with `[mock]`, `"model": "mock"`, `is_real=False`. Its name *must* contain "mock"
+  (constructor raises otherwise). Default chain: `groq → gemini → mock-a → mock-b`; two mock
+  instances so the public demo can show failover without touching real providers.
+- `core/chaos.py`: `ChaosSwitch` stores `ok|fail|slow` per provider in the same store as the
+  breaker. `ChaosProvider` wraps **every** provider: `fail` raises a simulated 503,
+  `slow` sleeps `CHAOS_SLOW_S` (default 3 s, config) before the real call.
+- `POST /chaos/{provider}?mode=fail|slow|ok`: mocks are open to anyone; real providers need
+  `x-chaos-token` = `CHAOS_TOKEN` (constant-time compare). No token configured → real
+  providers cannot be chaos'd at all.
+- Failover now enforces its own deadline per call (`connect + read` = 12 s by default) with
+  `asyncio.wait_for`, so even non-HTTP providers can time out.
+- `GET /status`: per provider `name`, `kind` (real/mock), `chaos`, `breaker`,
+  `cooldown_left_s`, `rate_limit_left_s`, window counts; plus the last 50 requests
+  (newest first) with `served_by`, `status`, `latency_ms`, `failovers`, `attempts`.
+- `scripts/chaos_demo.sh [url]`: breaks mock-a and prints x-served-by moving to mock-b.
+- Live check done locally: x-served-by moved mock-a → mock-b after `chaos/mock-a?mode=fail`,
+  breaker opened, both failed → 503. (Simulated failures.)
+
+**3 questions**
+1. Why wrap providers with chaos (decorator pattern) instead of adding a `fail` flag inside
+   each provider class?
+2. Why is `/chaos` on a mock open to the public, but on a real provider token-protected —
+   what could an attacker do with chaos on a real provider?
+3. A "skipped_breaker_open" attempt is not counted as a failover. Why is that the more
+   honest number?
+
+**2 ways to break it**
+1. `CHAOS_SLOW_S=15` and `chaos/mock-a?mode=slow` → the call exceeds the 12 s deadline,
+   becomes a `timeout`, is retried once (~24 s+), then fails over. Feel how slow
+   "slow" is compared with "fail" — that's why breakers matter for latency.
+2. Set both mocks to `fail` and keep sending → 503 `all_providers_down`; flip one back to
+   `ok` and see how long until it serves again (breaker open time, then a probe).

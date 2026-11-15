@@ -55,11 +55,15 @@ def backoff_delay(attempt: int, base: float) -> float:
     return base * (2 ** attempt) + random.uniform(0, base)
 
 
-async def _call_once(provider, body) -> tuple[dict | None, Attempt, float | None]:
+async def _call_once(provider, body, timeout_s) -> tuple[dict | None, Attempt, float | None]:
     start = time.perf_counter()
     try:
-        resp = await provider.chat(body)
+        # Our own deadline on top of the HTTP client's: covers providers that
+        # don't use HTTP (the mock) and slow responses that trickle in.
+        resp = await asyncio.wait_for(provider.chat(body), timeout_s)
         return resp, Attempt(provider.name, "ok", _ms(start)), None
+    except TimeoutError:
+        return None, Attempt(provider.name, TIMEOUT, _ms(start)), None
     except ProviderError as e:
         return None, Attempt(provider.name, e.kind, _ms(start), e.status), e.retry_after
     except Exception:  # a bug in a provider must not take the gateway down
@@ -71,7 +75,8 @@ def _ms(start: float) -> float:
 
 
 async def route(providers, body: dict, gate=None, retries: int = 1,
-                backoff_base_s: float = 0.2, sleep=asyncio.sleep) -> RouteResult:
+                backoff_base_s: float = 0.2, sleep=asyncio.sleep,
+                call_timeout_s: float | None = None) -> RouteResult:
     result = RouteResult()
     for provider in providers:
         if gate and (reason := await gate.skip_reason(provider.name)):
@@ -79,7 +84,7 @@ async def route(providers, body: dict, gate=None, retries: int = 1,
             continue
 
         for attempt_no in range(retries + 1):
-            resp, attempt, retry_after = await _call_once(provider, body)
+            resp, attempt, retry_after = await _call_once(provider, body, call_timeout_s)
             result.attempts.append(attempt)
             if gate:
                 await gate.record(provider.name, attempt.outcome, retry_after)

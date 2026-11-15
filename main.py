@@ -2,39 +2,67 @@
 
 Run locally:  .venv/bin/uvicorn main:create_app --factory --reload
 """
+import hmac
 import logging
+import time
+from collections import deque
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from config import Settings
-from core.errors import AUTH
 from core.breaker import Breaker
+from core.chaos import MODES, ChaosProvider, ChaosSwitch
+from core.errors import AUTH
 from core.failover import route
-from core.health import HealthGate, MemoryStore
 from core.headers import missing_header, too_long_header
+from core.health import HealthGate, MemoryStore
+from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
 
 log = logging.getLogger("gateway")
+RECENT_REQUESTS = 50
 
 
-def error(status: int, message: str, kind: str, headers: dict | None = None) -> JSONResponse:
-    return JSONResponse({"error": {"type": kind, "message": message}}, status, headers=headers)
+def error(status: int, message: str, kind: str, headers: dict | None = None,
+          **extra) -> JSONResponse:
+    return JSONResponse({"error": {"type": kind, "message": message, **extra}}, status,
+                        headers=headers)
 
 
-def create_app(settings: Settings | None = None, providers: list | None = None) -> FastAPI:
+def build_providers(s: Settings) -> list:
+    """Providers in configured order. Real ones only if their key is set."""
+    real = build_real_providers(s)
+    out = []
+    for name in s.provider_order:
+        if name.startswith("mock"):
+            out.append(MockProvider(name, latency_s=s.mock_latency_s))
+        elif name in real:
+            out.append(real[name])
+    return out
+
+
+def create_app(settings: Settings | None = None, providers: list | None = None,
+               clock=time.time) -> FastAPI:
     s = settings or Settings.from_env()
-    if providers is None:
-        built = build_real_providers(s)
-        providers = [built[n] for n in s.provider_order if n in built]
+    store = MemoryStore()
+    switch = ChaosSwitch(store)
+    raw = build_providers(s) if providers is None else providers
+    # Every provider is wrapped so the chaos switch can break it on purpose.
+    wrapped = [ChaosProvider(p, switch, slow_s=s.chaos_slow_s) for p in raw]
+
+    breaker = Breaker(s.breaker_window, s.breaker_min_samples, s.breaker_failure_ratio,
+                      s.breaker_open_s, s.breaker_half_open_probes)
 
     app = FastAPI(title="Self-Healing LLM Gateway")
     app.state.settings = s
-    app.state.providers = providers
-    app.state.breaker = Breaker(s.breaker_window, s.breaker_min_samples,
-                                s.breaker_failure_ratio, s.breaker_open_s,
-                                s.breaker_half_open_probes)
-    app.state.gate = HealthGate(MemoryStore(), app.state.breaker)
+    app.state.providers = wrapped
+    app.state.gate = HealthGate(store, breaker, clock=clock)
+    app.state.chaos = switch
+    app.state.recent = deque(maxlen=RECENT_REQUESTS)  # newest first via appendleft
+
+    def by_name(name):
+        return next((p for p in app.state.providers if p.name == name), None)
 
     @app.get("/health")
     async def health():
@@ -45,6 +73,39 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
         if not app.state.providers:
             return JSONResponse({"status": "not ready", "reason": "no providers"}, 503)
         return {"status": "ready", "providers": [p.name for p in app.state.providers]}
+
+    @app.get("/status")
+    async def status():
+        names = [p.name for p in app.state.providers]
+        health = await app.state.gate.snapshot(names)
+        providers_out = []
+        for p in app.state.providers:
+            providers_out.append({
+                "name": p.name,
+                "kind": "real" if p.is_real else "mock",
+                "chaos": await switch.get_mode(p.name),
+                **health[p.name],
+            })
+        return {"providers": providers_out, "requests": list(app.state.recent),
+                "config": {"breaker_open_s": s.breaker_open_s,
+                           "chaos_slow_s": s.chaos_slow_s}}
+
+    @app.post("/chaos/{provider}")
+    async def chaos(provider: str, request: Request, mode: str = "ok"):
+        p = by_name(provider)
+        if p is None:
+            return error(404, f"unknown provider: {provider}", "not_found")
+        if mode not in MODES:
+            return error(400, f"mode must be one of {', '.join(MODES)}", "bad_request")
+        if p.is_real:
+            # Real providers can only be broken by an operator holding CHAOS_TOKEN.
+            given = request.headers.get("x-chaos-token", "")
+            if not s.chaos_token or not hmac.compare_digest(given, s.chaos_token):
+                return error(403, "chaos on a real provider needs a valid x-chaos-token",
+                             "forbidden")
+        await switch.set_mode(provider, mode)
+        log.warning("chaos set provider=%s mode=%s (simulated)", provider, mode)
+        return {"provider": provider, "mode": mode}
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request):
@@ -63,33 +124,48 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
             return error(400, "body must be an object with a 'messages' list", "bad_request")
 
         rid = request.headers["x-request-id"]
+        start = time.perf_counter()
         result = await route(app.state.providers, body, gate=app.state.gate,
-                             retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s)
+                             retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s,
+                             call_timeout_s=s.call_timeout_s)
+        resp = _respond(result, rid)
 
-        if result.stopped is not None:
-            # 401/403 or a rejected request: do NOT fail over silently.
-            a = result.stopped
-            if a.outcome == AUTH:
-                log.error("provider auth error provider=%s status=%s request_id=%s",
-                          a.provider, a.status, rid)
-                return error(502, f"provider '{a.provider}' rejected the gateway's "
-                             f"credentials ({a.status}); not failing over. Check its API key.",
-                             "provider_auth_error", {"x-request-id": rid})
-            log.error("provider rejected request provider=%s status=%s request_id=%s",
-                      a.provider, a.status, rid)
-            return error(502, f"provider '{a.provider}' rejected the request ({a.status})",
-                         "provider_rejected_request", {"x-request-id": rid})
-        if result.provider is None:
-            log.warning("all providers down request_id=%s attempts=%s", rid, result.attempts)
-            return JSONResponse({"error": {
-                "type": "all_providers_down",
-                "message": "no provider could answer; try again shortly",
-                "attempts": [a.__dict__ for a in result.attempts],
-            }}, 503, headers={"x-request-id": rid})
-        return JSONResponse(result.response, headers={
-            "x-served-by": result.provider,
-            "x-request-id": rid,
+        app.state.recent.appendleft({
+            "ts": clock(),
+            "request_id": rid,
+            "tenant": request.headers["x-tenant"],
+            "feature": request.headers["x-feature"],
+            "served_by": result.provider,
+            "status": resp.status_code,
+            "latency_ms": round((time.perf_counter() - start) * 1000, 1),
+            "failovers": result.failovers,
+            "attempts": [a.__dict__ for a in result.attempts],
         })
+        return resp
 
     return app
 
+
+def _respond(result, rid: str) -> JSONResponse:
+    """Turn a RouteResult into the HTTP response."""
+    h = {"x-request-id": rid}
+    if result.stopped is not None:
+        # 401/403 or a rejected request: do NOT fail over silently.
+        a = result.stopped
+        if a.outcome == AUTH:
+            log.error("provider auth error provider=%s status=%s request_id=%s",
+                      a.provider, a.status, rid)
+            return error(502, f"provider '{a.provider}' rejected the gateway's credentials "
+                         f"({a.status}); not failing over. Check its API key.",
+                         "provider_auth_error", h)
+        log.error("provider rejected request provider=%s status=%s request_id=%s",
+                  a.provider, a.status, rid)
+        return error(502, f"provider '{a.provider}' rejected the request ({a.status})",
+                     "provider_rejected_request", h)
+
+    if result.provider is None:
+        log.warning("all providers down request_id=%s attempts=%s", rid, result.attempts)
+        return error(503, "no provider could answer; try again shortly",
+                     "all_providers_down", h, attempts=[a.__dict__ for a in result.attempts])
+
+    return JSONResponse(result.response, headers={**h, "x-served-by": result.provider})
