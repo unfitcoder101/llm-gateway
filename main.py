@@ -8,6 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from config import Settings
+from core.failover import route
 from core.headers import missing_header, too_long_header
 from providers.openai_compat import build_real_providers
 
@@ -54,11 +55,18 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
         if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
             return error(400, "body must be an object with a 'messages' list", "bad_request")
 
-        provider = app.state.providers[0]
-        result = await provider.chat(body)
-        return JSONResponse(result, headers={
-            "x-served-by": provider.name,
-            "x-request-id": request.headers["x-request-id"],
+        result = await route(app.state.providers, body, retries=s.retries_per_provider)
+        rid = request.headers["x-request-id"]
+        if result.provider is None:
+            log.warning("all providers down request_id=%s attempts=%s", rid, result.attempts)
+            return JSONResponse({"error": {
+                "type": "all_providers_down",
+                "message": "no provider could answer; try again shortly",
+                "attempts": [a.__dict__ for a in result.attempts],
+            }}, 503, headers={"x-request-id": rid})
+        return JSONResponse(result.response, headers={
+            "x-served-by": result.provider,
+            "x-request-id": rid,
         })
 
     return app
