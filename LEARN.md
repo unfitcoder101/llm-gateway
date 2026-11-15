@@ -52,3 +52,32 @@ Each slice: what was built, 3 questions you should be able to answer, 2 ways to 
 1. Put an invalid `GROQ_API_KEY` in `.env` and a valid Gemini one → today it silently fails
    over to Gemini. That is wrong for 401/403 and is fixed in slice 3.
 2. Set `PROVIDER_ORDER=` to a provider name with no key → `/ready` 503 and chat 503.
+
+## Slice 3 — error types (no retry on 401/403)
+
+**Built**
+- `core/errors.py`: `classify_status()` maps HTTP status → kind
+  (429 → rate_limited, 401/403 → auth, 5xx → server_error, other 4xx → bad_request).
+  `parse_retry_after()` accepts seconds or an HTTP date and caps at 300 s.
+- The Groq/Gemini adapter turns httpx timeouts → `timeout`, connection errors → `server_error`.
+- `core/failover.py` rules per kind:
+  | kind | retry same provider? | fail over? |
+  |---|---|---|
+  | timeout / server_error | yes, `retries` times (default 1), backoff `base*2^n + jitter` | yes |
+  | rate_limited (429) | no | yes, and the provider is skipped until Retry-After passes (`Cooldowns`) |
+  | auth (401/403) | no | **no** → 502 `provider_auth_error`, logged at ERROR |
+  | bad_request (other 4xx) | no | no → 502 `provider_rejected_request` |
+- A "gate" object (`skip_reason`, `record`) is how failover asks "should I skip this
+  provider?" and reports outcomes. Today it is `Cooldowns`; slice 4 adds the breaker to it.
+
+**3 questions**
+1. Why is silently failing over on a 401 dangerous for an operator, even though the
+   user would still get an answer?
+2. What problem does *jitter* solve that plain exponential backoff does not?
+3. Why cap Retry-After at 300 s instead of trusting the provider's header completely?
+
+**2 ways to break it**
+1. Set `GROQ_API_KEY=wrong` in `.env` and send a request → expect 502 `provider_auth_error`
+   naming groq, and **no** Gemini answer.
+2. Set `read_timeout_s` very low (e.g. 0.01 in config) → every real call times out, is
+   retried once, then fails over; watch the `attempts` list in the 503 body.

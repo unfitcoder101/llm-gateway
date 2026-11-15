@@ -8,7 +8,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from config import Settings
-from core.failover import route
+from core.errors import AUTH
+from core.failover import Cooldowns, route
 from core.headers import missing_header, too_long_header
 from providers.openai_compat import build_real_providers
 
@@ -28,6 +29,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
     app = FastAPI(title="Self-Healing LLM Gateway")
     app.state.settings = s
     app.state.providers = providers
+    app.state.gate = Cooldowns()
 
     @app.get("/health")
     async def health():
@@ -55,8 +57,23 @@ def create_app(settings: Settings | None = None, providers: list | None = None) 
         if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
             return error(400, "body must be an object with a 'messages' list", "bad_request")
 
-        result = await route(app.state.providers, body, retries=s.retries_per_provider)
         rid = request.headers["x-request-id"]
+        result = await route(app.state.providers, body, gate=app.state.gate,
+                             retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s)
+
+        if result.stopped is not None:
+            # 401/403 or a rejected request: do NOT fail over silently.
+            a = result.stopped
+            if a.outcome == AUTH:
+                log.error("provider auth error provider=%s status=%s request_id=%s",
+                          a.provider, a.status, rid)
+                return error(502, f"provider '{a.provider}' rejected the gateway's "
+                             f"credentials ({a.status}); not failing over. Check its API key.",
+                             "provider_auth_error", {"x-request-id": rid})
+            log.error("provider rejected request provider=%s status=%s request_id=%s",
+                      a.provider, a.status, rid)
+            return error(502, f"provider '{a.provider}' rejected the request ({a.status})",
+                         "provider_rejected_request", {"x-request-id": rid})
         if result.provider is None:
             log.warning("all providers down request_id=%s attempts=%s", rid, result.attempts)
             return JSONResponse({"error": {
