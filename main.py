@@ -15,6 +15,7 @@ from core.breaker import Breaker
 from core.chaos import MODES, ChaosProvider, ChaosSwitch
 from core.errors import AUTH
 from core.failover import route
+from core.sanitize import strip_reasoning
 from core.headers import missing_header, too_long_header
 from core.health import HealthGate, MemoryStore
 from providers.mock import MockProvider
@@ -168,4 +169,5 @@ def _respond(result, rid: str) -> JSONResponse:
         return error(503, "no provider could answer; try again shortly",
                      "all_providers_down", h, attempts=[a.__dict__ for a in result.attempts])
 
-    return JSONResponse(result.response, headers={**h, "x-served-by": result.provider})
+    return JSONResponse(strip_reasoning(result.response),
+                        headers={**h, "x-served-by": result.provider})

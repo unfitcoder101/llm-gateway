@@ -148,3 +148,10 @@ Each slice: what was built, 3 questions you should be able to answer, 2 ways to 
    "slow" is compared with "fail" — that's why breakers matter for latency.
 2. Set both mocks to `fail` and keep sending → 503 `all_providers_down`; flip one back to
    `ok` and see how long until it serves again (breaker open time, then a probe).
+
+## Fix — strip provider "reasoning" from responses
+
+Some models send back their private "thinking" in a `reasoning` field next to the answer.
+`core/sanitize.py` removes it (top level and inside each `choices[i].message`) just before
+the gateway replies, for every provider. Odd-shaped responses are passed through untouched.
+Test: `tests/test_sanitize.py` (a fake Groq reply with reasoning → caller never sees the word).
