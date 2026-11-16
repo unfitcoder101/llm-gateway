@@ -317,3 +317,34 @@ of the last 50 requests by who served it, with a tick on top when a failover hap
    start it again → LIVE within 2 s.
 2. Click send 31 times in a minute → 429 with a countdown on the button; or paste 5,000
    characters → 413 explanation.
+
+## Slice 10 — scripts, load test and CI
+
+**In plain English**
+Three scripts let you poke the gateway without the UI, and GitHub runs every test on each push.
+- `scripts/smoke.sh [url]` — health, ready, one public chat request (must have x-served-by),
+  one metrics scrape. Stops with exit code 1 at the first failure (checked: gateway down → 1).
+- `scripts/chaos_demo.sh [url]` — only touches providers the gateway labels `mock`. Prints a
+  table (#, x-served-by, status, ms measured by curl), breaks mock-a, ends with the breaker
+  summary from `/status`, then sets mock-a back to `ok`.
+- `scripts/load_test.py` — httpx + asyncio, public headers so only mocks are used. Phase 1:
+  N requests healthy. Phase 2: mock-a set to fail and ONE request timed alone = the measured
+  failover time. Phase 3: N requests with mock-a broken. Prints p50/p95/error rate computed from
+  that run, labelled "simulated, mock providers, local machine". Refuses to run if the rate
+  limit or daily cap would block it. Writes `docs/load-test-last-run.txt` only with `--save`
+  (not run with --save by me; no numbers are pre-filled anywhere).
+- `.github/workflows/ci.yml` — Python 3.13 + pytest (real-Redis tests skip: no redis-server on
+  the runner), shell syntax check, Node 22 `npm ci`/test/build, `docker compose config --quiet`,
+  and a `docker build` of the gateway image. No secrets.
+
+**3 questions**
+1. p95 vs average: why does p95 tell you more about a failover than the mean does?
+2. Why does the load test time the failover request *alone* instead of taking it from the
+   concurrent burst?
+3. Why does CI pass without Redis — and what does that mean you have NOT tested in CI?
+
+**2 ways to break it**
+1. Run `load_test.py` against a gateway with the default 30/min limit → it refuses with a hint
+   instead of producing garbage numbers made of 429s.
+2. Run `chaos_demo.sh` twice within 30 s → the second run's "healthy" rows show mock-b, because
+   mock-a's breaker is still open from the first run. That's correct behaviour, not a bug.
