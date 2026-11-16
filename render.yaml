@@ -1,0 +1,33 @@
+# Render Blueprint for the gateway (Docker, free plan).
+# Values marked `sync: false` are NOT stored here: Render asks for them in the
+# dashboard when you create the Blueprint. Never put a real value in this file.
+services:
+  - type: web
+    name: llm-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: REDIS_URL            # Upstash rediss://... URL
+        sync: false
+      - key: GATEWAY_API_KEY      # long random string; required for real-provider traffic
+        sync: false
+      - key: CHAOS_TOKEN          # long random string; required for chaos on real providers
+        sync: false
+      - key: ALLOWED_ORIGINS      # your Vercel URL, e.g. https://<project>.vercel.app
+        sync: false
+      - key: GROQ_API_KEY         # optional
+        sync: false
+      - key: GEMINI_API_KEY       # optional
+        sync: false
+      - key: DEMO_USE_REAL_PROVIDERS
+        value: "false"            # public demo stays mock-only
+      - key: TRUST_PROXY_HEADERS
+        value: "true"             # Render's proxy sets X-Forwarded-For
+      - key: REDIS_TIMEOUT_S
+        value: "0.25"             # raise if Upstash is in a far region (see docs/DEPLOY.md)

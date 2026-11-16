@@ -86,6 +86,7 @@ class Settings:
         s.provider_order = _list(e("PROVIDER_ORDER")) or s.provider_order
         s.redis_url = e("REDIS_URL", s.redis_url)  # empty = memory only
         s.redis_retry_s = float(e("REDIS_RETRY_S", s.redis_retry_s))
+        s.redis_timeout_s = float(e("REDIS_TIMEOUT_S", s.redis_timeout_s))
         s.demo_use_real_providers = _bool(e("DEMO_USE_REAL_PROVIDERS"))
         s.allowed_origins = _list(e("ALLOWED_ORIGINS")) or s.allowed_origins
         s.rate_limit_per_min = int(e("RATE_LIMIT_PER_MIN", s.rate_limit_per_min))

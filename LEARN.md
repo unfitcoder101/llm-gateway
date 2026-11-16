@@ -348,3 +348,37 @@ Three scripts let you poke the gateway without the UI, and GitHub runs every tes
    instead of producing garbage numbers made of 429s.
 2. Run `chaos_demo.sh` twice within 30 s → the second run's "healthy" rows show mock-b, because
    mock-a's breaker is still open from the first run. That's correct behaviour, not a bug.
+
+## Slice 11 — deployment config, README, runbook, interview notes
+
+**In plain English**
+Everything needed to put the demo online, written down but not executed: Upstash holds Redis,
+Render runs the gateway container, Vercel serves the control room. `docs/DEPLOY.md` walks through
+it click by click, with curl checks after each step. The README explains the project, draws the
+architecture, and lists what it does *not* do. The runbook maps symptoms to log lines and fixes;
+the interview notes explain the design in plain words.
+
+**Built**
+- `render.yaml` — Docker web service on the free plan, health check `/health`. Secrets are
+  listed by name with `sync: false` (Render asks for them; nothing stored in git).
+  `DEMO_USE_REAL_PROVIDERS=false`, `TRUST_PROXY_HEADERS=true`, `PORT=8000`.
+- Dockerfile now listens on `$PORT` (default 8000) so any host can choose the port.
+- `REDIS_TIMEOUT_S` is now settable from the environment (Upstash over TLS from another region
+  may need more than 0.25 s).
+- `frontend/vercel.json` — Vite build, `dist/`, a few safe security headers; `VITE_GATEWAY_URL`
+  is the only frontend variable.
+- `docs/DEPLOY.md`, `README.md` (Mermaid diagram, request flow, safety model, local run, tests,
+  real-provider curl that never prints the key, "What this does NOT do yet"), `docs/RUNBOOK.md`,
+  `docs/INTERVIEW.md`. No performance numbers anywhere; the README points to `load_test.py`.
+- Not done by me: deploying, pushing, building/running the Docker image.
+
+**3 questions**
+1. Why must `TRUST_PROXY_HEADERS` be `true` on Render but `false` on your laptop?
+2. Why does the order Upstash → Render → Vercel → back to Render (CORS) matter?
+3. After a Render free-tier sleep, which state survives and which is lost? Why?
+
+**2 ways to break it**
+1. Deploy with `ALLOWED_ORIGINS` missing the Vercel URL → curl works but the UI shows
+   "unreachable" and DevTools shows a CORS error. Fix the variable, redeploy.
+2. Put the Upstash database on another continent → `/status` flips to `memory` and logs show
+   `REDIS UNREACHABLE`; raise `REDIS_TIMEOUT_S` and watch it settle on `redis`.
