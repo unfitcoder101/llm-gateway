@@ -279,3 +279,41 @@ the gateway, Redis, and Prometheus (http://localhost:9090). Grafana is left out 
 2. `curl -X POST "localhost:8000/chaos/mock-a?mode=fail"` and send traffic → graph
    `gateway_breaker_state{provider="mock-a"}` jump to 2 and `rate(gateway_failovers_total[1m])`
    rise; set it back to `ok` and watch the breaker return to 0 after ~30 s + a probe.
+
+## Slice 9 — control-room frontend (React + Vite, plain CSS)
+
+**In plain English**
+A dark "ops control room" page that polls the gateway's `/status` every 2 s. Top strip: link
+up/down, state backend (redis/memory), requests today vs the daily cap, rate limit left for your
+IP. A one-line "what just happened" sentence explains the last few requests. Four provider
+cards (groq, gemini, mock-a, mock-b) show breaker state with a live countdown to half-open,
+last call latency, and a 50-cell "traffic path" of which requests that provider served. Only
+the MOCK cards have chaos buttons; real providers show a lock and "operator only". A send box
+fires a real public request (no key) and shows x-served-by, x-request-id, browser-measured
+latency and the reply; 429 shows a Retry-After countdown, 413 explains the size limit, and an
+unreachable gateway shows a banner instead of crashing. A failover timeline (SVG) colours each
+of the last 50 requests by who served it, with a tick on top when a failover happened.
+
+**Built**
+- `frontend/` — deps: react, react-dom, vite, @vitejs/plugin-react, vitest (≈45 MB node_modules, git-ignored).
+- `src/lib/narrate.js` (sentence builder) and `src/lib/countdown.js` (breaker countdown) are pure
+  functions with Vitest tests; `Panels.test.jsx` renders the panels to HTML with real-shaped data.
+- `src/api.js` sends only public headers. The built bundle was scanned: no key names, no
+  `authorization`, no `x-chaos-token`. The gateway URL comes from `VITE_GATEWAY_URL`.
+- Gateway: `/status` now includes `usage` (requests today, daily cap, rate limit left for the
+  caller's IP) — read-only, polling it doesn't use up the rate limit.
+- CORS checked live: origin `http://localhost:5173` passes preflight; `x-served-by`,
+  `x-request-id`, `retry-after` are readable from the browser.
+- Not done: a visual check in a real browser (the Chrome extension wasn't connected).
+
+**3 questions**
+1. Why must nothing secret ever go in a `VITE_` variable?
+2. The breaker countdown keeps ticking between polls. Where does the number come from, and
+   what happens if the laptop clock is wrong? (Hint: it only uses *differences* of the browser clock.)
+3. Why poll `/status` every 2 s instead of using WebSockets — what would you gain and pay?
+
+**2 ways to break it**
+1. Stop the gateway while the page is open → red DOWN banner, last data dimmed, no crash;
+   start it again → LIVE within 2 s.
+2. Click send 31 times in a minute → 429 with a countdown on the button; or paste 5,000
+   characters → 413 explanation.

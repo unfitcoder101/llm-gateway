@@ -23,7 +23,7 @@ from core.headers import missing_header, too_long_header
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
 from core.safety import (clamp_body, client_ip, daily_cap_wait, rate_limit_wait,
-                         real_providers_allowed)
+                         real_providers_allowed, usage)
 from core.state import FallbackStore, make_redis_client
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
@@ -113,7 +113,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         return {"status": "ready", "providers": [p.name for p in app.state.providers]}
 
     @app.get("/status")
-    async def status():
+    async def status(request: Request):
         names = [p.name for p in app.state.providers]
         health = await app.state.gate.snapshot(names)
         providers_out = []
@@ -126,6 +126,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
             })
         return {"providers": providers_out, "requests": list(app.state.recent),
                 "state_backend": getattr(store, "backend", "memory"),
+                "usage": await usage(store, client_ip(request, s.trust_proxy_headers), s,
+                                     clock()),
                 "config": {"breaker_open_s": s.breaker_open_s,
                            "real_providers_enabled": s.demo_use_real_providers,
                            "rate_limit_per_min": s.rate_limit_per_min,

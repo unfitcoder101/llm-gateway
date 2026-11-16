@@ -84,3 +84,12 @@ def clamp_body(body: dict, s) -> tuple[dict | None, str | None]:
         asked = s.max_output_tokens
     safe["max_tokens"] = max(1, min(asked, s.max_output_tokens))
     return safe, None
+
+
+async def usage(store, ip: str, s, now: float) -> dict:
+    """Read-only view of the counters for the UI's status strip (does not count a hit)."""
+    used_min = await store.get_json(f"rl:chat:{ip}:{int(now // 60)}") or 0
+    today = await store.get_json(f"cap:{int(now // DAY_S)}") or 0
+    return {"requests_today": int(today), "daily_cap": s.daily_cap,
+            "rate_limit_per_min": s.rate_limit_per_min,
+            "rate_limit_left": max(0, s.rate_limit_per_min - int(used_min))}
