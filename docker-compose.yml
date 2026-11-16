@@ -1,0 +1,42 @@
+# Gateway + Redis + Prometheus. Sized for a small laptop (memory limits below).
+# Start:  docker compose up --build        Stop: docker compose down
+# Secrets come from .env (loaded by Docker into the gateway's environment only).
+services:
+  gateway:
+    build: .
+    image: llm-gateway:dev
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      REDIS_URL: redis://redis:6379   # overrides .env: inside compose Redis is "redis"
+    depends_on: [redis]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {memory: 256m, cpus: "0.5"}
+
+  redis:
+    image: redis:7.4-alpine
+    # Pure cache/state: no disk persistence, capped memory.
+    command: ["redis-server", "--save", "", "--appendonly", "no",
+              "--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {memory: 64m, cpus: "0.25"}
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml",
+              "--storage.tsdb.retention.time=2d", "--storage.tsdb.retention.size=200MB"]
+    ports: ["9090:9090"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/prometheus-rules.yml:/etc/prometheus/rules.yml:ro
+    depends_on: [gateway]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {memory: 256m, cpus: "0.5"}

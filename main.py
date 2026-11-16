@@ -134,6 +134,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     @app.get("/metrics")
     async def prom_metrics():
+        names = [p.name for p in app.state.providers]
+        metrics.set_breakers(await app.state.gate.snapshot(names))
         return Response(generate_latest(metrics.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.post("/chaos/{provider}")
@@ -157,33 +159,42 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request):
+        start = time.perf_counter()
+        resp, result = await handle_chat(request)
+        metrics.observe_chat(resp.status_code, result, time.perf_counter() - start)
+        return resp
+
+    async def handle_chat(request: Request):
+        """Returns (response, RouteResult or None if rejected before routing)."""
         name = missing_header(request.headers)
         if name:
-            return error(400, f"missing required header: {name}", "missing_header")
+            return (error(400, f"missing required header: {name}", "missing_header"), None)
         name = too_long_header(request.headers)
         if name:
-            return error(400, f"header too long: {name}", "bad_header")
+            return (error(400, f"header too long: {name}", "bad_header"), None)
         if limited := await too_many(request, "chat"):
-            return limited
+            return (limited, None)
 
         try:
             body = await request.json()
         except ValueError:
-            return error(400, "body must be JSON", "bad_request")
+            return (error(400, "body must be JSON", "bad_request"), None)
         if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
-            return error(400, "body must be an object with a 'messages' list", "bad_request")
+            return (error(400, "body must be an object with a 'messages' list",
+                          "bad_request"), None)
         body, problem = clamp_body(body, s)
         if problem:
             limit = (f"max {s.max_input_chars} characters" if problem == "input_too_long"
                      else "too many messages")
-            return error(413, f"request too large: {limit}", problem)
+            return (error(413, f"request too large: {limit}", problem), None)
 
         rid = request.headers["x-request-id"]
         # Global daily cap, counted only for requests that will reach a provider.
         wait = await daily_cap_wait(store, s.daily_cap, clock())
         if wait is not None:
-            return error(429, f"daily demo cap of {s.daily_cap} requests reached",
-                         "daily_cap_reached", {"retry-after": str(wait), "x-request-id": rid})
+            return (error(429, f"daily demo cap of {s.daily_cap} requests reached",
+                          "daily_cap_reached",
+                          {"retry-after": str(wait), "x-request-id": rid}), None)
 
         # Real providers need the gateway key (and the demo flag); others get mocks only.
         providers = app.state.providers
@@ -207,7 +218,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
             "failovers": result.failovers,
             "attempts": [a.__dict__ for a in result.attempts],
         })
-        return resp
+        return resp, result
 
     return app
 

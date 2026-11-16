@@ -1,0 +1,22 @@
+# Handy pre-computed queries. Values come from real scrapes; nothing is hard-coded.
+groups:
+  - name: gateway
+    rules:
+      - record: gateway:error_ratio:rate1m        # share of chat responses that were 5xx
+        expr: |
+          sum(rate(gateway_requests_total{status=~"5.."}[1m]))
+          / clamp_min(sum(rate(gateway_requests_total[1m])), 1e-9)
+      - record: gateway:latency_p95_seconds:rate5m
+        expr: histogram_quantile(0.95, sum by (le) (rate(gateway_request_duration_seconds_bucket[5m])))
+      - record: gateway:failovers:rate1m
+        expr: sum(rate(gateway_failovers_total[1m]))
+      - alert: BreakerOpen
+        expr: gateway_breaker_state == 2
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Circuit breaker open for {{ $labels.provider }}"}
+      - alert: RedisFallback
+        expr: redis_up == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Gateway is on in-memory state (Redis unreachable)"}

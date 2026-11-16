@@ -237,3 +237,45 @@ length. Browsers may only call from allowlisted origins and can never send the c
    `TRUST_PROXY_HEADERS=true` and watch the limit become useless — that's the lesson.
 2. Send `max_tokens: 100000, stream: true, tools: [...]` with a public request and a 5,000-char
    prompt → 413; shorten it → 200 and the provider only ever sees `max_tokens: 256`.
+
+## Slice 8 — Docker Compose + Prometheus metrics
+
+**In plain English**
+The gateway now reports what it is doing as numbers Prometheus can collect every 5 s: how
+long requests take, how many failed, how often it failed over, which breakers are open, and
+whether it fell back from Redis. `docker compose up --build` starts three small containers:
+the gateway, Redis, and Prometheus (http://localhost:9090). Grafana is left out on purpose.
+
+**Built**
+- `core/metrics.py`: `gateway_request_duration_seconds{served_by}` (histogram),
+  `gateway_requests_total{status,served_by}` (error rate = 5xx share), `gateway_failovers_total`,
+  `gateway_provider_attempts_total{provider,outcome}`, `gateway_breaker_state{provider}`
+  (0/1/2, refreshed on every scrape), plus `redis_fallback_total` / `redis_up`.
+  Labels never include tenant, feature or request id (unbounded values would explode
+  Prometheus memory and could leak customer names). Rejected requests count as `served_by="none"`.
+- `Dockerfile`: `python:3.13-slim`, non-root user, only runtime files copied, stdlib healthcheck.
+  `.dockerignore` keeps `.env`, `.git`, tests and docs out of the image.
+- `docker-compose.yml`: gateway (256 MB cap) + `redis:7.4-alpine` (no disk, 32 MB maxmemory)
+  + `prom/prometheus:v3.5.0` (2-day / 200 MB retention). `.env` reaches the gateway via
+  `env_file`; `REDIS_URL` is overridden to `redis://redis:6379`.
+- `ops/prometheus.yml` (scrape every 5 s) and `ops/prometheus-rules.yml`: recorded error ratio,
+  p95 latency, failover rate; alerts `BreakerOpen` and `RedisFallback`.
+- Not run in Docker yet: Docker Desktop wasn't running. Compose file validated
+  (`docker compose config --quiet`), YAML parsed, `/metrics` checked live under uvicorn.
+- Note: `redis_up` is 0 when `REDIS_URL` is empty on purpose, so `RedisFallback` would fire
+  in that mode — expected; in compose Redis is always configured.
+
+**3 questions**
+1. Why is `x-tenant` a bad Prometheus label even though it would make nice per-customer graphs?
+2. The breaker gauge is computed when Prometheus scrapes, not when the breaker changes.
+   What could you miss between two 5 s scrapes?
+3. Why is p95 latency computed in Prometheus from histogram buckets instead of the gateway
+   exporting "p95" directly — and why is it only an estimate?
+
+**2 ways to break it**
+1. `docker compose stop redis` while sending requests → still 200; in Prometheus graph
+   `redis_up` drop to 0, `redis_fallback_total` climb, and the `RedisFallback` alert fire after 30 s.
+   `docker compose start redis` → back to 1.
+2. `curl -X POST "localhost:8000/chaos/mock-a?mode=fail"` and send traffic → graph
+   `gateway_breaker_state{provider="mock-a"}` jump to 2 and `rate(gateway_failovers_total[1m])`
+   rise; set it back to `ok` and watch the breaker return to 0 after ~30 s + a probe.

@@ -1,0 +1,14 @@
+# Never send secrets or local junk into the build context.
+.env
+.env.*
+!.env.example
+.git
+.venv
+.claude
+__pycache__
+.pytest_cache
+tests
+frontend
+node_modules
+logs
+*.md
