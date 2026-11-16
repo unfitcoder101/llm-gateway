@@ -155,3 +155,12 @@ Some models send back their private "thinking" in a `reasoning` field next to th
 `core/sanitize.py` removes it (top level and inside each `choices[i].message`) just before
 the gateway replies, for every provider. Odd-shaped responses are passed through untouched.
 Test: `tests/test_sanitize.py` (a fake Groq reply with reasoning → caller never sees the word).
+
+## Check — breaker trip rule vs SPEC.md
+
+Rule in `core/breaker.py`: keep the last 10 results; trip when there are **at least 5 results
+(successes count too)** and **failures ÷ results ≥ 50%**. This matches SPEC.md, so no code change.
+Why Groq tripped after 4 failed attempts: one successful Groq call earlier + 4 failures
+(2 requests × 1 call + 1 retry) = 5 samples, 80% failed → open. Four failures with *no*
+earlier success would not trip. Retries count as separate samples.
+New tests pin this: 4 failures alone stay closed; 1 ok + 4 fails opens; 4/9 stays closed; 5/10 opens.

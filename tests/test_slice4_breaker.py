@@ -119,3 +119,36 @@ async def test_breaker_opens_skips_then_closes_after_recovery():
     res = await route([p1, p2], BODY, gate=gate, backoff_base_s=0)
     assert res.provider == "p1"
     assert (await gate.snapshot(["p1"]))["p1"]["breaker"] == CLOSED
+
+
+# ---- trip rule pinned to SPEC.md: >= 50% failures of the last 10, min 5 samples ----
+
+def test_four_failures_alone_never_trip():
+    assert feed(BreakerState(), [False] * 4).state == CLOSED
+
+
+def test_one_success_then_four_failures_trips():
+    # 5 samples (success counts as a sample), 4/5 = 80% >= 50% -> OPEN.
+    assert feed(BreakerState(), [True] + [False] * 4).state == OPEN
+
+
+def test_exactly_fifty_percent_trips_but_just_below_does_not():
+    assert feed(BreakerState(), [True, True, True, False, False]).state == CLOSED   # 40%
+    assert feed(BreakerState(), [True] * 5 + [False] * 4).state == CLOSED          # 4/9
+    assert feed(BreakerState(), [True] * 5 + [False] * 5).state == OPEN            # 5/10
+
+
+async def test_yesterdays_sequence_groq_ok_then_two_failed_requests():
+    """One good Groq request, then chaos fail: each request = 1 call + 1 retry.
+    After the 2nd failed request the window is [ok, F, F, F, F] -> 5 samples, 80% -> OPEN.
+    So 'tripped after 4 failed attempts' is the SPEC rule working, not a bug."""
+    now = [0.0]
+    gate = make_gate(now)
+    groq = FakeProvider("groq", ["ok"] + [ProviderError("groq", SERVER_ERROR, 503)] * 4)
+    gemini = FakeProvider("gemini", ["g"] * 5)
+    await route([groq, gemini], BODY, gate=gate, backoff_base_s=0)
+    await route([groq, gemini], BODY, gate=gate, backoff_base_s=0)
+    assert (await gate.snapshot(["groq"]))["groq"]["breaker"] == CLOSED  # 1 ok + 2 fails
+    await route([groq, gemini], BODY, gate=gate, backoff_base_s=0)
+    assert groq.calls == 5
+    assert (await gate.snapshot(["groq"]))["groq"]["breaker"] == OPEN
