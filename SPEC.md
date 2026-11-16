@@ -58,3 +58,33 @@ DEFINITION OF DONE
 - One measured failover time, labelled "simulated"
 
 CUT FIRST if time runs short: kind/Kubernetes, then Grafana polish, then load test
+
+---
+
+## DEFINITION OF DONE — status (updated after slice 11)
+
+Done and verified by automated tests (and a local run where noted):
+- [x] Break a provider with the chaos switch and watch x-served-by change —
+      `test_chaos_moves_traffic_and_breaker_recovers`; also seen live locally with
+      `scripts/chaos_demo.sh` (mock providers, simulated).
+- [x] Breaker closes again after recovery, covered by tests —
+      `test_breaker_opens_skips_then_closes_after_recovery`, `test_chaos_moves_traffic_and_breaker_recovers`.
+- [x] Kill Redis: service keeps answering and redis_fallback_total rises —
+      `test_kill_redis_keeps_serving_then_switches_back` (real redis-server); also seen live
+      locally with a host redis-server. **Not yet checked inside Docker Compose.**
+- [x] Public demo cannot reach real providers without the gateway key —
+      `test_public_caller_only_reaches_mock`, `test_wrong_key_is_treated_as_public`,
+      `test_valid_key_without_flag_is_still_mock_only`. **Not yet checked on a deployed instance.**
+- [ ] One measured failover time, labelled "simulated" — the tool exists
+      (`scripts/load_test.py`, phase 2) and works; **the owner runs it with `--save`** to record
+      the number in `docs/load-test-last-run.txt`. No number is pre-filled.
+
+Still to do by hand (owner):
+- [ ] `docker compose up --build`, then `docker compose stop redis` and watch `redis_up` / `redis_fallback_total` in Prometheus
+- [ ] Look at the control-room UI in a browser (rendering was only checked by tests, not visually)
+- [ ] `scripts/load_test.py --save` for the measured, simulated failover time and p50/p95
+- [ ] Push to GitHub and confirm the CI workflow goes green (never run on GitHub yet)
+- [ ] Deploy: Upstash → Render → Vercel following `docs/DEPLOY.md`, then `scripts/smoke.sh <render-url>`
+
+Cut (in SPEC order): kind/Kubernetes; Grafana (compose has gateway, Redis and Prometheus only);
+load-test history/charts. Also not built: streaming, per-tenant quotas, per-user auth (see README).
