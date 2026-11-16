@@ -77,6 +77,20 @@ class FallbackStore:
         self.metrics.redis_fallback.inc()
         await self.memory.set_json(key, value, ttl_s)
 
+    async def incr(self, key: str, ttl_s: float) -> int:
+        """Counter for rate limits. INCR, then set the expiry only if none is set yet."""
+        if self.using_redis:
+            try:
+                async def _incr():
+                    n = await self.redis.incr(key)
+                    await self.redis.expire(key, int(ttl_s), nx=True)
+                    return n
+                return int(await asyncio.wait_for(_incr(), self.timeout_s))
+            except REDIS_DOWN as e:
+                self._fall_back(e)
+        self.metrics.redis_fallback.inc()
+        return await self.memory.incr(key, ttl_s)
+
     # ---- switching ----
 
     def _fall_back(self, err: Exception):

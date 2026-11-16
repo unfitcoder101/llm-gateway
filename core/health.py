@@ -15,16 +15,35 @@ from core.errors import RATE_LIMITED, SERVER_ERROR, TIMEOUT
 
 
 class MemoryStore:
-    """Plain dict store for one process."""
+    """Plain dict store for one process. Keys with a TTL are dropped once expired."""
 
     def __init__(self):
         self.data: dict = {}
+        self.expires: dict = {}  # key -> unix time
+
+    def _purge(self):
+        now = time.time()
+        for k in [k for k, t in self.expires.items() if t <= now]:
+            self.data.pop(k, None)
+            self.expires.pop(k, None)
 
     async def get_json(self, key: str):
+        self._purge()
         return self.data.get(key)
 
     async def set_json(self, key: str, value, ttl_s: float | None = None):
         self.data[key] = value
+        if ttl_s:
+            self.expires[key] = time.time() + ttl_s
+        else:
+            self.expires.pop(key, None)
+
+    async def incr(self, key: str, ttl_s: float) -> int:
+        """Add 1 to a counter and return it; the TTL is set on first use."""
+        self._purge()
+        self.data[key] = self.data.get(key, 0) + 1
+        self.expires.setdefault(key, time.time() + ttl_s)
+        return self.data[key]
 
 
 class HealthGate:

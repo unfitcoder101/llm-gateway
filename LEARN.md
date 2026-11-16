@@ -198,3 +198,42 @@ While on memory, the copies stop sharing state (each learns about failures on it
    `memory`, `/metrics` shows `redis_fallback_total` climbing; restart Redis and watch it flip back.
 2. Run two gateways on one Redis, kill Redis, set `chaos/mock-a?mode=fail` on one of them →
    the other one doesn't know (state split brain until Redis returns).
+
+## Slice 7 — public-demo safety
+
+**In plain English**
+Anyone on the internet can hit the demo, so by default they only ever talk to the mocks.
+Groq/Gemini are used only when the server has `DEMO_USE_REAL_PROVIDERS=true` **and** the
+caller sends `Authorization: Bearer <GATEWAY_API_KEY>` (checked in constant time). A wrong
+key is not an error: you are just treated as public (mock only). Each IP gets 30 requests a
+minute, the whole demo gets 500 a day, prompts are capped in size, and answers are capped in
+length. Browsers may only call from allowlisted origins and can never send the chaos token.
+
+**Built** (`core/safety.py`, wired in `main.py`)
+- `real_providers_allowed()` — flag AND key; empty key = nobody gets real providers.
+- Per-IP fixed-window limit (`rl:<bucket>:<ip>:<minute>` counter, 429 + Retry-After);
+  separate buckets for chat and `/chaos`. `X-Forwarded-For` only if `TRUST_PROXY_HEADERS=true`.
+- Daily cap (`cap:<utc-day>` counter, 429 `daily_cap_reached`, Retry-After = until UTC midnight),
+  counted after validation so rate-limited or malformed requests don't burn it.
+- Counters use `store.incr()` → Redis `INCR` + `EXPIRE NX`, or memory with TTL if Redis is down.
+- `clamp_body()` — ≤ 50 messages, ≤ `MAX_INPUT_CHARS` text (string or content parts) → else 413;
+  forwards only `messages, max_tokens, temperature, top_p, stop`; `max_tokens` always set and
+  ≤ `MAX_OUTPUT_TOKENS` (drops `stream`, `tools`, `n`, ...).
+- CORS allowlist from `ALLOWED_ORIGINS`; `x-chaos-token` deliberately not an allowed header;
+  `x-served-by` exposed so the frontend can read it.
+- Chaos: mocks open to everyone (rate limited); real providers still need `x-chaos-token`.
+- Test default caller now carries the key; new tests use `PUBLIC_HEADERS` for anonymous callers.
+
+**3 questions**
+1. Why is a wrong gateway key treated as "public" instead of returning 401? What does each
+   choice reveal to an attacker?
+2. A fixed one-minute window lets a client send 30 at 00:59 and 30 at 01:00. Is that a
+   problem here, and what would a sliding window or token bucket change?
+3. Why is trusting `X-Forwarded-For` dangerous when there is no proxy in front?
+
+**2 ways to break it**
+1. `for i in $(seq 35); do curl -s -o /dev/null -w "%{http_code} " ...; done` → 200 ×30 then 429s.
+   Then add `-H "x-forwarded-for: 1.2.3.$i"`: still limited (proxy headers not trusted). Set
+   `TRUST_PROXY_HEADERS=true` and watch the limit become useless — that's the lesson.
+2. Send `max_tokens: 100000, stream: true, tools: [...]` with a public request and a 5,000-char
+   prompt → 413; shorten it → 200 and the provider only ever sees `max_tokens: 256`.

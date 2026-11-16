@@ -9,6 +9,7 @@ from collections import deque
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
@@ -21,6 +22,8 @@ from core.sanitize import strip_reasoning
 from core.headers import missing_header, too_long_header
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
+from core.safety import (clamp_body, client_ip, daily_cap_wait, rate_limit_wait,
+                         real_providers_allowed)
 from core.state import FallbackStore, make_redis_client
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
@@ -79,6 +82,23 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     app.state.chaos = switch
     app.state.recent = deque(maxlen=RECENT_REQUESTS)  # newest first via appendleft
 
+    # Browsers may only call us from allowlisted origins. x-chaos-token is NOT an
+    # allowed header, so a web page can never send it (only curl/ops tools can).
+    app.add_middleware(
+        CORSMiddleware, allow_origins=s.allowed_origins, allow_methods=["GET", "POST"],
+        allow_headers=["content-type", "authorization", "x-tenant", "x-feature",
+                       "x-request-id"],
+        expose_headers=["x-served-by", "x-request-id", "retry-after"])
+
+    async def too_many(request, bucket: str):
+        """Per-IP rate limit. Returns a 429 response, or None if under the limit."""
+        ip = client_ip(request, s.trust_proxy_headers)
+        wait = await rate_limit_wait(store, f"{bucket}:{ip}", s.rate_limit_per_min, clock())
+        if wait is None:
+            return None
+        return error(429, f"rate limit: {s.rate_limit_per_min} requests per minute per IP",
+                     "rate_limited", {"retry-after": str(wait)})
+
     def by_name(name):
         return next((p for p in app.state.providers if p.name == name), None)
 
@@ -107,6 +127,9 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         return {"providers": providers_out, "requests": list(app.state.recent),
                 "state_backend": getattr(store, "backend", "memory"),
                 "config": {"breaker_open_s": s.breaker_open_s,
+                           "real_providers_enabled": s.demo_use_real_providers,
+                           "rate_limit_per_min": s.rate_limit_per_min,
+                           "daily_cap": s.daily_cap,
                            "chaos_slow_s": s.chaos_slow_s}}
 
     @app.get("/metrics")
@@ -115,6 +138,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     @app.post("/chaos/{provider}")
     async def chaos(provider: str, request: Request, mode: str = "ok"):
+        if limited := await too_many(request, "chaos"):
+            return limited
         p = by_name(provider)
         if p is None:
             return error(404, f"unknown provider: {provider}", "not_found")
@@ -138,6 +163,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         name = too_long_header(request.headers)
         if name:
             return error(400, f"header too long: {name}", "bad_header")
+        if limited := await too_many(request, "chat"):
+            return limited
 
         try:
             body = await request.json()
@@ -145,10 +172,26 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
             return error(400, "body must be JSON", "bad_request")
         if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
             return error(400, "body must be an object with a 'messages' list", "bad_request")
+        body, problem = clamp_body(body, s)
+        if problem:
+            limit = (f"max {s.max_input_chars} characters" if problem == "input_too_long"
+                     else "too many messages")
+            return error(413, f"request too large: {limit}", problem)
 
         rid = request.headers["x-request-id"]
+        # Global daily cap, counted only for requests that will reach a provider.
+        wait = await daily_cap_wait(store, s.daily_cap, clock())
+        if wait is not None:
+            return error(429, f"daily demo cap of {s.daily_cap} requests reached",
+                         "daily_cap_reached", {"retry-after": str(wait), "x-request-id": rid})
+
+        # Real providers need the gateway key (and the demo flag); others get mocks only.
+        providers = app.state.providers
+        if not real_providers_allowed(request.headers.get("authorization"), s):
+            providers = [p for p in providers if not p.is_real]
+
         start = time.perf_counter()
-        result = await route(app.state.providers, body, gate=app.state.gate,
+        result = await route(providers, body, gate=app.state.gate,
                              retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s,
                              call_timeout_s=s.call_timeout_s)
         resp = _respond(result, rid)
