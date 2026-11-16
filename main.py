@@ -6,9 +6,11 @@ import hmac
 import logging
 import time
 from collections import deque
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from config import Settings
 from core.breaker import Breaker
@@ -18,6 +20,8 @@ from core.failover import route
 from core.sanitize import strip_reasoning
 from core.headers import missing_header, too_long_header
 from core.health import HealthGate, MemoryStore
+from core.metrics import Metrics
+from core.state import FallbackStore, make_redis_client
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
 
@@ -46,7 +50,12 @@ def build_providers(s: Settings) -> list:
 def create_app(settings: Settings | None = None, providers: list | None = None,
                clock=time.time) -> FastAPI:
     s = settings or Settings.from_env()
-    store = MemoryStore()
+    metrics = Metrics()
+    if s.redis_url:
+        store = FallbackStore(make_redis_client(s.redis_url, s.redis_timeout_s), metrics,
+                              timeout_s=s.redis_timeout_s, retry_s=s.redis_retry_s)
+    else:
+        store = MemoryStore()  # explicitly configured: no Redis, no warnings
     switch = ChaosSwitch(store)
     raw = build_providers(s) if providers is None else providers
     # Every provider is wrapped so the chaos switch can break it on purpose.
@@ -55,8 +64,16 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     breaker = Breaker(s.breaker_window, s.breaker_min_samples, s.breaker_failure_ratio,
                       s.breaker_open_s, s.breaker_half_open_probes)
 
-    app = FastAPI(title="Self-Healing LLM Gateway")
+    @asynccontextmanager
+    async def lifespan(app):
+        yield
+        if isinstance(store, FallbackStore):
+            await store.close()
+
+    app = FastAPI(title="Self-Healing LLM Gateway", lifespan=lifespan)
     app.state.settings = s
+    app.state.metrics = metrics
+    app.state.store = store
     app.state.providers = wrapped
     app.state.gate = HealthGate(store, breaker, clock=clock)
     app.state.chaos = switch
@@ -88,8 +105,13 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
                 **health[p.name],
             })
         return {"providers": providers_out, "requests": list(app.state.recent),
+                "state_backend": getattr(store, "backend", "memory"),
                 "config": {"breaker_open_s": s.breaker_open_s,
                            "chaos_slow_s": s.chaos_slow_s}}
+
+    @app.get("/metrics")
+    async def prom_metrics():
+        return Response(generate_latest(metrics.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.post("/chaos/{provider}")
     async def chaos(provider: str, request: Request, mode: str = "ok"):

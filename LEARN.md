@@ -164,3 +164,37 @@ Why Groq tripped after 4 failed attempts: one successful Groq call earlier + 4 f
 (2 requests × 1 call + 1 retry) = 5 samples, 80% failed → open. Four failures with *no*
 earlier success would not trip. Retries count as separate samples.
 New tests pin this: 4 failures alone stay closed; 1 ok + 4 fails opens; 4/9 stays closed; 5/10 opens.
+
+## Slice 6 — Redis shared state with in-memory fallback
+
+**In plain English**
+Breaker state, 429 cooldowns and the chaos switch now live in Redis, so two gateway copies
+agree on "mock-a is broken". If Redis dies, the gateway keeps answering: it prints one loud
+`REDIS UNREACHABLE` warning, switches to its own memory, and pings Redis every 2 s in the
+background. When Redis answers again it prints `REDIS BACK` and switches back.
+While on memory, the copies stop sharing state (each learns about failures on its own).
+
+**Built**
+- `core/state.py`: `FallbackStore` — Redis with a 0.25 s deadline per call, client retries
+  turned off, memory fallback, background reconnect, `try_reconnect()`.
+- `core/metrics.py`: `redis_fallback_total` (counts every state read/write served from memory
+  because Redis was down — one chat request does several, so it rises faster than requests)
+  and `redis_up` (1/0). `GET /metrics` exposes them (the rest of the metrics come in slice 8).
+- `/status` now shows `state_backend: "redis" | "memory"`.
+- `REDIS_URL=` (empty) = memory only on purpose, no warnings.
+- Tests: fake-Redis unit tests + two real `redis-server` tests (two instances share state;
+  kill Redis → still 200, counter rises → restart → back on Redis).
+- Measured locally (mock providers, simulated): killed Redis, next 3 requests all 200,
+  `redis_fallback_total` went 0 → 24, `redis_up` 1 → 0, back to Redis within the 3 s I waited.
+
+**3 questions**
+1. Why don't we try Redis on every call while degraded, and what would that cost each request?
+2. When Redis comes back, why do we throw away what was written to memory instead of copying it in?
+3. What can go wrong when two instances do read-modify-write on the same breaker key at the
+   same moment? (Hint: last write wins — fine for a demo, what would you use for real?)
+
+**2 ways to break it**
+1. `redis-cli shutdown nosave` while sending requests → answers keep coming, `/status` says
+   `memory`, `/metrics` shows `redis_fallback_total` climbing; restart Redis and watch it flip back.
+2. Run two gateways on one Redis, kill Redis, set `chaos/mock-a?mode=fail` on one of them →
+   the other one doesn't know (state split brain until Redis returns).
