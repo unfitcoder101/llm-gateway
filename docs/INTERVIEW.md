@@ -62,7 +62,8 @@ never fixed. So the gateway returns 502 `provider_auth_error` and logs an error.
 
 **4. Why doesn't a 429 count as a breaker failure?**
 A 429 is the provider saying "you're sending too much", with a time to wait. We respect that time
-directly (a cooldown) instead of guessing with the breaker.
+directly (a cooldown) instead of guessing with the breaker. An experiment I expected to show the breaker
+handling a 429 storm instead showed the cooldown doing it after one call (`docs/EXPERIMENTS.md`).
 
 **5. Why fall back to memory when Redis is down, instead of failing?**
 Redis is there to *share* state, not to serve answers. Losing it should make us less coordinated, not
@@ -80,9 +81,10 @@ string), so they could blow up Prometheus memory, and they'd leak customer names
 Labels here are provider names and HTTP status only — small, fixed sets.
 
 **8. Fixed window vs sliding window rate limit?**
-Fixed window: count requests per clock minute — one Redis `INCR` per request, simple. Weakness: a
-client can send the full limit at 00:59 and again at 01:00 (twice the limit in two seconds). A sliding
-window or token bucket smooths that, at the cost of more state per client. For a demo, fixed is enough.
+Fixed window: count requests per clock minute, one Redis `INCR` each. Weakness: a client can send the
+full limit at 00:59 and again at 01:00. We started there and later replaced it with a sliding window
+(a Redis Lua script with an in-memory twin; `tests/test_atomic.py::test_sliding_window_blocks_the_0059_0100_burst`),
+at the cost of storing one timestamp per request inside the window.
 
 **9. Why is public chaos mock-only?**
 Chaos on a real provider changes how the gateway treats it for everyone (it can open its breaker),

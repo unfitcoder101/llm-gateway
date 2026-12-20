@@ -4,14 +4,14 @@ Work in order. Each step has a target file, what to prove with tests, and a poin
 
 | # | Build | Prove with tests | Read first |
 |---|---|---|---|
-| 1 | `core/breaker.py`: pure function over a result window and a clock | opens at the ratio, half-open probe limit, closes on success, Hypothesis: never negative counts | CONCEPTS 1 |
-| 2 | `core/failover.py`: ordered providers, retry with backoff, 429 cooldown, 401 stops | each error type goes down its own path | CONCEPTS 2 |
+| 1 | `core/breaker.py`: pure function over a result window and a clock | opens at the ratio, half-open probe limit, closes on success, Hypothesis: never negative counts | LEARN.md (breaker slice) |
+| 2 | `core/failover.py`: ordered providers, retry with backoff, 429 cooldown, 401 stops | each error type goes down its own path | LEARN.md slices 2-3 |
 | 3 | `core/headers.py`: required headers with clear 400s | missing / too long / bad run id | LEARN slice 1 |
 | 4 | Sliding-window limiter as a pure function, then as a Redis Lua script with an in-memory twin | same decisions in both implementations (property test) | CONCEPTS 4 |
 | 5 | Budgets with reserve/settle/release | no double-spend under concurrency | CONCEPTS 5 |
 | 6 | SSE streaming with a commit point | failover before first chunk, interruption event after, cancel propagates | `docs/STREAMING.md` |
-| 7 | Tracing with redaction and tenant isolation | other tenant gets 404 | CONCEPTS 6 |
-| 8 | Run forensics: first observed failure vs inferred cause | `confirmed` is never true | CONCEPTS 7 |
+| 7 | Tracing with redaction and tenant isolation | other tenant gets 404 | CONCEPTS 1 |
+| 8 | Run forensics: first observed failure vs inferred cause | `confirmed` is never true | CONCEPTS 3 |
 | 9 | Eval harness: scorers, bootstrap CI, regression gate | gate fails on a worse variant, passes on identical | `docs/EVALS.md` |
 | 10 | Agent loop and path-confined tools | traversal, absolute path, symlink escapes | CONCEPTS 9 |
 | 11 | Bench with paired statistics | ON vs OFF per scenario | `docs/BENCH.md` |

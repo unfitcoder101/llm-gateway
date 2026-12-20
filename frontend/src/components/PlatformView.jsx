@@ -101,7 +101,7 @@ export default function PlatformView() {
       <div className="grid2">
         <section className="panel"><h2>agent bench <span className="dim">simulated · {data.bench.tasks} tasks × {data.bench.repeats} repeats</span></h2>
           <BenchTable bench={data.bench} />
-          <p className="small dim">The gateway cannot heal a provider that answers 200 with junk (bad_json): that needs output validation.</p></section>
+          <p className="small dim">With an output contract the gateway fails over from a provider that answers 200 with junk (bad_json); it cannot judge valid-but-wrong JSON.</p></section>
         <section className="panel"><h2>latest eval <span className="dim">synthetic replay</span></h2>
           <p className="big">{pct(ev.pass_rate, 1)} <span className="dim small">95% CI {pct(ev.ci95[0])}–{pct(ev.ci95[1])} · n={ev.n}</span></p>
           <p className="small dim">{data.eval.label}. The regression gate demo: a deliberately worse prompt scored {pct(data.eval.regression_gate_demo.worse_variant_overall.pass_rate, 1)} and fails the gate.</p>

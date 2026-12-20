@@ -58,7 +58,7 @@
   }
  },
  "bench": {
-  "source": "docs/results/bench-mock-r3.json",
+  "source": "docs/results/bench-mock-r3-contracts.json",
   "label": "simulated, mock providers, local machine",
   "repeats": 3,
   "tasks": 24,
@@ -72,7 +72,7 @@
     "on": 0.9861
    },
    "flaky_provider": {
-    "off": 0.7639,
+    "off": 0.6944,
     "on": 0.9861
    },
    "provider_slow": {
@@ -81,7 +81,7 @@
    },
    "bad_json": {
     "off": 0.0,
-    "on": 0.0
+    "on": 0.9861
    },
    "mid_stream_break": {
     "off": 0.0,
@@ -369,7 +369,7 @@
  },
  "experiments": {
   "source": "docs/results/experiments.json",
-  "git_sha": "38129b5",
+  "git_sha": "56e9eba",
   "verdicts": {
    "redis_killed": {
     "title": "Redis killed mid-traffic",
@@ -380,8 +380,8 @@
     "verdict": "matched"
    },
    "429_storm": {
-    "title": "429 storm from one provider",
-    "verdict": "did NOT match"
+    "title": "429 storm from one provider (re-run after diagnosis)",
+    "verdict": "matched"
    },
    "all_down": {
     "title": "All providers down, then back",

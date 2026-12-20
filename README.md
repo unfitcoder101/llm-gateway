@@ -83,20 +83,20 @@ scripts/chaos_demo.sh
 
 ## Measured results (saved raw in `docs/results/`; simulated)
 
-**Agent bench** (24 tasks x 3 repeats, scripted mock agent, `docs/results/bench-mock-r3.md`): pass rate with the gateway protections off vs on.
+**Agent bench** (24 tasks x 3 repeats, scripted mock agent, `docs/results/bench-mock-r3-contracts.md`, simulated): pass rate with the gateway protections off vs on.
 
 | simulated fault | protections off | protections on |
 |---|---|---|
 | none | 99% | 99% |
 | provider_down | 0% | 99% |
-| flaky_provider | 76% | 99% |
+| flaky_provider | 69% | 99% |
 | provider_slow | 0% | 99% |
-| bad_json | 0% | 0% |
+| bad_json | 0% | 99% |
 | mid_stream_break | 0% | 99% |
 
-`bad_json` is **not** improved: the junk arrives as HTTP 200, which failover cannot see. Output validation is the layer for that, and it is not wired into failover (known gap).
+"On" includes output-contract validation (ADR 0008): the agent declares `x-expect: json` and the gateway fails over when a provider answers HTTP 200 with junk (`bad_json`). Before contracts existed the same scenario scored 0% vs 0% (`docs/results/bench-mock-r3.md`). The mock agent's own seeded mistakes cap the best case near 99%. This checks the mechanism on a scripted mock; it says nothing about real models, and valid-but-wrong JSON is still invisible to the gateway.
 **Eval harness** on a synthetic replay cassette: 88.8% overall (n=161); it proves the harness and the regression gate work, not any model's quality.
-**Routing, cache, guardrails, experiments, multi-replica:** `docs/ROUTING-CACHE.md`, `docs/EXPERIMENTS.md`, `docs/results/guardrails-eval.md`, `docs/MULTI-REPLICA.md`. Headlines: no threshold makes the trigram semantic cache safe; even a real embedder reused ~13% of near-miss pairs at 0.9; a 20% retry budget cut retry amplification from 4.0x to about 1.4x; checking a canary after every request at alpha 0.05 wrongly rolled back about a quarter of identical variants, so the default alpha is now 0.001.
+**Routing, cache, guardrails, experiments, multi-replica:** `docs/ROUTING-CACHE.md`, `docs/EXPERIMENTS.md`, `docs/results/guardrails-eval.md`, `docs/MULTI-REPLICA.md`. Headlines: no threshold makes the trigram semantic cache safe; even a real embedder reused ~13% of near-miss pairs at 0.9; a 20% retry budget cut retry amplification from 4.0x to about 1.4x (`docs/EXPERIMENTS.md`); checking a canary after every request at alpha 0.05 wrongly rolled back about a quarter of identical variants, so the default alpha is now 0.001.
 
 ## Reliability mechanisms
 Circuit breaker (ratio over a count window, half-open probes), retries with backoff and jitter, retry budget, hedging with a budget, concurrency limits with shedding, atomic Redis primitives with identical in-memory twins, idempotency keys, request coalescing, tenant budgets in micro-USD, SSE commit-point rule. Tested with unit tests, Hypothesis property tests, a real-socket disconnect test, real-Redis tests and mutation testing (mutmut 94.3%, `docs/results/mutation.md`).
@@ -133,7 +133,7 @@ Reproduce results: `python -m bench.run --repeats 3 ...`, `python -m evals.route
 ## Known limitations
 - Golden-set labels are all `draft` until a human reviews them; the judge is not calibrated against humans beyond a 14-item file.
 - Routing and cascade evidence is synthetic (assumed tier accuracies). The API embedder was never exercised (needs a key).
-- Output guardrails and prompt-rollout outcomes do not apply to streaming; a guardrail finding does not trigger failover.
+- Output contracts, output guardrails and prompt-rollout outcomes do not apply to streaming (the first byte is already sent). A PII/secret guardrail finding flags or blocks but does not trigger failover; only a broken output *contract* does.
 - Cache, coalescing, retry/hedge budgets and rollout statistics are per replica; traces are per process SQLite.
 - Mid-stream failures cannot be healed by the gateway (only by the caller retrying).
 - Docker, nginx, Grafana and `promtool` were not run; configs are syntax-checked only. The frontend was built and unit-tested, not browser-tested.

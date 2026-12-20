@@ -18,7 +18,7 @@ def load(name):
 def main():
     ev = load("evals-replay-baseline.json")
     worse = load("evals-replay-worse.json")
-    bench = load("bench-mock-r3.json")
+    bench = load("bench-mock-r3-contracts.json")
     route = load("routing-synthetic.json")
     sem_t, sem_l = load("semantic-sweep-trigram.json"), load("semantic-sweep-local.json")
     guard = load("guardrails-eval.json")
@@ -29,7 +29,7 @@ def main():
                  "overall": ev["summary"]["overall"], "per_category": ev["summary"]["per_category"],
                  "regression_gate_demo": {"worse_variant_overall": worse["summary"]["overall"],
                                           "source": "docs/results/evals-replay-worse.json"}},
-        "bench": {"source": "docs/results/bench-mock-r3.json", "label": bench["meta"]["label"],
+        "bench": {"source": "docs/results/bench-mock-r3-contracts.json", "label": bench["meta"]["label"],
                   "repeats": bench["meta"]["repeats"], "tasks": bench["meta"]["tasks"],
                   "scenarios": {s: {"off": m["protections_off"]["pass_rate"], "on": m["protections_on"]["pass_rate"]}
                                 for s, m in bench["summary"].items()}},
