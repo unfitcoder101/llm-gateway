@@ -78,3 +78,23 @@ async def test_replay_miss_fails_loudly(client):
     r = await client.post("/v1/chat/completions", headers={"x-tenant": "t", "x-feature": "f",
                           "x-request-id": "x1"}, json={"messages": [{"role": "user", "content": "unrecorded"}]})
     assert r.status_code == 502 and "rejected the request" in r.json()["error"]["message"]
+
+
+async def test_judge_must_differ_from_tested_provider(settings):
+    from evals.judge import SameProviderError, judge_one, judge_report, load_calibration
+    from tests.conftest import FakeProvider
+
+    class Judge(FakeProvider):
+        async def chat(self, body):
+            return {"choices": [{"message": {"content": "GOOD"}}]}
+
+    app = create_app(settings, providers=[Judge("mock-judge")])
+    jc = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://j")
+    assert await judge_one(jc, "q", "a", "mock-replay", "j1") is True
+    with pytest.raises(SameProviderError):
+        await judge_one(jc, "q", "a", "mock-judge", "j2")
+    items = load_items(["factual_qa"])[:3]
+    results = [{"id": it["id"], "status": 200, "response": "x", "served_by": "mock-replay"} for it in items]
+    rep = await judge_report(jc, items, results, load_calibration())
+    assert rep["judged"] == 3 and rep["judge_good_rate"] == 1.0
+    assert rep["calibration"]["accuracy"] == 0.5     # always-GOOD judge on a 50/50 calibration set

@@ -180,8 +180,15 @@ async def main_async(a) -> int:
         headers["authorization"] = f"Bearer {os.environ[a.api_key_env]}"  # read from env only
     async with httpx.AsyncClient(base_url=a.url, timeout=60) as client:
         results = await run_eval(client, items, a.variant, a.concurrency, a.max_rpm, headers, a.stream)
+    judge = None
+    if a.judge_url:
+        from evals.judge import judge_report, load_calibration
+        async with httpx.AsyncClient(base_url=a.judge_url, timeout=60) as jc:
+            judge = await judge_report(jc, items, results, load_calibration(), headers)
     report = make_report(Path(a.out).name, results, a.variant, items, "python -m evals.run " + " ".join(sys.argv[1:]),
                          a.label)
+    if judge:
+        report["judge"] = judge
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out + ".json").write_text(json.dumps(report, indent=1))
     Path(a.out + ".md").write_text(to_markdown(report))
@@ -199,6 +206,7 @@ def parse_args(argv=None):
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--stream", action="store_true", help="use SSE streaming to measure time-to-first-token")
     p.add_argument("--api-key-env", default="", help="NAME of an env var holding the gateway key")
+    p.add_argument("--judge-url", default="", help="a SECOND gateway whose provider differs from the tested one")
     p.add_argument("--label", default=LABEL)
     p.add_argument("--out", required=True, help="path prefix for .json and .md")
     return p.parse_args(argv)

@@ -43,3 +43,43 @@ def agreement(truth: list[bool], judged: list[bool | None]) -> dict:
     kappa = 0.0 if expected == 1 else (acc - expected) / (1 - expected)
     return {"n": n, "accuracy": round(acc, 3), "kappa": round(kappa, 3),
             "unparseable": sum(1 for j in judged if j is None)}
+
+
+class SameProviderError(RuntimeError):
+    """The judge was served by the same provider as the system under test."""
+
+
+async def judge_one(client, question: str, answer: str, tested_provider: str | None,
+                    request_id: str, headers: dict | None = None) -> bool | None:
+    """Ask the judge gateway to grade one answer. Refuses to use the tested provider as judge."""
+    r = await client.post("/v1/chat/completions", json={
+        "messages": judge_messages(question, answer), "temperature": 0, "max_tokens": 5},
+        headers={"x-tenant": "eval", "x-feature": "eval-judge", "x-request-id": request_id,
+                 **(headers or {})})
+    if r.status_code != 200:
+        return None
+    if tested_provider and r.headers.get("x-served-by") == tested_provider:
+        raise SameProviderError(
+            f"judge was served by {tested_provider}, the provider under test: self-preference bias")
+    return parse_verdict(r.json()["choices"][0]["message"]["content"] or "")
+
+
+async def judge_report(client, items: list[dict], results: list[dict], calibration: list[dict],
+                       headers: dict | None = None) -> dict:
+    """Judge every passing-or-failing answer, and measure the judge on the calibration set.
+    Reported SEPARATELY from deterministic pass rates."""
+    by_id = {it["id"]: it for it in items}
+    verdicts = {}
+    for r in results:
+        if r["status"] != 200:
+            continue
+        q = by_id[r["id"]]["messages"][-1]["content"]
+        verdicts[r["id"]] = await judge_one(client, q, r["response"], r["served_by"],
+                                            f"judge-{r['id']}", headers)
+    cal = [await judge_one(client, c["question"], c["answer"], None, f"cal-{i}", headers)
+           for i, c in enumerate(calibration)]
+    good = [v for v in verdicts.values() if v is True]
+    return {"judged": len(verdicts), "judge_good_rate": round(len(good) / max(1, len(verdicts)), 4),
+            "unparseable": sum(1 for v in verdicts.values() if v is None),
+            "calibration": agreement([c["label"] for c in calibration], cal),
+            "note": "LLM-judge scores are separate from deterministic pass rates; see docs/EVALS.md"}
