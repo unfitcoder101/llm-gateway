@@ -1,6 +1,6 @@
 # STATE (read me first if you are continuing this work without the chat)
 
-Branch: `platform` (never push; never deploy; never read `.env`; never call real providers).
+Branch: `deploy-prep` (from `main`; never push or deploy from here without being asked; never read `.env`; never call real providers; do not start Docker for this branch's work).
 Python: `.venv` (uv, Python 3.14). Run tests: `.venv/bin/python -m pytest -q`. Lint: `.venv/bin/ruff check .`
 Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config.py`.
 
@@ -63,3 +63,14 @@ Code measured at `2445a78`; everything after it is results, docs, tests and the 
 - Measurements re-run: experiments (8/8 matched), agent bench, load test (`--save` crash fixed), mutation (97.2%).
 **Still NOT verified:** GitHub Actions on GitHub (never pushed; `origin` points at a repo that did not exist), Render/Vercel deploy, any real provider, human review of the 161 golden labels, browsers other than headless Chromium, the torch parity test in the normal venv, Grafana looked at by a person.
 **Docker cleanup:** compose torn down (`docker compose down`); no `llmgw` containers remain. Other containers on the machine belong to another project and were not touched.
+
+## Deploy prep (branch `deploy-prep`, aimed at the first Upstash + Render + Vercel deploy)
+**Done and tested (fakes, a local mock gateway, a local redis-server; raw output in docs/results/deploy-prep-verification.txt):**
+- Upstash audit: every Redis command and Lua script listed with the Upstash page that documents it (docs/DEPLOY.md). All supported on paper; `MGET` billing over TCP not confirmed. Rejected `EXPIRE NX`/`EVAL` -> plain-command alternative (`core/compat.py`, not atomic) with a `REDIS FEATURE UNSUPPORTED` log and `redis_unsupported_total` / `redis_compat_ops_total`. Other error replies -> `REDIS COMMAND REJECTED` log + `redis_command_errors_total`, served from memory, backend stays `redis` (no flapping). Before: any error reply logged "UNREACHABLE" and flipped to memory.
+- `REDIS_CONNECT_TIMEOUT_S` (default 5.0) separate from `REDIS_TIMEOUT_S` (default now 1.0, was 0.25); the first call and every reconnect ping get the connect allowance; startup `warm_up()` opens the connection. `rediss://` verified to select redis-py's TLS class (no real handshake).
+- `/status` is 4 Redis commands for any provider count (was 3 x providers + 2). A plain chat request is 9 commands (13 billed). Pinned by tests/test_redis_load.py.
+- Frontend: `VITE_POLL_MS` (default 5000, min 1000), polling pauses while the tab is hidden (frontend/src/lib/poller.js, 6 new vitest tests).
+- `scripts/postdeploy_check.sh <gw> <ui> [--skip-burst]` (PASS/FAIL table, exit 1 on FAIL, no credentials sent; the rate-limit check sends limit+1 chat requests, announced at the top and runs last) and `scripts/predeploy_check.sh [--quick]` (+ scripts/predeploy_checks.py). docs/DEPLOY.md has the audit, command counts and a troubleshooting table.
+- `.coverage` is no longer tracked.
+**Not done / unverified:** nothing was run against a real Upstash, Render or Vercel; what Upstash does after the free 500K commands, its free connection limit, and whether TCP `MGET` bills as one command are unknown; Render's idle time and `X-Forwarded-For` shape are unconfirmed (PROXY_HOPS stays 0 until you run the DEPLOY.md section 6 check); stale-connection behaviour after a Render sleep (redis-py has no retries here) is untested; mutation testing was not re-run (the changed code is core/state.py, outside the mutated core).
+**Next, in order:** `scripts/predeploy_check.sh`; push the branch (you); Upstash -> Render -> Vercel as in docs/DEPLOY.md; then `scripts/postdeploy_check.sh $GW $UI`.

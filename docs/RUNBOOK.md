@@ -53,7 +53,8 @@ curl -s $GW/metrics | grep -E '^redis_(up|fallback_total)'    # redis_up 0.0, fa
 ```
 **Fix:** start Redis / fix `REDIS_URL` (Upstash URL must start with `rediss://`). The gateway pings
 every `REDIS_RETRY_S` (2 s) and logs `REDIS BACK - shared state restored` by itself — no restart.
-If it flaps on Render + Upstash, the region is too far for `REDIS_TIMEOUT_S` (0.25 s): raise it.
+If it flaps on Render + Upstash, the region is too far for `REDIS_TIMEOUT_S` (1.0 s) or `REDIS_CONNECT_TIMEOUT_S` (5.0 s): raise it, or recreate the database nearer.
+`REDIS COMMAND REJECTED` in the logs means Redis answered with an error (not an outage): see `redis_command_errors_total` and docs/DEPLOY.md.
 State written to memory during the outage is discarded when Redis returns.
 
 ## 429 daily cap reached

@@ -137,7 +137,7 @@ def test_secret_pattern_catches_typical_key_shapes_and_ignores_normal_text():
     line = next(ln for ln in SCRIPT.read_text().splitlines() if ln.startswith("PATTERN="))
     pattern = line.split("'", 2)[1]
     leaks = ["gsk_" + "a" * 30, "AIza" + "B" * 35, "sk-" + "c" * 30, "rediss://default:pw123@host.io:6379",
-             "Authorization: Bearer " + "d" * 30, "-----BEGIN RSA PRIVATE KEY-----", "x.upstash.io"]
+             "Authorization: Bearer " + "d" * 30, "-----BEGIN " + "RSA PRIVATE KEY-----", "x.upstash.io"]
     clean = ["x-served-by: mock-a", '{"state_backend":"redis"}', "redis_up 1.0", "retry-after: 12"]
     for text in leaks:
         assert re.search(pattern, text), text

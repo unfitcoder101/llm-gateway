@@ -1,0 +1,115 @@
+# deploy-prep verification, 2026-12-20T22:52Z, git 518baea + uncommitted docs; local machine; fakes, local mock gateway, local redis-server (no real Upstash/Render/Vercel)
+
+$ scripts/predeploy_check.sh
+
+== static checks (render.yaml, vercel.json, VITE_ variables)
+ok   render.yaml env vars are read by config.py and documented
+ok   render.yaml has no real values
+ok   frontend/vercel.json parses
+ok   VITE_ variables contain no secrets
+
+== secret scan
+secret scan: 0 finding(s) in 323 tracked files
+
+== ruff
+All checks passed!
+
+== mypy
+Success: no issues found in 67 source files
+
+== tests + coverage gate
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 43%]
+s....................................................................... [ 58%]
+........................................................................ [ 72%]
+........................................................................ [ 87%]
+...............................................................          [100%]
+=============================== warnings summary ===============================
+tests/test_forensics.py::test_export_redacts_pii
+  /Users/harshvardhankasliwal/dev/llm-gateway/.venv/lib/python3.14/site-packages/pydantic/_internal/_schema_generation_shared.py:73: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16e2f0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_forensics.py::test_export_redacts_pii
+  /Users/harshvardhankasliwal/dev/llm-gateway/.venv/lib/python3.14/site-packages/pydantic/_internal/_schema_generation_shared.py:73: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16c6d0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_forensics.py::test_export_redacts_pii
+  /Users/harshvardhankasliwal/dev/llm-gateway/.venv/lib/python3.14/site-packages/pydantic/_internal/_schema_generation_shared.py:73: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16f3d0>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_forensics.py::test_export_redacts_pii
+  /Users/harshvardhankasliwal/dev/llm-gateway/.venv/lib/python3.14/site-packages/pydantic/_internal/_schema_generation_shared.py:73: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16d030>
+    def __init__(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_guardrails_prompts.py::test_flag_mode_reports_but_does_not_change_the_answer
+  /Users/harshvardhankasliwal/dev/llm-gateway/.venv/lib/python3.14/site-packages/pydantic/fields.py:846: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16c8b0>
+    @staticmethod
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_guardrails_prompts.py::test_blocked_or_flagged_output_is_not_cached
+  /Users/harshvardhankasliwal/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/inspect.py:3028: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d16dd50>
+    params = OrderedDict((param.name, param) for param in parameters)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.6-final-0 _______________
+
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+core/__init__.py          0      0      0      0   100%
+core/atomic.py            3      0      0      0   100%
+core/auth.py             32      0     16      0   100%
+core/breaker.py          50      0     18      0   100%
+core/budget.py           60      3     16      2    93%   92, 101, 104
+core/cache.py            75      1     22      2    97%   93->90, 104
+core/catalog.py          14      2      4      0    89%   39-40
+core/chaos.py            60      5     20      4    89%   42, 74, 76, 78-79
+core/coalesce.py         34      0      4      0   100%
+core/compat.py           27     15     10      2    38%   16-17, 21-27, 31-35, 42
+core/contract.py         69      5     38      3    91%   40-41, 56, 58->63, 72-73
+core/cost.py             12      1      2      1    86%   26
+core/demo.py             34      0      6      0   100%
+core/embed.py            44     13      2      0    72%   58-62, 65-68, 75-77, 80-81
+core/errors.py           39      0     10      0   100%
+core/failover.py        164      1     68      2    99%   126, 209->201
+core/guardrails.py       50      0     14      0   100%
+core/headers.py          29      1     16      1    96%   27
+core/health.py          102      2     22      1    98%   29-30
+core/idempotency.py      42      3     12      1    89%   50-52
+core/limiter.py           7      0      4      0   100%
+core/metrics.py          51      0     10      0   100%
+core/ml_router.py        17      0      0      0   100%
+core/pipeline.py        372     26    136     13    92%   97-98, 115, 129-130, 163, 177-180, 240-242, 246, 250->252, 253, 295, 349, 377-378, 387->389, 390, 415->417, 423, 466, 483-484, 490-491
+core/prompts.py          76      2     24      0    98%   51-52
+core/protect.py          31      0      4      0   100%
+core/redact.py           24      3      8      2    84%   31-32, 35
+core/router.py           69      3     22      1    96%   67, 111-112
+core/safety.py           63      5     28      3    91%   69, 85, 88, 95-96
+core/sanitize.py         11      0      8      0   100%
+core/state.py           176      7     30      7    93%   124, 147, 152->154, 161->171, 166, 228->232, 235->exit, 242-243, 265-266
+core/streaming.py       135     19     32      8    83%   37, 48, 52->46, 54-56, 69-77, 79->81, 83->85, 90, 97-98, 147-148, 176->exit, 178->exit
+core/trace.py            81      4     12      0    96%   47-52
+-----------------------------------------------------------------
+TOTAL                  2053    121    618     53    93%
+Required test coverage of 90% reached. Total coverage: 92.96%
+494 passed, 1 skipped, 6 warnings in 27.44s
+
+PREDEPLOY: all checks passed
+
+$ (cd frontend && npm test && npm run build && npm audit --omit=dev)
+ Test Files  6 passed (6)
+      Tests  31 passed (31)
+✓ built in 75ms
+found 0 vulnerabilities

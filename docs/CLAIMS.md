@@ -80,7 +80,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | I2 | Contracts let the gateway fail over from HTTP-200 junk; valid-but-wrong JSON is invisible | R26, M1 | TEST + RESULT |
 | I3 | "Mutation testing took the core from 79% to 97%" (breaker, limiter, failover only, not the whole core) | R46 | RESULT |
 | I4 | "Experiments: one hypothesis wrong (429), one exposed a design flaw (peeking)" | `docs/EXPERIMENTS.md` | RESULT |
-| I5 | Breaker 10/5/50%, 30 s open, 3 probes, redis timeout 0.25 s, background ping every 2 s | `tests/test_slice4_breaker.py`, `tests/test_slice6_state.py::test_hung_redis_hits_short_timeout`, `config.py` defaults | TEST + CODE |
+| I5 | Breaker 10/5/50%, 30 s open, 3 probes, redis command timeout 1.0 s (was 0.25 s before the deploy-prep change), connect timeout 5.0 s, background ping every 2 s | `tests/test_slice4_breaker.py`, `tests/test_slice6_state.py::test_hung_redis_hits_short_timeout`, `tests/test_redis_remote.py::test_documented_defaults_suit_a_remote_tls_redis`, `config.py` defaults | TEST + CODE |
 | I6 | Public chaos is mock-only; real needs `x-chaos-token`, not CORS-allowed | `tests/test_slice5_mock_chaos_status.py::test_chaos_on_real_provider_needs_token`, `tests/test_slice7_safety.py::test_browser_cannot_send_chaos_token` | TEST |
 | I7 | Tenant is not a Prometheus label | R44 | TEST |
 | I8 | Sliding window replaced the fixed window | R12 | TEST |
@@ -97,6 +97,19 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | C6 | Section 14 peeking inflates false rollbacks; stricter alpha default | R32, M6 | TEST + RESULT |
 | C7 | Section 15 guardrail limits (misses listed) | M8 | RESULT |
 | C8 | Sections 1-8 mention "95%" / "5%" figures only as definitions (CI level, alpha), not as measurements | `docs/CONCEPTS.md` lines containing `95%` and `5%` | CODE |
+
+## Deploy preparation (branch deploy-prep; nothing was deployed or run against a real Upstash/Render/Vercel)
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| D1 | Every Redis command and Lua script the gateway uses is listed in docs/DEPLOY.md with the Upstash page that documents it | `docs/DEPLOY.md` (Upstash audit); `core/state.py`, `core/atomic.py`, `core/compat.py` | CODE + docs read 2026-12-21; **not run on Upstash** |
+| D2 | `rediss://` URLs select redis-py's TLS connection class; command and connect timeouts are separate and both applied | `tests/test_redis_remote.py::test_rediss_url_uses_tls_and_both_timeouts_are_applied` | TEST (no real TLS handshake) |
+| D3 | A slow first connection does not push the gateway into memory fallback; a slow command afterwards still does; recovery still works | `tests/test_redis_remote.py::test_slow_first_connection_does_not_push_us_into_memory`, `tests/test_redis_remote.py::test_after_the_first_success_the_short_command_deadline_applies_again`, `tests/test_redis_remote.py::test_recovery_ping_gets_the_connect_allowance_and_switches_back` | TEST (fakes) |
+| D4 | A server that rejects `EXPIRE NX` or `EVAL` gets a weaker alternative with a loud log and counters, never silently; other error replies are counted and logged, not treated as an outage | `tests/test_redis_remote.py::test_expire_nx_rejected_uses_the_plain_alternative_loudly`, `tests/test_redis_remote.py::test_lua_rejected_uses_plain_commands_loudly`, `tests/test_redis_remote.py::test_other_command_errors_are_counted_logged_and_served_from_memory` | TEST (fakes). The Lua alternative is not atomic (stated in the log line and docs) |
+| D5 | `/status` makes 4 Redis commands whatever the provider count (was 3 x providers + 2); one plain chat request makes 9 commands, 13 as Upstash bills them | `tests/test_redis_load.py::test_status_makes_four_commands_whatever_the_provider_count`, `tests/test_redis_load.py::test_status_commands_do_not_grow_with_providers`, `tests/test_redis_load.py::test_one_chat_request_command_count_is_recorded` | TEST (client-side count; the 13 adds the redis.call counts read from the Lua source and Upstash's billing rule) |
+| D6 | The UI polls every `VITE_POLL_MS` (default 5000, minimum 1000) and pauses while the tab is hidden | `frontend/src/lib/poller.test.js` (vitest) | TEST (fake timers; not watched in a real browser) |
+| D7 | `scripts/postdeploy_check.sh` prints a PASS/FAIL table, exits non-zero on a FAIL and sends no credentials | `tests/test_postdeploy_check.py::test_clean_run_passes_every_check_and_exits_zero`, `tests/test_postdeploy_check.py::test_memory_backend_fails_the_redis_row_and_exit_code_is_nonzero`, `tests/test_postdeploy_check.py::test_script_never_sends_credentials_or_reads_secret_env` | TEST against a local mock gateway + real local redis-server; **not run against a deployment** |
+| D8 | `scripts/predeploy_check.sh` catches undocumented env vars, real values in render.yaml, bad vercel.json, secrets in VITE_ variables | `tests/test_predeploy_checks.py::test_real_repo_passes_every_static_check`, `tests/test_predeploy_checks.py::test_unknown_env_var_in_render_yaml_is_caught`, `tests/test_predeploy_checks.py::test_secret_in_a_vite_variable_is_caught` | TEST |
+| D9 | What Upstash does when the free 500K monthly commands are used up; the free plan's connection limit; whether `MGET` is billed as one command over TCP; Render's idle time and how Render builds `X-Forwarded-For` | none found on the pages read | **UNVERIFIED** (see docs/DEPLOY.md troubleshooting) |
 
 ## Softened or removed in this pass
 - README claimed `bad_json` "is not improved" and listed "a guardrail finding does not trigger failover" as the reason: updated after ADR 0008 (contracts), PII/secret guardrails still do not trigger failover.

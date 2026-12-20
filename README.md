@@ -112,7 +112,7 @@ Circuit breaker (ratio over a count window, half-open probes), retries with back
 - Threat model: `docs/THREAT-MODEL.md`.
 
 ## Known limitations
-- **Never verified:** any real provider (quality, latency, cost, uptime: no real call was ever made); the GitHub Actions run (the repo was never pushed; the CI jobs were replayed locally, see `docs/results/ci-dry-run*.txt`); a Render or Vercel deployment.
+- **Never verified:** any real provider (quality, latency, cost, uptime: no real call was ever made); the GitHub Actions run (the repo has since been pushed but its run was not checked; the CI jobs were replayed locally, see `docs/results/ci-dry-run*.txt`); a Render, Vercel or Upstash deployment (the deploy guide, `scripts/predeploy_check.sh` and `scripts/postdeploy_check.sh` were tested only against a local mock gateway and a local `redis-server`; Upstash compatibility was checked against its documentation, not against a real database).
 - Browser checks used headless Chromium only (two widths); other browsers and real devices were not tried. Grafana was queried through its API, not looked at by a person.
 - Golden-set labels are all `draft` until a human reviews them (`python -m evals.review`); the judge is not calibrated against humans beyond a 14-item file.
 - Routing and cascade evidence is synthetic (assumed tier accuracies). The API embedder was never exercised (needs a key).
@@ -120,7 +120,7 @@ Circuit breaker (ratio over a count window, half-open probes), retries with back
 - Cache, coalescing, retry/hedge budgets and rollout statistics are per replica; traces are per process SQLite.
 - Mid-stream failures cannot be healed by the gateway (only by the caller retrying).
 - Mock latency is a configured delay: the load-test numbers measure this process and the mocks, not a provider. The 98.6% ceiling in the bench is the scripted mock agent's own seeded mistakes.
-- Mutation testing leaves 11 survivors (documented); coverage is 94% with the PyTorch parity test skipped outside `.venv-ml`.
+- Mutation testing leaves 11 survivors (documented); coverage is 93% (92.96% at the last run) with the PyTorch parity test skipped outside `.venv-ml`.
 - No real-provider run was made (see `docs/RUN-REAL.md` and `scripts/run_real_baseline.sh` for what you would run).
 
 ## The problem
@@ -197,6 +197,7 @@ Optional offline ML tooling (separate environment, not in the Docker image): `uv
 .venv/bin/ruff check . && .venv/bin/mypy core providers evals forensics agent bench main.py config.py ml
 .venv/bin/python scripts/secret_scan.py && .venv/bin/pip-audit -r requirements.txt
 cd frontend && npm test && npm run build
+scripts/predeploy_check.sh                            # static deploy checks + the commands above (docs/DEPLOY.md)
 ```
 Reproduce results: `python -m bench.run --repeats 3 ...`, `python -m evals.route_eval --build-data && python -m evals.route_eval`, `python -m evals.semantic_eval --embedder trigram`, `python -m evals.guardrail_eval`, `python -m experiments.run`, `python -m experiments.multi_replica`.
 
