@@ -2,7 +2,9 @@
 
 Run locally:  .venv/bin/uvicorn main:create_app --factory --reload
 """
+import asyncio
 import hmac
+import json
 import logging
 import time
 from collections import deque
@@ -14,13 +16,16 @@ from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from config import Settings
+from core.auth import authenticate
 from core.breaker import Breaker
 from core.chaos import MODES, ChaosProvider, ChaosSwitch
+from core.cost import MODEL_PRICES, cost_usd, usage_of
 from core.errors import AUTH
 from core.failover import route
-from core.headers import missing_header, too_long_header
+from core.headers import missing_header, run_headers, too_long_header
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
+from core.redact import prompt_hash, prompt_text, redact, snippet
 from core.safety import (
     clamp_body,
     client_ip,
@@ -31,6 +36,7 @@ from core.safety import (
 )
 from core.sanitize import strip_reasoning
 from core.state import FallbackStore, make_redis_client
+from core.trace import TraceStore
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
 
@@ -66,6 +72,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     else:
         store = MemoryStore()  # explicitly configured: no Redis, no warnings
     switch = ChaosSwitch(store)
+    traces = TraceStore(s.trace_db)
     raw = build_providers(s) if providers is None else providers
     # Every provider is wrapped so the chaos switch can break it on purpose.
     wrapped = [ChaosProvider(p, switch, slow_s=s.chaos_slow_s) for p in raw]
@@ -78,11 +85,13 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         yield
         if isinstance(store, FallbackStore):
             await store.close()
+        traces.close()
 
     app = FastAPI(title="Self-Healing LLM Gateway", lifespan=lifespan)
     app.state.settings = s
     app.state.metrics = metrics
     app.state.store = store
+    app.state.traces = traces
     app.state.providers = wrapped
     app.state.gate = HealthGate(store, breaker, clock=clock)
     app.state.chaos = switch
@@ -93,7 +102,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     app.add_middleware(
         CORSMiddleware, allow_origins=s.allowed_origins, allow_methods=["GET", "POST"],
         allow_headers=["content-type", "authorization", "x-tenant", "x-feature",
-                       "x-request-id"],
+                       "x-request-id", "x-run-id", "x-step"],
         expose_headers=["x-served-by", "x-request-id", "retry-after"])
 
     async def too_many(request, bucket: str):
@@ -180,6 +189,9 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         name = too_long_header(request.headers)
         if name:
             return (error(400, f"header too long: {name}", "bad_header"), None)
+        run_id, step, bad = run_headers(request.headers)
+        if bad:
+            return (error(400, f"invalid header: {bad}", "bad_header"), None)
         if limited := await too_many(request, "chat"):
             return (limited, None)
 
@@ -214,6 +226,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
                              retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s,
                              call_timeout_s=s.call_timeout_s)
         resp = _respond(result, rid)
+        latency_ms = round((time.perf_counter() - start) * 1000, 1)
+        await _trace(request, body, result, resp, rid, run_id, step, latency_ms)
 
         app.state.recent.appendleft({
             "ts": clock(),
@@ -222,11 +236,90 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
             "feature": request.headers["x-feature"],
             "served_by": result.provider,
             "status": resp.status_code,
-            "latency_ms": round((time.perf_counter() - start) * 1000, 1),
+            "latency_ms": latency_ms,
             "failovers": result.failovers,
             "attempts": [a.__dict__ for a in result.attempts],
         })
         return resp, result
+
+    async def _trace(request, body, result, resp, rid, run_id, step, latency_ms):
+        """Write one trace row. A tracing failure must never fail the user's request."""
+        try:
+            text = prompt_text(body["messages"])
+            out = (result.response or {}).get("choices", [{}])[0].get("message", {}).get(
+                "content", "") if result.response else ""
+            tin, tout, est = usage_of(result.response, text, out or "")
+            model = (result.response or {}).get("model", "")
+            rec = {
+                "request_id": rid, "run_id": run_id, "step": step,
+                "tenant": request.headers["x-tenant"], "feature": request.headers["x-feature"],
+                "ts": clock(), "status": resp.status_code, "served_by": result.provider,
+                "route": {"considered": [p.name for p in app.state.providers],
+                          "failovers": result.failovers},
+                "cache": "none", "tokens_in": tin, "tokens_out": tout,
+                "tokens_estimated": int(est),
+                "cost_usd": cost_usd(model, tin, tout) if model in MODEL_PRICES else 0.0,
+                "latency_ms": latency_ms, "prompt_hash": prompt_hash(body["messages"]),
+                "prompt_snippet": snippet(body["messages"]),
+                "prompt_full": text if s.trace_full_prompts else None,
+                "error_type": None if resp.status_code < 400 else
+                json.loads(resp.body).get("error", {}).get("type"),
+                "response_snippet": redact(" ".join((out or "").split()))[:80] or None,
+            }
+            await traces.record(rec, [a.__dict__ for a in result.attempts])
+        except Exception:
+            log.exception("trace write failed request_id=%s", rid)
+
+    def principal(request):
+        return authenticate(request.headers, s)
+
+    def deny():
+        return error(401, "valid admin or tenant token required", "unauthorized")
+
+    @app.get("/trace/{request_id}")
+    async def get_trace(request_id: str, request: Request):
+        who = principal(request)
+        if who is None:
+            return deny()
+        rec = await asyncio.to_thread(traces.get_request, request_id, who.tenant)
+        # Another tenant's trace looks exactly like a missing one (no existence leak).
+        if rec is None:
+            return error(404, "no such trace", "not_found")
+        return rec
+
+    @app.get("/runs")
+    async def list_runs(request: Request):
+        who = principal(request)
+        if who is None:
+            return deny()
+        return {"runs": await asyncio.to_thread(traces.list_runs, who.tenant)}
+
+    @app.get("/runs/{run_id}")
+    async def get_run(run_id: str, request: Request):
+        who = principal(request)
+        if who is None:
+            return deny()
+        rec = await asyncio.to_thread(traces.get_run, run_id, who.tenant)
+        if rec is None:
+            return error(404, "no such run", "not_found")
+        return rec
+
+    @app.post("/runs/{run_id}/events")
+    async def add_event(run_id: str, request: Request):
+        """Agents report things the gateway cannot see (tool errors, verifier results)."""
+        who = principal(request)
+        if who is None:
+            return deny()
+        try:
+            body = await request.json()
+            kind, step, detail = str(body["kind"])[:40], int(body["step"]), body.get("detail", {})
+        except (ValueError, KeyError, TypeError):
+            return error(400, "body needs kind, step (int) and optional detail", "bad_request")
+        tenant = who.tenant or request.headers.get("x-tenant", "unknown")
+        if len(json.dumps(detail)) > 4000:
+            return error(413, "event detail too large", "input_too_long")
+        await traces.add_event(run_id, tenant, step, kind, detail, clock())
+        return {"ok": True}
 
     return app
 

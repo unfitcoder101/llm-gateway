@@ -18,6 +18,16 @@ def _list(v: str | None) -> list[str]:
     return [x.strip() for x in (v or "").split(",") if x.strip()]
 
 
+def _pairs(v: str | None) -> dict[str, str]:
+    """"acme:key1,beta:key2" -> {"acme": "key1", "beta": "key2"}"""
+    out = {}
+    for item in _list(v):
+        name, _, key = item.partition(":")
+        if name and key:
+            out[name] = key
+    return out
+
+
 @dataclass
 class Settings:
     # --- provider secrets (empty = provider not configured) ---
@@ -29,6 +39,12 @@ class Settings:
     # --- gateway access ---
     gateway_api_key: str = ""
     chaos_token: str = ""
+    admin_token: str = ""           # protects /trace, /runs, /rollouts, /evals (closed if empty)
+    tenant_keys: dict[str, str] = field(default_factory=dict)  # tenant -> key (TENANT_KEYS)
+
+    # --- tracing ---
+    trace_db: str = ":memory:"      # SQLite path; from_env defaults to a file
+    trace_full_prompts: bool = False  # store full prompt text (off: hash + redacted snippet)
 
     # --- routing ---
     # Names starting with "mock" are mock providers (no key, canned replies).
@@ -83,6 +99,10 @@ class Settings:
         s.gemini_model = e("GEMINI_MODEL", s.gemini_model)
         s.gateway_api_key = e("GATEWAY_API_KEY", "")
         s.chaos_token = e("CHAOS_TOKEN", "")
+        s.admin_token = e("ADMIN_TOKEN", "")
+        s.tenant_keys = _pairs(e("TENANT_KEYS"))
+        s.trace_db = e("TRACE_DB", "traces.db")
+        s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
         s.provider_order = _list(e("PROVIDER_ORDER")) or s.provider_order
         s.redis_url = e("REDIS_URL", s.redis_url)  # empty = memory only
         s.redis_retry_s = float(e("REDIS_RETRY_S", s.redis_retry_s))
