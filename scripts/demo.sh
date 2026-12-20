@@ -7,7 +7,8 @@
 #   scripts/demo.sh --fast     # no pauses (used by tests)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY="${PY:-.venv/bin/python}"
+# Use the project venv if there is one (local), else whatever python3 is on PATH (CI).
+if [ -z "${PY:-}" ]; then if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY="$(command -v python3)"; fi; fi
 PAUSE="${DEMO_PAUSE:-3}"
 [ "${1:-}" = "--fast" ] && PAUSE=0
 WORK="$(mktemp -d)"
@@ -18,7 +19,7 @@ say()  { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 note() { printf '   %s\n' "$*"; }
 beat() { [ "$PAUSE" = 0 ] || sleep "$PAUSE"; }
 # Show the command with the temp dir written as $WORK, so screenshots do not expose local paths.
-run()  { local shown="$*"; printf '\n$ %s\n' "${shown//$WORK/\$WORK}"; "$@" 2>&1 | sed "s#$WORK#\$WORK#g"; }
+run()  { local shown="$*"; shown="${shown//$PY/python}"; printf '\n$ %s\n' "${shown//$WORK/\$WORK}"; "$@" 2>&1 | sed "s#$WORK#\$WORK#g"; }
 
 say "SIMULATED DEMO: mock providers, local machine, nothing real is called"
 note "Task: a small agent must copy a file using tools, via the gateway."

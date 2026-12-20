@@ -120,6 +120,8 @@ def test_app_runs_from_a_readonly_copy_with_a_writable_data_dir(image, tmp_path)
 
 def test_unwritable_trace_path_degrades_to_memory_instead_of_crashing(image, tmp_path):
     """Default TRACE_DB is relative ('traces.db') and /app is read-only for the non-root user."""
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        pytest.skip("root can write to a read-only directory, so the path is never unwritable (found by running CI's job in a root container)")
     r = run_check(image, None)
     assert r.returncode == 0, r.stderr[-1500:]
     assert "RESULT" in r.stdout

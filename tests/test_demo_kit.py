@@ -1,5 +1,7 @@
 """scripts/demo.sh runs offline, tells the truth about what it is, and leaves nothing behind."""
+import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,7 +13,8 @@ def code_lines(path: str) -> str:
 
 def test_demo_runs_end_to_end_and_tells_the_story():
     before = sorted(p.name for p in ROOT.iterdir())
-    r = subprocess.run(["bash", "scripts/demo.sh", "--fast"], cwd=ROOT, capture_output=True, text=True, timeout=180)
+    r = subprocess.run(["bash", "scripts/demo.sh", "--fast"], cwd=ROOT, capture_output=True, text=True, timeout=180,
+                       env={**os.environ, "PY": sys.executable})
     out = r.stdout
     assert r.returncode == 0, r.stderr[-1500:]
     assert "SIMULATED DEMO: mock providers" in out and "simulated" in out.splitlines()[-1].lower()

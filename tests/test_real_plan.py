@@ -1,5 +1,6 @@
 """The real-run helper only PLANS. Its numbers are estimates and it never touches the network."""
 import subprocess
+import sys
 from pathlib import Path
 
 from evals.real_plan import plan, render
@@ -31,6 +32,6 @@ def test_script_never_reads_dotenv_and_asks_for_confirmation():
 def test_script_aborts_without_the_right_confirmation():
     r = subprocess.run(["bash", "scripts/run_real_baseline.sh"], input="no\n", capture_output=True, text=True,
                        env={"LIMIT": "3", "RPM": "5", "PATH": "/usr/bin:/bin:/usr/local/bin", "HOME": "/tmp",
-                            "PY": ".venv/bin/python"}, timeout=60)
+                            "PY": sys.executable}, timeout=60)
     assert r.returncode == 1 and "aborted, nothing sent" in r.stdout
     assert not any(Path("docs/results").glob("real*"))             # nothing created

@@ -10,7 +10,8 @@
 # for this run only. Nothing is printed that could contain a key. Nothing is committed or pushed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY="${PY:-.venv/bin/python}"
+# Use the project venv if there is one (local), else whatever python3 is on PATH (CI).
+if [ -z "${PY:-}" ]; then if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY="$(command -v python3)"; fi; fi
 LIMIT="${LIMIT:-20}"          # items to run (0 = all 161)
 RPM="${RPM:-10}"              # client-side throttle; keep at or below your slowest provider's free-tier limit
 PORT="${PORT:-8199}"

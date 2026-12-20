@@ -1,0 +1,43 @@
+# CI dry run, local machine (Python 3.14.6, macOS), 2026-12-20T21:11:50Z, git 862d04e
+
+## ruff check .
+All checks passed!
+
+## mypy (CI file list)
+Success: no issues found in 63 source files
+
+## pytest --cov --cov-fail-under=90
+TOTAL                  1963    103    598     47    94%
+Required test coverage of 90% reached. Total coverage: 93.83%
+SKIPPED [1] tests/test_ml_router.py:40: could not import 'torch': No module named 'torch'
+454 passed, 1 skipped, 6 warnings in 22.50s
+
+## pip-audit -r requirements.txt
+No known vulnerabilities found
+
+## secret scan
+secret scan: 0 finding(s) in 306 tracked files
+
+## bash -n scripts/*.sh
+all parse
+
+## evals-replay: start gateway, run evals, gate
+cache hit rate: 0.0%   served_by: {'mock-replay': 161}   non-200: 0
+
+
+
+extraction               n= 40 diff=+0.000 ci95=[0.0, 0.0] p=1.0 ok
+factual_qa               n= 41 diff=+0.000 ci95=[0.0, 0.0] p=1.0 ok
+instruction_following    n= 40 diff=+0.000 ci95=[0.0, 0.0] p=1.0 ok
+GATE: pass
+gate exit=0
+
+## frontend: npm ci, npm test, npm run build
+found 0 vulnerabilities
+      Tests  25 passed (25)
+✓ built in 359ms
+
+## docker: compose config --quiet; image build
+compose ok
+#19 unpacking to docker.io/library/llm-gateway:ci done
+#19 DONE 0.1s
