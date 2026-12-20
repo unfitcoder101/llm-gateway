@@ -8,6 +8,7 @@ Cassette = JSONL, one line per request: {"key": <hash of messages>, "content": <
 Lines never contain the prompt text (only its hash), so fixtures hold no sensitive prompts.
 A request with no recorded answer fails with a 400 "cassette miss" so tests notice.
 """
+import asyncio
 import hashlib
 import json
 import time
@@ -35,13 +36,16 @@ def load_cassette(path: str) -> dict[str, str]:
 class MockReplayProvider:
     is_real = False
 
-    def __init__(self, name: str, cassette: dict[str, str]):
+    def __init__(self, name: str, cassette: dict[str, str], latency_s: float = 0.0):
         if "mock" not in name:
             raise ValueError("mock provider names must contain 'mock'")
         self.name = name
         self.cassette = cassette
+        self.latency_s = latency_s  # simulated per-call delay, configurable; not a measurement
 
     async def chat(self, body: dict) -> dict:
+        if self.latency_s:
+            await asyncio.sleep(self.latency_s)
         key = request_key(body.get("messages", []))
         if key not in self.cassette:
             raise ProviderError(self.name, BAD_REQUEST, 400, detail=f"cassette miss {key}")

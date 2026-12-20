@@ -1,0 +1,60 @@
+{"a": "What is the capital of France?", "b": "Which city is the capital of France?", "same": true}
+{"a": "How do I reset my password?", "b": "What are the steps to reset my password?", "same": true}
+{"a": "Convert 100 Fahrenheit to Celsius.", "b": "What is 100 degrees Fahrenheit in Celsius?", "same": true}
+{"a": "Summarize the plot of Romeo and Juliet.", "b": "Give me a short summary of the plot of Romeo and Juliet.", "same": true}
+{"a": "What is the boiling point of water at sea level?", "b": "At sea level, at what temperature does water boil?", "same": true}
+{"a": "Who wrote Pride and Prejudice?", "b": "Which author wrote Pride and Prejudice?", "same": true}
+{"a": "Explain what an API is.", "b": "Can you explain what an API is?", "same": true}
+{"a": "How many days are in a leap year?", "b": "How many days does a leap year have?", "same": true}
+{"a": "Translate 'good morning' into Spanish.", "b": "How do you say 'good morning' in Spanish?", "same": true}
+{"a": "What does HTTP stand for?", "b": "What is HTTP an abbreviation of?", "same": true}
+{"a": "List three primary colors.", "b": "Name three primary colors.", "same": true}
+{"a": "What is the square root of 144?", "b": "Compute the square root of 144.", "same": true}
+{"a": "How do I create a Python virtual environment?", "b": "What is the way to create a virtual environment in Python?", "same": true}
+{"a": "Define photosynthesis.", "b": "What is photosynthesis?", "same": true}
+{"a": "What time zone is New York in?", "b": "Which time zone does New York use?", "same": true}
+{"a": "Why is the sky blue?", "b": "What makes the sky look blue?", "same": true}
+{"a": "What is the largest planet in the solar system?", "b": "Which planet is the largest in our solar system?", "same": true}
+{"a": "How do I undo the last git commit?", "b": "What is the way to undo my most recent git commit?", "same": true}
+{"a": "Is a tomato a fruit or a vegetable?", "b": "Should a tomato be called a fruit or a vegetable?", "same": true}
+{"a": "What is the speed of light?", "b": "How fast does light travel?", "same": true}
+{"a": "Write a haiku about autumn.", "b": "Compose a haiku about the autumn season.", "same": true}
+{"a": "What are the symptoms of the common cold?", "b": "Which symptoms does the common cold cause?", "same": true}
+{"a": "How many continents are there?", "b": "What is the number of continents?", "same": true}
+{"a": "What is machine learning?", "b": "Explain machine learning.", "same": true}
+{"a": "Who painted the Mona Lisa?", "b": "Which artist painted the Mona Lisa?", "same": true}
+{"a": "How do I center a div in CSS?", "b": "What is the way to center a div with CSS?", "same": true}
+{"a": "What is the freezing point of water in Fahrenheit?", "b": "At what Fahrenheit temperature does water freeze?", "same": true}
+{"a": "Give me a recipe for pancakes.", "b": "What is a good recipe for pancakes?", "same": true}
+{"a": "What is the population of Japan?", "b": "How many people live in Japan?", "same": true}
+{"a": "Explain the difference between TCP and UDP.", "b": "What is the difference between TCP and UDP?", "same": true}
+{"a": "What is the capital of France?", "b": "What is the capital of Spain?", "same": false}
+{"a": "Convert 100 Fahrenheit to Celsius.", "b": "Convert 100 Celsius to Fahrenheit.", "same": false}
+{"a": "Who wrote Pride and Prejudice?", "b": "Who wrote Sense and Sensibility?", "same": false}
+{"a": "How many days are in a leap year?", "b": "How many days are in a normal year?", "same": false}
+{"a": "Translate 'good morning' into Spanish.", "b": "Translate 'good morning' into French.", "same": false}
+{"a": "What is the square root of 144?", "b": "What is the square root of 169?", "same": false}
+{"a": "List three primary colors.", "b": "List three secondary colors.", "same": false}
+{"a": "What is the boiling point of water at sea level?", "b": "What is the freezing point of water at sea level?", "same": false}
+{"a": "Who painted the Mona Lisa?", "b": "Who painted the Starry Night?", "same": false}
+{"a": "How do I undo the last git commit?", "b": "How do I undo the last git merge?", "same": false}
+{"a": "What time zone is New York in?", "b": "What time zone is London in?", "same": false}
+{"a": "What is the largest planet in the solar system?", "b": "What is the smallest planet in the solar system?", "same": false}
+{"a": "Write a haiku about autumn.", "b": "Write a haiku about winter.", "same": false}
+{"a": "Is a tomato a fruit or a vegetable?", "b": "Is a potato a fruit or a vegetable?", "same": false}
+{"a": "What is 15 percent of 200?", "b": "What is 15 percent of 2000?", "same": false}
+{"a": "How do I reset my password?", "b": "How do I delete my account?", "same": false}
+{"a": "What is the population of Japan?", "b": "What is the population of Brazil?", "same": false}
+{"a": "Explain what an API is.", "b": "Explain what an SDK is.", "same": false}
+{"a": "What does HTTP stand for?", "b": "What does HTTPS stand for?", "same": false}
+{"a": "Define photosynthesis.", "b": "Define respiration.", "same": false}
+{"a": "Summarize the plot of Romeo and Juliet.", "b": "Summarize the plot of Hamlet.", "same": false}
+{"a": "What is the speed of light?", "b": "What is the speed of sound?", "same": false}
+{"a": "How many continents are there?", "b": "How many oceans are there?", "same": false}
+{"a": "Give me a recipe for pancakes.", "b": "Give me a recipe for waffles.", "same": false}
+{"a": "Sort this list in ascending order: 3, 1, 2.", "b": "Sort this list in descending order: 3, 1, 2.", "same": false}
+{"a": "Refund policy for orders under 30 days?", "b": "Refund policy for orders over 30 days?", "same": false}
+{"a": "Add 12 and 30.", "b": "Subtract 12 from 30.", "same": false}
+{"a": "How do I center a div in CSS?", "b": "How do I center text in CSS?", "same": false}
+{"a": "What are the symptoms of the common cold?", "b": "What are the symptoms of the flu?", "same": false}
+{"a": "Explain the difference between TCP and UDP.", "b": "Explain the difference between HTTP and HTTPS.", "same": false}

@@ -24,14 +24,18 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from core.auth import tenant_identity_problem
 from core.budget import BudgetDenied, BudgetManager, Reservation
+from core.cache import ResponseCache, cacheable_request, namespace
+from core.catalog import tier_of
 from core.coalesce import Coalescer, request_fingerprint
 from core.cost import cost_usd, estimate_tokens, usage_of
+from core.embed import TrigramHashEmbedder
 from core.errors import AUTH
 from core.failover import route
 from core.headers import missing_header, run_headers, too_long_header
 from core.idempotency import Idempotency
 from core.protect import ConcurrencyLimiter, HedgeBudget, RetryBudget
 from core.redact import prompt_hash, prompt_text, redact, snippet
+from core.router import Router, validate_reply
 from core.safety import clamp_body, client_ip, daily_cap_wait, rate_limit_wait, real_providers_allowed
 from core.sanitize import strip_reasoning
 from core.streaming import open_stream, sse_events
@@ -73,6 +77,14 @@ class Pipeline:
                              if s.retry_budget_ratio > 0 else None)
         self.hedge_budget = (HedgeBudget(ratio=s.hedge_budget_ratio, cap=10.0)
                              if s.hedge_after_s > 0 else None)
+        self.cache = (ResponseCache(TrigramHashEmbedder() if s.cache_semantic else None,
+                                    s.cache_max_entries, s.cache_ttl_s, s.cache_semantic_threshold, clock)
+                      if s.cache_enabled else None)
+        ml = None
+        if s.router_weights:
+            from core.ml_router import MLRouter
+            ml = MLRouter.load(s.router_weights)
+        self.router = Router(s.routing_mode, s.routing_complexity_threshold, ml, s.router_ml_threshold)
 
     # ------------------------------------------------------------------ entry point
 
@@ -200,32 +212,70 @@ class Pipeline:
     async def _complete(self, ctx: Ctx, providers):
         s, body = self.s, ctx.body
         start = time.perf_counter()
+        cache_state = "bypass"
+        ns = ""
+        cache = self.cache
+        cacheable = cache is not None and cacheable_request(body, s.cache_max_temperature)
+        if cache is not None and cacheable:
+            ns = namespace(ctx.tenant, ctx.feature, ctx.trusted, body)
+            hit, layer, sim = await cache.lookup(ns, body)
+            self.metrics.cache.labels(layer).inc()
+            if hit is not None:
+                return await self._cache_hit(ctx, hit, layer, sim, start)
+            cache_state = "miss"
 
-        async def work():
+        plan = self.router.plan(providers, body, ctx.request.headers.get("x-routing"))
+        first_tier = tier_of(plan.providers[0].name) if plan.providers else "none"
+        self.metrics.routing.labels(plan.mode, first_tier).inc()
+
+        async def attempt(provs):
             return await route(
-                providers, body, gate=self.gate, retries=s.retries_per_provider,
+                provs, body, gate=self.gate, retries=s.retries_per_provider,
                 backoff_base_s=s.backoff_base_s, call_timeout_s=s.call_timeout_s,
                 limiter=self.limiter, retry_budget=self.retry_budget,
                 hedge_after_s=s.hedge_after_s or None, hedge_budget=self.hedge_budget)
+
+        async def work():
+            if not plan.cascade:
+                return await attempt(plan.providers)
+            first = await attempt(plan.cheap)
+            if first.provider is not None:
+                ok, why = validate_reply(body, _content(first.response), _finish(first.response))
+                if ok:
+                    return first
+            else:
+                why = "cheap tier failed"
+            second = await attempt(plan.strong)
+            second.attempts = first.attempts + second.attempts
+            if second.provider is None and first.provider is not None:
+                first.escalated = f"{why} (strong tier also failed; kept cheap answer)"
+                first.attempts = second.attempts
+                return first
+            second.escalated = why
+            return second
 
         temp = body.get("temperature")
         coalescible = isinstance(temp, (int, float)) and temp <= s.coalesce_max_temperature
         follower = False
         if coalescible:
             result, follower = await self.coalescer.run(
-                request_fingerprint(ctx.tenant, ctx.trusted, body), work)
+                request_fingerprint(ctx.tenant, ctx.trusted, body) + plan.mode, work)
         else:
             result = await work()
         if follower:
             self.metrics.coalesced.inc()
         else:
             self.metrics.observe_protections(result)
+            if result.escalated:
+                self.metrics.escalations.labels(result.escalated.split(" ")[0]).inc()
 
         resp = _respond(result, ctx.rid)
         latency_ms = round((time.perf_counter() - start) * 1000, 1)
         out = _content(result.response)
         tin, tout, _ = usage_of(result.response, prompt_text(body["messages"]), out)
         cost = cost_usd((result.response or {}).get("model", ""), tin, tout) if result.response else 0.0
+        if cache is not None and cacheable and result.response and result.provider and not follower:
+            await cache.store(ns, body, result.response)
         if ctx.reservation:
             if result.response:
                 await self.budgets.settle(ctx.reservation, tin + tout, cost)
@@ -233,12 +283,35 @@ class Pipeline:
                 await self.budgets.release(ctx.reservation)
             await self._budget_headers(ctx, resp)
         resp.headers["x-cost-estimate-usd"] = f"{cost:.8f}"
+        resp.headers["x-cache"] = cache_state
+        reason = plan.reason + (f"; escalated: {result.escalated}" if result.escalated else "")
+        resp.headers["x-routing-reason"] = reason[:200]
         if follower:
             resp.headers["x-coalesced"] = "true"
+        flags = {"coalesced": True} if follower else {}
+        if result.escalated:
+            flags["escalated"] = result.escalated
         await self._trace(ctx, result.provider, resp.status_code, result.attempts, result.failovers,
-                          out, tin, tout, cost, latency_ms, None, resp, flags={"coalesced": follower} if follower else None)
+                          out, tin, tout, cost, latency_ms, None, resp, flags=flags or None,
+                          cache=cache_state, route_reason=reason)
         self._remember(ctx, result.provider, resp.status_code, latency_ms, result.failovers, result.attempts)
         return resp, result
+
+    async def _cache_hit(self, ctx: Ctx, hit: dict, layer: str, sim: float, start: float):
+        """Serve a cached answer: no provider call, no tokens spent."""
+        resp = JSONResponse(strip_reasoning(hit), headers={
+            "x-request-id": ctx.rid, "x-served-by": "cache", "x-cache": layer,
+            "x-cache-similarity": f"{sim:.3f}", "x-cost-estimate-usd": "0.00000000",
+            "x-routing-reason": "served from cache"})
+        latency_ms = round((time.perf_counter() - start) * 1000, 1)
+        if ctx.reservation:
+            await self.budgets.settle(ctx.reservation, 0, 0.0)
+            await self._budget_headers(ctx, resp)
+        out = _content(hit)
+        await self._trace(ctx, "cache", 200, [], 0, out, 0, 0, 0.0, latency_ms, None, resp,
+                          cache=layer, route_reason="served from cache")
+        self._remember(ctx, "cache", 200, latency_ms, 0, [])
+        return resp, None
 
     async def _budget_headers(self, ctx: Ctx, resp):
         tok, usd = await self.budgets.remaining(ctx.tenant, self.clock())
@@ -299,7 +372,8 @@ class Pipeline:
     # ------------------------------------------------------------------ bookkeeping
 
     async def _trace(self, ctx, served_by, status, attempts, failovers, out, tin, tout, cost,
-                     latency_ms, ttft_ms, resp, error_type=None, flags=None):
+                     latency_ms, ttft_ms, resp, error_type=None, flags=None, cache="none",
+                     route_reason=None):
         """One trace row. A tracing failure must never fail the user's request."""
         try:
             msgs = ctx.body["messages"]
@@ -308,8 +382,9 @@ class Pipeline:
             rec = {
                 "request_id": ctx.rid, "run_id": ctx.run_id, "step": ctx.step, "tenant": ctx.tenant,
                 "feature": ctx.feature, "ts": self.clock(), "status": status, "served_by": served_by,
-                "route": {"considered": [p.name for p in self.providers], "failovers": failovers},
-                "cache": "none", "tokens_in": tin, "tokens_out": tout,
+                "route": {"considered": [p.name for p in self.providers], "failovers": failovers,
+                          "reason": route_reason},
+                "cache": cache, "tokens_in": tin, "tokens_out": tout,
                 "tokens_estimated": 1, "cost_usd": cost, "latency_ms": latency_ms, "ttft_ms": ttft_ms,
                 "prompt_hash": prompt_hash(msgs), "prompt_snippet": snippet(msgs),
                 "prompt_full": prompt_text(msgs) if self.s.trace_full_prompts else None,
@@ -338,6 +413,13 @@ def _content(response: dict | None) -> str:
         return response["choices"][0]["message"].get("content") or ""
     except (KeyError, IndexError, TypeError, AttributeError):
         return ""
+
+
+def _finish(response: dict | None) -> str | None:
+    try:
+        return response["choices"][0].get("finish_reason")  # type: ignore[index]
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return None
 
 
 def _is_real(providers, name) -> bool:

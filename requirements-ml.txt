@@ -1,0 +1,5 @@
+# Offline ML tooling only. NOT installed in the gateway image (the image stays small).
+# Used by ml/train_router.py (PyTorch) and the optional local sentence-transformers embedder.
+# Install into a separate venv:  uv venv .venv-ml && uv pip install --python .venv-ml/bin/python -r requirements-ml.txt -r requirements.txt
+torch
+sentence-transformers

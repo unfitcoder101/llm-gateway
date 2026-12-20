@@ -49,6 +49,7 @@ class RouteResult:
     hedge_wins: int = 0               # ...that answered first
     retries_denied: int = 0           # retries refused by the retry budget
     shed: int = 0                     # providers skipped because they were at their limit
+    escalated: str | None = None      # cascade routing: why the cheap tier's answer was rejected
 
     @property
     def failovers(self) -> int:

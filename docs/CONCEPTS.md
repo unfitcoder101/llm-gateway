@@ -131,3 +131,28 @@ replicas cannot both take the last slot. `MemoryStore` has the same logic in pur
 **Reproduce.** `docs/BENCH.md`. **Break it.** Set `--mistake-rate 0.5` and watch pass rates fall even with no faults.
 **Interview.** (b) Why repeat runs? (m) Why McNemar? (a) Which scenarios could never improve, and why does the table keep them?
 **Exercise.** Add a scenario where both providers are flaky and predict the result before running it.
+
+---
+## 11. Caching: exact first, semantic with care (`core/cache.py`, `core/embed.py`)
+**Problem.** Repeated prompts cost money and time; paraphrases are "almost" repeats.
+**How.** Key = namespace (tenant, feature, trust, system prompt, sampling) + user text. Exact hit: hash lookup. Semantic hit: embed the text, find the nearest cached vector in the same namespace, reuse if cosine >= threshold.
+**Why it is dangerous.** "Capital of France" vs "capital of Spain" embed close together. A wrong hit returns a confident wrong answer *without any error*. That is why semantic matching is opt-in, why the threshold comes from the sweep (`evals/semantic_eval.py`), and why the numbers (even for a real embedder) argue for leaving it off until you measure your own traffic.
+**Alternatives.** Cache only exact (safest); cache with a verifier model (cost); per-feature allow-lists.
+**Break it.** Set `CACHE_SEMANTIC=true` with threshold 0.5 and ask for France then Spain.
+**Interview.** (b) Why does the namespace include the system prompt? (m) Define precision, recall and wrong-hit rate for a cache. (a) Why can a cache leak data across tenants and how is it prevented here?
+**Exercise.** Add a per-tenant max-entries quota and a test that one tenant cannot evict another's entries.
+
+## 12. Cost-aware routing and cascades (`core/router.py`, `core/catalog.py`)
+**Problem.** Easy prompts do not need the expensive model.
+**How.** Score the prompt (length, code, JSON, constraints, reasoning words, questions). Below the threshold go cheap, else strong. The other tier remains failover. A cascade tries cheap, validates the reply, and escalates only if it is invalid.
+**Trade-off.** Cascade pays twice on escalation and cannot see fluent wrong answers. Routing quality is only as good as the score; wrong in the cheap direction = silent quality loss, so measure with an eval (`evals/route_eval.py`, synthetic here).
+**Headers.** `x-routing-reason`, `x-cost-estimate-usd`. Prices are config placeholders ("verify before quoting").
+**Interview.** (b) Why keep the strong tier in the failover list? (m) When does a cascade cost more than always-strong? (a) How would you detect that the router is drifting?
+**Exercise.** Add a `max_cost_usd` per-request rule that forces the cheap tier.
+
+## 13. A learned router, trained offline (`ml/`)
+**Problem.** Hand-weighted scores are guesses; labelled outcomes can tune them.
+**How.** `ml/train_router.py` (PyTorch, offline) fits a tiny net to predict "cheap tier would have been correct" from the same features, saves JSON; `core/ml_router.py` runs it in plain Python. A test proves both implementations agree.
+**Honest limit.** The labels here come from synthetic cassettes, so the evaluation shows the *pipeline*, not that a learned router would beat the heuristic on real traffic. Held-out split, swept thresholds, raw results saved.
+**Interview.** (b) Why train offline, serve without PyTorch? (m) Why a held-out split? (a) What breaks when the training distribution drifts?
+**Exercise.** Replace the hidden layer with logistic regression and compare on the same split.

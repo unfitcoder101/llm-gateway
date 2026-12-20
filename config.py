@@ -67,6 +67,20 @@ class Settings:
     mock_agent_seed: int = 0            # scripted mock agent policy (providers/mock_agent.py)
     mock_agent_mistake_rate: float = 0.0
 
+    # --- cache + routing (off by default) ---
+    cache_enabled: bool = False
+    cache_semantic: bool = False          # also match by embedding similarity (riskier)
+    cache_max_entries: int = 500
+    cache_ttl_s: float = 3600.0
+    cache_max_temperature: float = 0.2    # only cache (nearly) deterministic requests
+    cache_semantic_threshold: float = 0.95  # recorded in docs/results/semantic-sweep.md
+    routing_mode: str = "off"             # off|cheap|strong|complexity|ml|cascade
+    routing_complexity_threshold: float = 0.35
+    router_weights: str = ""              # JSON from ml/train_router.py (for routing_mode=ml)
+    router_ml_threshold: float = 0.6
+    replay_cassette_cheap: str = ""       # for mock-replay-cheap / mock-replay-strong (routing evals)
+    replay_cassette_strong: str = ""
+
     # --- tracing ---
     trace_db: str = ":memory:"      # SQLite path; from_env defaults to a file
     trace_full_prompts: bool = False  # store full prompt text (off: hash + redacted snippet)
@@ -140,6 +154,17 @@ class Settings:
         s.mock_chunk_delay_s = float(e("MOCK_CHUNK_DELAY_S", s.mock_chunk_delay_s))
         s.mock_agent_seed = int(e("MOCK_AGENT_SEED", s.mock_agent_seed))
         s.mock_agent_mistake_rate = float(e("MOCK_AGENT_MISTAKE_RATE", s.mock_agent_mistake_rate))
+        s.cache_enabled = _bool(e("CACHE_ENABLED"))
+        s.cache_semantic = _bool(e("CACHE_SEMANTIC"))
+        s.cache_max_entries = int(e("CACHE_MAX_ENTRIES", s.cache_max_entries))
+        s.cache_ttl_s = float(e("CACHE_TTL_S", s.cache_ttl_s))
+        s.cache_semantic_threshold = float(e("CACHE_SEMANTIC_THRESHOLD", s.cache_semantic_threshold))
+        s.routing_mode = e("ROUTING_MODE", s.routing_mode)
+        s.routing_complexity_threshold = float(e("ROUTING_COMPLEXITY_THRESHOLD", s.routing_complexity_threshold))
+        s.router_weights = e("ROUTER_WEIGHTS", "")
+        s.router_ml_threshold = float(e("ROUTER_ML_THRESHOLD", s.router_ml_threshold))
+        s.replay_cassette_cheap = e("REPLAY_CASSETTE_CHEAP", "")
+        s.replay_cassette_strong = e("REPLAY_CASSETTE_STRONG", "")
         s.trace_db = e("TRACE_DB", "traces.db")
         s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
         s.replay_cassette = e("REPLAY_CASSETTE", "")

@@ -57,6 +57,11 @@ class Metrics:
         self.streams = Counter("gateway_streams", "Finished streams by outcome", ["outcome"], registry=r)
         self.stream_interrupted = Counter("gateway_stream_interrupted", "Streams that broke or "
                                           "stalled after the first chunk was sent", registry=r)
+        self.cache = Counter("gateway_cache", "Cache lookups by result", ["result"], registry=r)
+        self.routing = Counter("gateway_routing_decisions", "Routing decisions by mode and first tier",
+                               ["mode", "tier"], registry=r)
+        self.escalations = Counter("gateway_escalations", "Cascade escalations to the strong tier",
+                                   ["reason"], registry=r)
         self.breaker = Gauge(
             "gateway_breaker_state", "0 closed, 1 half-open, 2 open", ["provider"], registry=r)
 

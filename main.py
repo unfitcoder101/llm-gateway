@@ -38,7 +38,14 @@ def build_providers(s: Settings) -> list:
     real = build_real_providers(s)
     out: list = []
     for name in s.provider_order:
-        if name == "mock-replay":
+        if name in ("mock-replay-cheap", "mock-replay-strong"):
+            from providers.replay import MockReplayProvider, load_cassette
+            strong = name.endswith("strong")
+            path = s.replay_cassette_strong if strong else s.replay_cassette_cheap
+            # simulated latency: the strong tier is configured 4x slower than the cheap one
+            out.append(MockReplayProvider(name, load_cassette(path),
+                                          latency_s=s.mock_latency_s * (4 if strong else 1)))
+        elif name == "mock-replay":
             from providers.replay import MockReplayProvider, load_cassette
             out.append(MockReplayProvider(name, load_cassette(s.replay_cassette)))
         elif name.startswith("mock-agent"):

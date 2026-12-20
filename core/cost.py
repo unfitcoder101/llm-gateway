@@ -1,16 +1,17 @@
-"""Token and cost estimates.
+"""Token and cost estimates (prices come from core/catalog.py).
 
-Prices live in CONFIG (`MODEL_PRICES`), in USD per 1M tokens. They are placeholders to
+Prices live in CONFIG (`core/catalog.py`), in USD per 1M tokens. They are placeholders to
 show the mechanism and are NOT quotes: verify against the provider's pricing page
 before quoting any cost. The mock provider is always free.
 Token counts use the provider's `usage` when present, else ~4 characters per token
 (an estimate, flagged as such).
 """
-# model name -> (tier, input USD / 1M tokens, output USD / 1M tokens). verify before quoting.
+from core.catalog import CATALOG
+
+# model name -> (tier, input USD / 1M tokens, output USD / 1M tokens). Built from the catalog.
 MODEL_PRICES: dict[str, tuple[str, float, float]] = {
     "mock": ("cheap", 0.0, 0.0),
-    "llama-3.1-8b-instant": ("cheap", 0.05, 0.08),
-    "gemini-2.5-flash": ("strong", 0.30, 2.50),
+    **{m.model: (m.tier, m.in_per_m, m.out_per_m) for m in CATALOG},
 }
 
 
