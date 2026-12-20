@@ -153,7 +153,9 @@ def to_markdown(report: dict) -> str:
     lines = [f"# Eval report: {m['name']}", "",
              f"- label: **{m['label']}**", f"- command: `{m['command']}`",
              f"- date: {m['date']}  git: {m['git_sha']}  variant: {m['variant']}",
-             f"- **unreviewed (draft) labels: {m['unreviewed']} of {m['items']}**", "",
+             f"- **human-reviewed labels: {m['items'] - m['unreviewed']} of {m['items']} "
+             f"({(m['items'] - m['unreviewed']) / m['items']:.0%}); the other {m['unreviewed']} are drafts**"
+             if m["items"] else "- no items", "",
              "| category | n | pass rate | 95% CI |", "|---|---|---|---|"]
     for name, b in {"OVERALL": s["overall"], **s["per_category"]}.items():
         lines.append(f"| {name} | {b['n']} | {b['pass_rate']:.1%} | {b['ci95'][0]:.1%} to {b['ci95'][1]:.1%} |")

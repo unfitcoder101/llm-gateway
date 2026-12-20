@@ -40,7 +40,7 @@ async def test_baseline_run_hits_every_item_through_the_gateway(client):
     overall = rep["summary"]["overall"]
     assert overall["n"] == 161 and overall["ci95"][0] < overall["pass_rate"] < overall["ci95"][1] + 1e-9
     md = to_markdown(rep)
-    assert "unreviewed (draft) labels: 161 of 161" in md and "simulated, mock providers" in md
+    assert "human-reviewed labels: 0 of 161 (0%)" in md and "simulated, mock providers" in md
 
 
 async def test_run_is_traced_as_one_run(client):
