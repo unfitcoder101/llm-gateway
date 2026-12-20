@@ -1,6 +1,6 @@
 {
  "label": "simulated, mock providers, local machine",
- "git_sha": "56e9eba",
+ "git_sha": "2445a78",
  "results": {
   "redis_killed": {
    "title": "Redis killed mid-traffic",
@@ -13,13 +13,13 @@
       "requests": 30,
       "ok": 30,
       "p50_ms": 1.3,
-      "max_ms": 4.6
+      "max_ms": 7.9
      },
      "redis_dead": {
       "requests": 30,
       "ok": 30,
       "p50_ms": 0.6,
-      "max_ms": 1.1
+      "max_ms": 1.6
      }
     },
     "state_backend_after": "memory",
@@ -36,16 +36,16 @@
    "expected": "p95 drops from ~400 ms to ~60 ms with hedging; upstream calls rise (the cost).",
    "measured": {
     "no_hedging": {
-     "p50_ms": 3.0,
-     "p95_ms": 404.8,
-     "max_ms": 405.1,
+     "p50_ms": 3.1,
+     "p95_ms": 404.5,
+     "max_ms": 405.0,
      "upstream_calls": 40,
      "requests": 40
     },
     "hedging_50ms": {
-     "p50_ms": 2.7,
-     "p95_ms": 54.5,
-     "max_ms": 54.9,
+     "p50_ms": 3.1,
+     "p95_ms": 54.7,
+     "max_ms": 55.1,
      "upstream_calls": 53,
      "requests": 40
     }
@@ -74,11 +74,11 @@
     "retry_after_0.25s": {
      "requests": 60,
      "ok": 60,
-     "seconds": 1.71,
+     "seconds": 1.77,
      "calls_to_rate_limited_provider": 7,
      "mock_a_attempt_outcomes_in_last_50": {
-      "skipped_cooldown": 44,
-      "rate_limited": 6
+      "skipped_cooldown": 45,
+      "rate_limited": 5
      },
      "breaker_after": "closed",
      "breaker_window_size": 0
@@ -98,12 +98,12 @@
      503
     ],
     "error_type": "all_providers_down",
-    "recovered_after_ms": 537,
+    "recovered_after_ms": 493,
     "breaker_open_s_configured": 0.5
    },
    "verdict": "matched",
    "note": "",
-   "seconds": 0.6
+   "seconds": 0.5
   },
   "midstream_break": {
    "title": "Provider breaks in the middle of a stream",
@@ -118,7 +118,7 @@
    },
    "verdict": "matched",
    "note": "The interrupted streams are the ones issued before the breaker learned the primary was broken: failover is impossible after the first chunk, by design (docs/STREAMING.md).",
-   "seconds": 0.0
+   "seconds": 0.1
   },
   "bad_canary": {
    "title": "Bad prompt canary, and the false-rollback rate",
@@ -164,7 +164,7 @@
    },
    "verdict": "matched",
    "note": "",
-   "seconds": 10.3
+   "seconds": 10.4
   },
   "cache_wrong_hit": {
    "title": "Semantic cache wrong hits vs threshold (through the gateway)",
@@ -195,7 +195,7 @@
    },
    "verdict": "matched",
    "note": "",
-   "seconds": 0.7
+   "seconds": 0.8
   }
  }
 }

@@ -1,6 +1,6 @@
 # Fault-injection experiments
 
-Full machine-written record: `docs/results/experiments.md` and `.json` (git `56e9eba`, label *simulated, mock providers, local machine*).
+Full machine-written record: `docs/results/experiments.md` and `.json` (git `2445a78`, label *simulated, mock providers, local machine*).
 Run again: `python -m experiments.run && python scripts/build_experiments_doc.py`. Each experiment's **expected** result is written in `experiments/run.py` before the run; the verdict is computed, not chosen.
 
 | experiment | hypothesis in one line | verdict |
@@ -23,14 +23,14 @@ Run again: `python -m experiments.run && python scripts/build_experiments_doc.py
 - Code path: `core/health.py` `HealthGate.record` handles a 429 by writing `cooldown:<provider>` and **returning before the breaker is touched**; `skip_reason` checks the cooldown first. So 429s never reach the breaker by design.
 - Trace of the request that hit the 429 (`tests/test_429_cooldown.py`): attempts `[rate_limited, ok]`; every later request: `[skipped_cooldown, ok]`. Breaker state after: `closed`, window size 0.
 - Retry budget: 429s are not retried (not in `RETRYABLE`), so the budget is not involved.
-- Re-run below: with Retry-After 0.25 s and 60 requests spread over ~1.71 s, the provider got 7 calls (about one per window), outcomes `{'skipped_cooldown': 44, 'rate_limited': 6}`; default cooldown (10 s): 1 call for 60 requests; breaker `closed` with window size 0 in both runs; all requests answered.
+- Re-run below: with Retry-After 0.25 s and 60 requests spread over ~1.77 s, the provider got 7 calls (about one per window), outcomes `{'skipped_cooldown': 45, 'rate_limited': 5}`; default cooldown (10 s): 1 call for 60 requests; breaker `closed` with window size 0 in both runs; all requests answered.
 
 **Conclusion:** the gateway behaves as designed; the hypothesis named the wrong mechanism. No gateway change. The experiment was rewritten around the cooldown. Note the new verdict ("matched") is for a hypothesis written *after* seeing the first result, so it confirms the mechanism, it does not count as a successful prediction.
 
 ## What we learned
 - **Redis killed:** 30/30 requests still succeeded with Redis dead; `state_backend` flipped to `memory`. What memory fallback loses: `docs/RELIABILITY-GUARANTEES.md`.
-- **Hedging:** p95 404.8 ms without, 54.5 ms with a 50 ms hedge; upstream calls 40 vs 53 (the price). The delay is a mock we configured: this shows the mechanism, not a real tail.
-- **All providers down:** only [503] with `all_providers_down` while down; first success 537 ms after repair (breaker_open_s 0.5 s).
+- **Hedging:** p95 404.5 ms without, 54.7 ms with a 50 ms hedge; upstream calls 40 vs 53 (the price). The delay is a mock we configured: this shows the mechanism, not a real tail.
+- **All providers down:** only [503] with `all_providers_down` while down; first success 493 ms after repair (breaker_open_s 0.5 s).
 - **Mid-stream break:** 5/20 streams interrupted before the breaker learned; 15 completed via the backup; 0 had a duplicate answer.
 - **Bad canary:** rollback after request 23 / 50 / 84 for min_samples 10 / 20 / 40. **Peeking:** 53 of 200 identical variants wrongly rolled back at alpha 0.05, 1 at 0.001 (the default now).
 - **Retry storm:** amplification 4.0x without a retry budget, 1.39x with 20%.
