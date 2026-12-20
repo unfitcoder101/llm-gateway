@@ -118,7 +118,7 @@ class Pipeline:
             return error(400, f"invalid header: {bad}", "bad_header"), None
         if ident := tenant_identity_problem(h, s):
             return error(ident[0], ident[2], ident[1]), None
-        ip = client_ip(request, s.trust_proxy_headers)
+        ip = client_ip(request, s.trust_proxy_headers, s.proxy_hops)
         wait = await rate_limit_wait(self.store, f"chat:{ip}", s.rate_limit_per_min, self.clock())
         if wait is not None:
             return error(429, f"rate limit: {s.rate_limit_per_min} requests per minute per IP",

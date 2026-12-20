@@ -245,3 +245,28 @@ async def test_incr_memory_and_redis_store():
     r.down = True
     assert await store.incr("k", 60) == 1   # memory counter starts fresh
     await store.close()
+
+
+def test_proxy_hops_pick_the_address_the_trusted_proxy_appended():
+    class Req:
+        headers = {"x-forwarded-for": "6.6.6.6, 9.9.9.9"}     # the client forged the first entry
+        client = type("C", (), {"host": "127.0.0.1"})()
+    assert client_ip(Req(), trust_proxy=True) == "6.6.6.6"                 # default (hops 0): first entry, spoofable
+    assert client_ip(Req(), trust_proxy=True, proxy_hops=1) == "9.9.9.9"  # one trusted appending proxy: last entry
+    assert client_ip(Req(), trust_proxy=True, proxy_hops=2) == "6.6.6.6"
+    assert client_ip(Req(), trust_proxy=True, proxy_hops=5) == "6.6.6.6"   # fewer entries than hops: leftmost
+    assert client_ip(Req(), trust_proxy=False, proxy_hops=1) == "127.0.0.1"
+
+
+def test_forged_forwarded_for_can_dodge_the_limit_unless_proxy_hops_is_set(settings):
+    settings.rate_limit_per_min = 2
+    settings.trust_proxy_headers = True
+    c, _ = make(settings)
+    forged = [chat(c, {**PUBLIC_HEADERS, "x-request-id": f"f{i}", "x-forwarded-for": f"6.6.6.{i}, 9.9.9.9"}).status_code
+              for i in range(4)]
+    assert forged == [200, 200, 200, 200]                  # documented risk when the proxy APPENDS
+    settings.proxy_hops = 1
+    c, _ = make(settings)
+    safe = [chat(c, {**PUBLIC_HEADERS, "x-request-id": f"g{i}", "x-forwarded-for": f"6.6.6.{i}, 9.9.9.9"}).status_code
+            for i in range(4)]
+    assert safe == [200, 200, 429, 429]

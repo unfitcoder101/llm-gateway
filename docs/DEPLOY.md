@@ -135,6 +135,54 @@ Public visitors stay on mocks. To let *your own* requests reach Groq/Gemini:
    Without the header (or with `DEMO_USE_REAL_PROVIDERS=false`) the same request is served by a mock.
    For this to work your local `.env` must hold the same `GATEWAY_API_KEY` as Render.
 
+## 6. Settings added in Phase 8, and how to verify the deployed security
+
+`render.yaml` now sets these explicitly (the app has the same defaults, so an older Render service works too):
+
+| Variable | Value in `render.yaml` | What it does / when to change |
+|---|---|---|
+| `ADMIN_TOKEN` | `sync: false`, **leave blank** | Blank = `/trace`, `/runs`, `/rollouts` refuse everyone (HTTP 401). Set a long random string only if you want to read traces on the deployed gateway; send it as `Authorization: Bearer ...`. |
+| `TENANT_KEYS` | `sync: false`, blank | Optional `tenant:key,...`; a tenant key can read only that tenant's traces. |
+| `GUARDRAIL_MODE` | `flag` | `off`, `flag` (header only) or `block` (400/422). |
+| `ENFORCE_CONTRACTS` | `true` | Validate replies when a request sends `x-expect: json` or `response_format`. |
+| `BAD_OUTPUT_COUNTS_TOWARD_BREAKER` | `false` | See `docs/adr/0008-bad-output.md`. |
+| `CACHE_ENABLED`, `ROUTING_MODE` | `false`, `off` | Cache/routing stay off in the public demo. |
+| `PROXY_HOPS` | `0` | Number of trusted proxies that **append** to `X-Forwarded-For`. `0` takes the first entry, which a client can forge if the proxy appends. **Verify on your Render service (below) and set `1` if forging works.** |
+
+The Dockerfile also sets `TRACE_DB=/data/traces.db` (a writable directory for the non-root user; Render's disk is ephemeral, so traces vanish on redeploy). The UI's `platform` tab reads a static file, `frontend/public/platform-summary.json` (built by `scripts/build_platform_summary.py` from `docs/results/`); `frontend/vercel.json` needs no new variables.
+
+Offline guarantee: `tests/test_as_deployed.py` runs the app with exactly this file's env (fake secrets, `.env` never read, real providers patched to fail the test if called).
+
+### Verify the deployed security (run these against your Render URL)
+
+```bash
+GW=https://llm-gateway-xxxx.onrender.com
+# 1. protected endpoints refuse everyone (expect 401 x4)
+for p in /runs /rollouts /trace/anything /runs/x/diagnosis; do curl -s -o /dev/null -w "$p %{http_code}\n" $GW$p; done
+# a valid gateway key is NOT an admin credential (expect 401)
+curl -s -o /dev/null -w "key-as-admin %{http_code}\n" $GW/rollouts -H "Authorization: Bearer $GATEWAY_API_KEY"
+# 2. public callers get a mock (expect x-served-by: mock-a or mock-b), even with the gateway key while the flag is false
+curl -si $GW/v1/chat/completions -H 'content-type: application/json' -H 'x-tenant: sec' -H 'x-feature: verify' \
+  -H 'x-request-id: sec-1' -d '{"messages":[{"role":"user","content":"hi"}]}' | grep -i x-served-by
+# 3. tools and oversize bodies are refused (expect 400 then 413)
+curl -s -o /dev/null -w "tools %{http_code}\n" $GW/v1/chat/completions -H 'content-type: application/json' -H 'x-tenant: sec' -H 'x-feature: v' -H 'x-request-id: sec-2' -d '{"messages":[{"role":"user","content":"x"}],"tools":[{"type":"function"}]}'
+curl -s -o /dev/null -w "big %{http_code}\n" $GW/v1/chat/completions -H 'content-type: application/json' -H 'x-tenant: sec' -H 'x-feature: v' -H 'x-request-id: sec-3' -d "{\"messages\":[{\"role\":\"user\",\"content\":\"$(head -c 5000 /dev/zero | tr '\0' x)\"}]}"
+# 4. chaos on a real provider needs the token (expect 401 or 403)
+curl -s -o /dev/null -w "chaos-real %{http_code}\n" -X POST "$GW/chaos/groq?mode=fail"
+# 5. the public demo works with no token (expect 200 200 200)
+curl -s -o /dev/null -w "options %{http_code}\n" $GW/demo/options
+curl -s -o /dev/null -w "agent-run %{http_code}\n" -X POST "$GW/demo/agent-run?task=copy-1&scenario=provider_down&protections=on"
+curl -s -o /dev/null -w "public-runs %{http_code}\n" $GW/public/runs
+# 6. is X-Forwarded-For forgeable? send 40 requests, each with a different forged first entry.
+#    If you see NO 429 at all (limit is 30/min per IP), the first entry is forgeable: set PROXY_HOPS=1 and redeploy.
+for i in $(seq 40); do curl -s -o /dev/null -w "%{http_code} " $GW/v1/chat/completions -H 'content-type: application/json' \
+  -H 'x-tenant: sec' -H 'x-feature: v' -H "x-request-id: xff-$i" -H "X-Forwarded-For: 10.9.8.$i" \
+  -d '{"messages":[{"role":"user","content":"hi"}]}'; done; echo
+# 7. secrets never appear in public responses (expect no output)
+curl -s $GW/status $GW/metrics | grep -iE "gsk_|AIza|rediss://|$GATEWAY_API_KEY" || true
+```
+None of these was run against a real deployment (nothing was deployed); the offline equivalents are in `tests/test_as_deployed.py`.
+
 ## Checklist
 
 - [ ] Upstash DB created, `rediss://` URL copied, region near Render

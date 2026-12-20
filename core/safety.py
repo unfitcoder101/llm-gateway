@@ -28,14 +28,17 @@ def real_providers_allowed(auth_header: str | None, s) -> bool:
     return hmac.compare_digest(token.strip(), s.gateway_api_key)  # constant-time
 
 
-def client_ip(request, trust_proxy: bool) -> str:
+def client_ip(request, trust_proxy: bool, proxy_hops: int = 0) -> str:
     """The caller's IP. X-Forwarded-For is only trusted behind a known proxy,
-    otherwise anyone could pick their own IP and dodge the rate limit."""
+    otherwise anyone could pick their own IP and dodge the rate limit.
+
+    proxy_hops = how many trusted proxies APPEND to the header. 0 (default) takes the first entry,
+    which is right only if the proxy overwrites the header; if it appends, a client can forge the first
+    entry. With proxy_hops=N the Nth entry from the right is used (1 = the last entry)."""
     if trust_proxy:
-        fwd = request.headers.get("x-forwarded-for", "")
-        first = fwd.split(",")[0].strip()
-        if first:
-            return first
+        parts = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+        if parts:
+            return parts[max(0, len(parts) - proxy_hops)] if proxy_hops > 0 else parts[0]
     return request.client.host if request.client else "unknown"
 
 

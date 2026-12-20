@@ -116,7 +116,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     async def too_many(request, bucket: str):
         """Per-IP rate limit. Returns a 429 response, or None if under the limit."""
-        ip = client_ip(request, s.trust_proxy_headers)
+        ip = client_ip(request, s.trust_proxy_headers, s.proxy_hops)
         wait = await rate_limit_wait(store, f"{bucket}:{ip}", s.rate_limit_per_min, clock())
         if wait is None:
             return None
@@ -150,7 +150,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
             })
         return {"providers": providers_out, "requests": list(app.state.recent),
                 "state_backend": getattr(store, "backend", "memory"),
-                "usage": await usage(store, client_ip(request, s.trust_proxy_headers), s,
+                "usage": await usage(store, client_ip(request, s.trust_proxy_headers, s.proxy_hops), s,
                                      clock()),
                 "config": {"breaker_open_s": s.breaker_open_s,
                            "real_providers_enabled": s.demo_use_real_providers,

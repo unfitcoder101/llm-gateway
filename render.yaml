@@ -31,3 +31,20 @@ services:
         value: "true"             # Render's proxy sets X-Forwarded-For
       - key: REDIS_TIMEOUT_S
         value: "0.25"             # raise if Upstash is in a far region (see docs/DEPLOY.md)
+      # ---- Phase 8: explicit, safe values for the newer features (see docs/DEPLOY.md) ----
+      - key: ADMIN_TOKEN          # OPTIONAL. Leave blank to keep trace/run/rollout endpoints closed to everyone.
+        sync: false               # Set a long random string only if YOU want to read traces on the deployed gateway.
+      - key: TENANT_KEYS          # OPTIONAL "tenant:key,tenant2:key2" for per-tenant trace access. Blank = none.
+        sync: false
+      - key: GUARDRAIL_MODE
+        value: "flag"             # off | flag | block
+      - key: ENFORCE_CONTRACTS
+        value: "true"             # validate replies when a request declares x-expect: json / response_format
+      - key: BAD_OUTPUT_COUNTS_TOWARD_BREAKER
+        value: "false"            # docs/adr/0008-bad-output.md
+      - key: CACHE_ENABLED
+        value: "false"
+      - key: ROUTING_MODE
+        value: "off"
+      - key: PROXY_HOPS
+        value: "0"                # 0 = first X-Forwarded-For entry. VERIFY on Render (docs/DEPLOY.md); use 1 if the proxy appends.

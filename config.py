@@ -133,6 +133,7 @@ class Settings:
     daily_cap: int = 500
     max_input_chars: int = 4000
     max_output_tokens: int = 256
+    proxy_hops: int = 0               # trusted proxies that APPEND to X-Forwarded-For (0 = take the first entry)
     trust_proxy_headers: bool = False  # true only behind a proxy that sets X-Forwarded-For
 
     @classmethod
@@ -193,6 +194,7 @@ class Settings:
         s.max_input_chars = int(e("MAX_INPUT_CHARS", s.max_input_chars))
         s.max_output_tokens = int(e("MAX_OUTPUT_TOKENS", s.max_output_tokens))
         s.trust_proxy_headers = _bool(e("TRUST_PROXY_HEADERS"))
+        s.proxy_hops = int(e("PROXY_HOPS", s.proxy_hops))
         s.breaker_open_s = float(e("BREAKER_OPEN_S", s.breaker_open_s))
         s.mock_latency_s = float(e("MOCK_LATENCY_S", s.mock_latency_s))
         s.chaos_slow_s = float(e("CHAOS_SLOW_S", s.chaos_slow_s))
