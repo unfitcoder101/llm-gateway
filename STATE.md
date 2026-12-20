@@ -1,0 +1,23 @@
+# STATE (read me first if you are continuing this work without the chat)
+
+Branch: `platform` (never push; never deploy; never read `.env`; never call real providers).
+Python: `.venv` (uv, Python 3.14). Run tests: `.venv/bin/python -m pytest -q`. Lint: `.venv/bin/ruff check .`
+Types: `.venv/bin/mypy core providers evals forensics`.
+
+## Phase status
+| Phase | Status |
+|---|---|
+| 0 Quality baseline | DONE: ruff, mypy, coverage gate 90, pip-audit, secret scan, ADRs 0001-0006, THREAT-MODEL |
+| 1 Evals + tracing + forensics | DONE (see below for gaps) |
+| 2 Reliability + streaming | not started |
+| 3 Agent + bench + run UI | not started |
+| 4 Cache + routing | not started |
+| 5 Prompts/canary/guardrails | not started |
+| 6 Experiments/SLO/dashboard | not started |
+| 7 Multi-replica | not started |
+
+## Phase 1 known gaps
+- `evals/run.py --stream` needs the SSE endpoint from Phase 2 (untested until then).
+- `docs/RUN-REAL.md` mentions cassette recording by hand; a `--record` flag is not implemented.
+- Golden labels are all `draft` (assistant-written, no human review).
+- Frontend does not show runs yet (Phase 3).
