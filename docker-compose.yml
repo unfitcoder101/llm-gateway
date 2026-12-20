@@ -41,3 +41,55 @@ services:
     deploy:
       resources:
         limits: {memory: 256m, cpus: "0.5"}
+
+  # ---- optional: Phase 7 multi-replica and Grafana. Not started by default (profiles). ----
+  gateway-a:
+    profiles: ["replicas"]
+    build: .
+    image: llm-gateway:dev
+    environment: &replica_env
+      REDIS_URL: redis://redis:6379
+      PROVIDER_ORDER: mock-a,mock-b
+      TRUST_PROXY_HEADERS: "true"       # only because nginx sits in front and overwrites X-Forwarded-For
+      TRACE_DB: ":memory:"
+    depends_on: [redis]
+    deploy:
+      resources:
+        limits: {memory: 192m, cpus: "0.4"}
+
+  gateway-b:
+    profiles: ["replicas"]
+    build: .
+    image: llm-gateway:dev
+    environment: *replica_env
+    depends_on: [redis]
+    deploy:
+      resources:
+        limits: {memory: 192m, cpus: "0.4"}
+
+  nginx:
+    profiles: ["replicas"]
+    image: nginx:1.27-alpine
+    ports: ["8080:8080"]
+    volumes:
+      - ./ops/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on: [gateway-a, gateway-b]
+    deploy:
+      resources:
+        limits: {memory: 48m, cpus: "0.2"}
+
+  grafana:
+    profiles: ["grafana"]
+    image: grafana/grafana-oss:11.2.0
+    ports: ["3000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin    # set your own; never commit it
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+    deploy:
+      resources:
+        limits: {memory: 192m, cpus: "0.4"}
