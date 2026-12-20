@@ -111,7 +111,7 @@ async def test_gateway_heals_a_garbling_provider_and_reports_bad_output_when_all
     d = analyze_run(app.state.traces.get_run("t-run"))
     assert d.outcome == "recovered" and any("bad_output" in str(r) for r in d.recovered)
     app2, res2, ok2 = await _one_run(0.0, 0, 0, chaos={"mock-agent-a": "garble", "mock-agent-b": "garble"})
-    assert not ok2 and 502 in res2.gateway_errors
+    assert not ok2 and res2.bad_outputs >= 5                # the agent keeps asking for valid JSON, then gives up
     d2 = analyze_run(app2.state.traces.get_run("t-run"))
     assert d2.outcome == "failed" and d2.first_observed_failure.evidence["error_type"] == "bad_output"
 

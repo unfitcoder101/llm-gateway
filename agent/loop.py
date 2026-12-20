@@ -71,6 +71,10 @@ async def _ask(client, messages, run_id, step, headers, stream, tools):
         body["tools"] = tools
     if not stream:
         r = await client.post("/v1/chat/completions", json=body, headers=h)
+        if r.status_code == 502 and r.json().get("error", {}).get("type") == "bad_output":
+            # Every provider broke the output contract. The reply text is gone, but the agent can still
+            # ask again with the repair message, exactly as for a junk reply it received itself.
+            return 200, {"role": "assistant", "content": ""}, False
         if r.status_code != 200:
             return r.status_code, None, False
         return 200, r.json()["choices"][0]["message"], False
