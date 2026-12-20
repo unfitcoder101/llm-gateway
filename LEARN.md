@@ -331,7 +331,7 @@ Three scripts let you poke the gateway without the UI, and GitHub runs every tes
   N requests healthy. Phase 2: mock-a set to fail and ONE request timed alone = the measured
   failover time. Phase 3: N requests with mock-a broken. Prints p50/p95/error rate computed from
   that run, labelled "simulated, mock providers, local machine". Refuses to run if the rate
-  limit or daily cap would block it. Writes `docs/load-test-last-run.txt` only with `--save`
+  limit or daily cap would block it. Writes `docs/results/load-test-mock.txt` only with `--save`
   (not run with --save by me; no numbers are pre-filled anywhere).
 - `.github/workflows/ci.yml` — Python 3.13 + pytest (real-Redis tests skip: no redis-server on
   the runner), shell syntax check, Node 22 `npm ci`/test/build, `docker compose config --quiet`,

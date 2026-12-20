@@ -6,7 +6,7 @@ Start a gateway with mocks only and limits high enough, e.g.:
     .venv/bin/uvicorn main:create_app --factory --port 8000
 Then:
   .venv/bin/python scripts/load_test.py -n 200 -c 10            # print only
-  .venv/bin/python scripts/load_test.py -n 200 -c 10 --save     # also write docs/load-test-last-run.txt
+  .venv/bin/python scripts/load_test.py -n 200 -c 10 --save     # also write docs/results/load-test-mock.txt
 
 Phases:
   1. healthy      N requests, both mocks ok
@@ -156,7 +156,7 @@ async def main():
     ap.add_argument("--url", default="http://localhost:8000")
     ap.add_argument("-n", type=int, default=200, help="requests per phase")
     ap.add_argument("-c", "--concurrency", type=int, default=10)
-    ap.add_argument("--save", action="store_true", help="write docs/load-test-last-run.txt")
+    ap.add_argument("--save", action="store_true", help="write docs/results/load-test-mock.txt")
     args = ap.parse_args()
     async with httpx.AsyncClient(base_url=args.url, timeout=60) as client:
         try:
@@ -165,9 +165,15 @@ async def main():
             raise SystemExit(f"gateway not reachable at {args.url}") from None
     print(report["text"])
     if args.save:
-        out = Path(__file__).resolve().parent.parent / "docs" / "load-test-last-run.txt"
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(report["text"] + "\n")
+        from evals.run import git_sha          # same "<sha>[+dirty]" convention as the other saved results
+        out = Path(__file__).resolve().parent.parent / "docs" / "results" / "load-test-mock.txt"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        head = (f"# Load test, simulated, mock providers, local machine (one uvicorn process, Python {sys.version.split()[0]}).\n"
+                f"# git {git_sha()}  {datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}\n"
+                f"# command: python scripts/load_test.py -n {args.n} -c {args.concurrency} --url {args.url} --save\n"
+                "# Latency here is mostly the mock's configured delay (MOCK_LATENCY_S) plus local HTTP overhead: it says\n"
+                "# nothing about real providers.\n\n")
+        out.write_text(head + report["text"] + "\n")
         print(f"\nsaved to {out}")
 
 

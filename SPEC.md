@@ -77,7 +77,7 @@ Done and verified by automated tests (and a local run where noted):
       `test_valid_key_without_flag_is_still_mock_only`. **Not yet checked on a deployed instance.**
 - [ ] One measured failover time, labelled "simulated" — the tool exists
       (`scripts/load_test.py`, phase 2) and works; **the owner runs it with `--save`** to record
-      the number in `docs/load-test-last-run.txt`. No number is pre-filled.
+      the number in `docs/results/load-test-mock.txt`. No number is pre-filled.
 
 Still to do by hand (owner):
 - [ ] `docker compose up --build`, then `docker compose stop redis` and watch `redis_up` / `redis_fallback_total` in Prometheus
