@@ -6,9 +6,6 @@ redis-server isn't installed.
 """
 import asyncio
 import logging
-import shutil
-import socket
-import subprocess
 import time
 
 import pytest
@@ -149,49 +146,6 @@ def test_no_redis_url_means_memory_only_without_warnings(settings, caplog):
 
 
 # ---------------- integration: real redis-server ----------------
-
-def _free_port():
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
-
-class RedisServer:
-    def __init__(self):
-        self.port = _free_port()
-        self.proc = None
-
-    def start(self):
-        self.proc = subprocess.Popen(
-            ["redis-server", "--port", str(self.port), "--save", "", "--appendonly", "no"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(50):
-            try:
-                socket.create_connection(("127.0.0.1", self.port), 0.1).close()
-                return
-            except OSError:
-                time.sleep(0.05)
-        raise RuntimeError("redis-server did not start")
-
-    def stop(self):
-        self.proc.terminate()
-        self.proc.wait(5)
-
-    @property
-    def url(self):
-        return f"redis://127.0.0.1:{self.port}"
-
-
-@pytest.fixture
-def redis_server():
-    if not shutil.which("redis-server"):
-        pytest.skip("redis-server not installed")
-    srv = RedisServer()
-    srv.start()
-    yield srv
-    if srv.proc.poll() is None:
-        srv.stop()
-
 
 def _two_mocks():
     return [MockProvider("mock-a", latency_s=0), MockProvider("mock-b", latency_s=0)]

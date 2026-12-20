@@ -17,9 +17,11 @@ Values are stored as JSON strings.
 import asyncio
 import json
 import logging
+import uuid
 
 from redis.exceptions import RedisError
 
+from core.atomic import GIVE_BACK_LUA, SLIDING_WINDOW_LUA, TAKE_LUA
 from core.health import MemoryStore
 
 log = logging.getLogger("gateway.state")
@@ -90,6 +92,52 @@ class FallbackStore:
                 self._fall_back(e)
         self.metrics.redis_fallback.inc()
         return await self.memory.incr(key, ttl_s)
+
+    # ---- atomic primitives (Lua in Redis; same meaning in memory, see core/atomic.py) ----
+
+    async def _op(self, redis_call, memory_call):
+        """Run on Redis with a deadline; on failure fall back to this process's memory."""
+        if self.using_redis:
+            try:
+                return await asyncio.wait_for(redis_call(), self.timeout_s)
+            except REDIS_DOWN as e:
+                self._fall_back(e)
+        self.metrics.redis_fallback.inc()
+        return await memory_call()
+
+    async def sliding_window(self, key: str, limit: int, window_s: float,
+                             now: float) -> tuple[bool, float]:
+        async def _redis():
+            member = f"{now}:{uuid.uuid4().hex[:8]}"
+            ok, retry = await self.redis.eval(SLIDING_WINDOW_LUA, 1, key, now, window_s, limit, member)
+            return bool(ok), float(retry)
+        return await self._op(_redis, lambda: self.memory.sliding_window(key, limit, window_s, now))
+
+    async def window_count(self, key: str, window_s: float, now: float) -> int:
+        async def _redis():
+            return int(await self.redis.zcount(key, now - window_s, "+inf"))
+        return await self._op(_redis, lambda: self.memory.window_count(key, window_s, now))
+
+    async def take(self, key: str, amount: int, limit: int, ttl_s: float) -> tuple[bool, int]:
+        async def _redis():
+            ok, used = await self.redis.eval(TAKE_LUA, 1, key, amount, limit, int(ttl_s))
+            return bool(ok), int(used)
+        return await self._op(_redis, lambda: self.memory.take(key, amount, limit, ttl_s))
+
+    async def give_back(self, key: str, amount: int) -> int:
+        async def _redis():
+            return int(await self.redis.eval(GIVE_BACK_LUA, 1, key, amount))
+        return await self._op(_redis, lambda: self.memory.give_back(key, amount))
+
+    async def set_nx(self, key: str, value, ttl_s: float) -> bool:
+        async def _redis():
+            return bool(await self.redis.set(key, json.dumps(value), px=int(ttl_s * 1000), nx=True))
+        return await self._op(_redis, lambda: self.memory.set_nx(key, value, ttl_s))
+
+    async def delete(self, key: str):
+        async def _redis():
+            await self.redis.delete(key)
+        return await self._op(_redis, lambda: self.memory.delete(key))
 
     # ---- switching ----
 

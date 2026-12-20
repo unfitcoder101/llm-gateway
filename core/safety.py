@@ -3,13 +3,14 @@
 Rules (defaults in config.py are settings, not measurements):
   - Real providers (Groq/Gemini) only when DEMO_USE_REAL_PROVIDERS=true AND the
     caller sends `Authorization: Bearer <GATEWAY_API_KEY>`. Everyone else: mock only.
-  - Per-IP limit: N requests per clock minute (fixed window, counter in the store).
+  - Per-IP limit: N requests in any rolling 60 s (sliding window, atomic Lua in Redis).
   - Global daily cap: N requests per UTC day across all callers.
   - Input clamp: total message text <= max_input_chars, at most MAX_MESSAGES messages.
   - Output clamp: max_tokens is always set and never above max_output_tokens.
   - Only known-safe fields are forwarded (no streaming, no tools, n=1).
 """
 import hmac
+import math
 
 MAX_MESSAGES = 50
 FORWARD_FIELDS = ("temperature", "top_p", "stop")  # plus messages + max_tokens
@@ -36,13 +37,13 @@ def client_ip(request, trust_proxy: bool) -> str:
     return request.client.host if request.client else "unknown"
 
 
-async def rate_limit_wait(store, bucket: str, limit: int, now: float) -> int | None:
-    """Count one hit in this minute's bucket. Returns seconds to wait if over the limit."""
-    minute = int(now // 60)
-    count = await store.incr(f"rl:{bucket}:{minute}", ttl_s=120)
-    if count > limit:
-        return max(1, int(60 - now % 60))
-    return None
+async def rate_limit_wait(store, bucket: str, limit: int, now: float,
+                          window_s: float = 60.0) -> int | None:
+    """Sliding-window limit: at most `limit` hits in ANY `window_s` span (core/atomic.py).
+    Returns whole seconds to wait if over the limit, else None. Unlike the old fixed
+    per-minute counter, 'limit' hits at 00:59 plus 'limit' at 01:00 is NOT allowed."""
+    allowed, retry = await store.sliding_window(f"rl:{bucket}", limit, window_s, now)
+    return None if allowed else max(1, math.ceil(retry))
 
 
 async def daily_cap_wait(store, cap: int, now: float) -> int | None:
@@ -88,7 +89,7 @@ def clamp_body(body: dict, s) -> tuple[dict | None, str | None]:
 
 async def usage(store, ip: str, s, now: float) -> dict:
     """Read-only view of the counters for the UI's status strip (does not count a hit)."""
-    used_min = await store.get_json(f"rl:chat:{ip}:{int(now // 60)}") or 0
+    used_min = await store.window_count(f"rl:chat:{ip}", 60.0, now)
     today = await store.get_json(f"cap:{int(now // DAY_S)}") or 0
     return {"requests_today": int(today), "daily_cap": s.daily_cap,
             "rate_limit_per_min": s.rate_limit_per_min,

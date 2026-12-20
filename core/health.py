@@ -20,6 +20,7 @@ class MemoryStore:
     def __init__(self):
         self.data: dict = {}
         self.expires: dict = {}  # key -> unix time
+        self.windows: dict[str, list[float]] = {}  # sliding-window logs (see core/atomic.py)
 
     def _purge(self):
         now = time.time()
@@ -44,6 +45,54 @@ class MemoryStore:
         self.data[key] = self.data.get(key, 0) + 1
         self.expires.setdefault(key, time.time() + ttl_s)
         return self.data[key]
+
+    # ---- atomic primitives (same meaning as the Lua scripts in core/atomic.py) ----
+    # No `await` inside these bodies, so asyncio cannot interleave two callers.
+
+    async def sliding_window(self, key: str, limit: int, window_s: float,
+                             now: float) -> tuple[bool, float]:
+        """Allow at most `limit` events in any `window_s` span. Returns (allowed, retry_after_s)."""
+        log = [t for t in self.windows.get(key, []) if t > now - window_s]
+        if len(log) < limit:
+            log.append(now)
+            self.windows[key] = log
+            return True, 0.0
+        self.windows[key] = log
+        return False, log[0] + window_s - now
+
+    async def window_count(self, key: str, window_s: float, now: float) -> int:
+        """Read-only: events currently inside the window (does not count a hit)."""
+        return sum(1 for t in self.windows.get(key, []) if t > now - window_s)
+
+    async def take(self, key: str, amount: int, limit: int, ttl_s: float) -> tuple[bool, int]:
+        """Reserve `amount` if used+amount <= limit (limit 0 = unlimited). Returns (ok, used)."""
+        self._purge()
+        cur = int(self.data.get(key, 0))
+        if limit > 0 and cur + amount > limit:
+            return False, cur
+        self.data[key] = cur + amount
+        self.expires.setdefault(key, time.time() + ttl_s)
+        return True, cur + amount
+
+    async def give_back(self, key: str, amount: int) -> int:
+        self._purge()
+        if key not in self.data:
+            return 0
+        self.data[key] = max(0, int(self.data[key]) - amount)
+        return self.data[key]
+
+    async def set_nx(self, key: str, value, ttl_s: float) -> bool:
+        """Set only if absent. Returns True if we created it (we 'won' the key)."""
+        self._purge()
+        if key in self.data:
+            return False
+        await self.set_json(key, value, ttl_s)
+        return True
+
+    async def delete(self, key: str):
+        self.data.pop(key, None)
+        self.expires.pop(key, None)
+        self.windows.pop(key, None)
 
 
 class HealthGate:
