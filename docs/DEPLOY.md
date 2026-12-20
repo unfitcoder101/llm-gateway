@@ -23,16 +23,18 @@ Keep them in your password manager. They are not your Groq/Gemini keys; they are
 1. Go to https://console.upstash.com and sign in.
 2. **Redis → Create Database**.
 3. Name: `llm-gateway`. Type: the free option. **Region: pick the one closest to the Render region
-   you will choose in step 2** (same continent at least). Every request does several Redis calls,
-   and the gateway gives each one only `REDIS_TIMEOUT_S` (0.25 s by default) before falling back
-   to memory.
+   you will choose in step 2** (same continent at least). Every request does several Redis calls
+   (counts below), and the gateway gives each command only `REDIS_TIMEOUT_S` (1.0 s) before it falls
+   back to memory. Opening the TLS connection gets its own, longer `REDIS_CONNECT_TIMEOUT_S` (5.0 s).
 4. Leave TLS enabled. Click **Create**.
 5. On the database page, find the **Redis / TCP connection string** that starts with `rediss://`
    (two s = TLS). Copy it. That is your `REDIS_URL`.
    Do not use the REST URL/token — this gateway speaks the Redis protocol.
-6. Check the free tier's command limit on the database page. The control-room UI polls
-   `/status` every 2 s per open browser tab, and each poll reads several keys, so a tab left open
-   all day uses Redis commands even with no chat traffic.
+6. Check the free tier's command limit on the database page (500,000 commands per month when this
+   was written, see "Upstash audit" below). The control-room UI polls `/status` (default every 5 s,
+   `VITE_POLL_MS`) and each poll is 4 Redis commands, so a **visible** tab left open all day uses
+   Redis commands even with no chat traffic. A hidden tab does not poll. The arithmetic is in
+   "How many Redis commands" below.
 
 ---
 
@@ -54,7 +56,7 @@ Keep them in your password manager. They are not your Groq/Gemini keys; they are
 
    Already set by the file: `PORT=8000`, `DEMO_USE_REAL_PROVIDERS=false`,
    `TRUST_PROXY_HEADERS=true` (Render's proxy sets `X-Forwarded-For`, so per-IP limits see the
-   real client IP), `REDIS_TIMEOUT_S=0.25`.
+   real client IP), `REDIS_TIMEOUT_S=1.0`, `REDIS_CONNECT_TIMEOUT_S=5.0`.
 5. Click **Apply** / **Create**. The first build takes a while (it builds the Docker image).
 6. When it says **Live**, copy the URL, e.g. `https://llm-gateway-xxxx.onrender.com`.
 
@@ -81,9 +83,27 @@ curl -si $GW/v1/chat/completions -H 'content-type: application/json' \
   -H 'x-tenant: deploy-check' -H 'x-feature: verify' -H 'x-request-id: deploy-1' \
   -d '{"messages":[{"role":"user","content":"hi"}]}' | grep -i x-served-by
 ```
-If `state_backend` says `memory` and the logs show `REDIS UNREACHABLE`, the URL is wrong or the
-Redis region is too far for the timeout. Raise `REDIS_TIMEOUT_S` in Render (e.g. 1.0) and redeploy,
-or recreate the Upstash database in a closer region.
+If `state_backend` says `memory` and the logs show `REDIS UNREACHABLE`, see the troubleshooting
+table below (wrong URL, or a Redis region too far for the timeouts).
+
+**One command for all of the checks above** (run it after step 4, when the frontend URL exists):
+
+```bash
+scripts/postdeploy_check.sh https://llm-gateway-xxxx.onrender.com https://llm-gateway-ui.vercel.app
+```
+It prints a PASS/FAIL table and exits 1 if anything failed: `/health`, `/ready`, `state_backend` is
+`redis`, a public chat is served by a mock, CORS (preflight + `x-served-by` readable from the frontend
+origin), a wrong origin is refused, admin/trace/run/rollout endpoints refuse without a token, streaming
+on a mock, the frontend URL answers, no secret-looking string in any response, and the per-IP rate limit
+returns 429. **The last check sends up to `rate_limit_per_min + 1` (31 by default) chat requests in a
+row**; they use part of the public daily cap and your IP gets 429 on chat for about a minute. Pass
+`--skip-burst` to leave that check out. The script sends no key or token of any kind. It was tested
+against a local gateway with mock providers and a real local `redis-server`
+(`tests/test_postdeploy_check.py`); it has **not** been run against a real deployment.
+
+Before pushing, `scripts/predeploy_check.sh` runs static checks (every `render.yaml` variable is read by
+`config.py` and documented here, no real values in `render.yaml`, `frontend/vercel.json` parses, no
+secret in any `VITE_` variable) plus ruff, mypy and the full test suite.
 
 ---
 
@@ -93,7 +113,8 @@ or recreate the Upstash database in a closer region.
 2. **Root Directory: `frontend`** (click Edit next to it). Framework preset: **Vite**
    (also set by `frontend/vercel.json`).
 3. **Environment Variables**: add `VITE_GATEWAY_URL` = your Render URL (no trailing slash).
-   Nothing else. Never add a key or token here: every `VITE_` variable ends up in the public
+   Optional: `VITE_POLL_MS` (milliseconds between `/status` polls; default 5000, minimum 1000).
+   Both are read **when the site is built**, so changing either needs a redeploy on Vercel. Never add a key or token here: every `VITE_` variable ends up in the public
    JavaScript.
 4. Click **Deploy**. Copy the production URL, e.g. `https://llm-gateway-ui.vercel.app`.
 
@@ -183,10 +204,101 @@ curl -s $GW/status $GW/metrics | grep -iE "gsk_|AIza|rediss://|$GATEWAY_API_KEY"
 ```
 None of these was run against a real deployment (nothing was deployed); the offline equivalents are in `tests/test_as_deployed.py`.
 
+## Upstash audit: every Redis command the gateway uses
+
+Method: the commands below were found by reading `core/state.py`, `core/atomic.py` and `core/compat.py`
+(the only code that talks to Redis; `grep` for `.redis.` finds nothing else). Each was checked against
+Upstash's own command pages (read on 2026-12-21). "Supported" means the page lists the command and the
+exact option we use. **Nothing here was run against a real Upstash database.**
+
+| Command (where) | Used for | Upstash page (https://upstash.com/docs/redis/...) | Verdict |
+|---|---|---|---|
+| `GET` (`get_json`) | breaker, cooldown, chaos, cap counter | `commands/string/get` | supported |
+| `MGET` (`get_many_json`) | `/status` reads many keys in one command | `commands/string/mget` | supported (billed as one command: stated on the TypeScript-SDK page only; **not confirmed for a TCP client**) |
+| `SET key v [PX ms]` (`set_json`) | breaker state, cooldown, chaos | `commands/string/set` | supported |
+| `SET key v PX ms NX` (`set_nx`) | idempotency claim | `commands/string/set` | supported (page: choose at most one condition and one expiry; we use one of each) |
+| `INCR` (`incr`) | daily cap | `commands/string/incr` | supported |
+| `EXPIRE key s NX` (`incr`) | expiry on first increment only | `commands/generic/expire` | supported (`NX` is in the syntax). **Fallback if a server rejects it:** `INCR`, then `TTL`, then plain `EXPIRE` (same result, one more command) |
+| `DEL` (`delete`) | idempotency release | `commands/generic/del` | supported |
+| `PING` (reconnect, warm-up) | health probe | `commands/connection/ping` | supported (not billed) |
+| `ZCOUNT key min +inf` (`window_count`) | `/status` usage strip | `commands/sorted-set/zcount` | supported |
+| `EVAL` with 1 key (`sliding_window`, `take`, `give_back`) | atomic limiter and budgets | `commands/scripting/eval` | supported; takes Upstash's global script lock (page); billed as 1 + one per `redis.call` inside |
+| inside the Lua scripts: `ZREMRANGEBYSCORE key -inf x`, `ZCARD`, `ZADD`, `ZRANGE 0 0 WITHSCORES`, `PEXPIRE`, `GET`, `INCRBY`, `TTL`, `EXPIRE`, `EXISTS`, `SET ... KEEPTTL` | the three scripts in `core/atomic.py` | `commands/sorted-set/{zremrangebyscore,zcard,zadd,zrange}`, `commands/generic/{pexpire,ttl,exists}`, `commands/string/{incrby,set}` | each listed with the option we use |
+
+Not used anywhere: `EVALSHA`, `SCRIPT LOAD`, pipelines, `MULTI/EXEC`, `WATCH`, pub/sub, blocking
+commands, `KEYS`/`SCAN`. We always send the whole script with `EVAL`, so a cold script cache
+(`NOSCRIPT`) cannot happen.
+
+**What if Upstash rejects something anyway?** Nothing degrades quietly:
+
+* A rejected `EXPIRE NX` or `EVAL` (error text says unknown command / unsupported / syntax error)
+  switches that one feature to plain commands. The Lua alternative is **not atomic** (two gateway
+  instances can both pass the limit by a small amount). Each switch logs one `REDIS FEATURE UNSUPPORTED`
+  warning and bumps `redis_unsupported_total{feature}`; every operation done the weaker way bumps
+  `redis_compat_ops_total{op}`.
+* Any other error reply (for example a quota error) is **not** treated as an outage: the call is served
+  from memory, `redis_command_errors_total{op}` and `redis_fallback_total` go up, and a
+  `REDIS COMMAND REJECTED` warning is logged (at most once a minute per operation). `/status` keeps saying
+  `redis` because the connection works; the metrics and logs are how you see it.
+* A connection failure or timeout is the old behaviour: `REDIS UNREACHABLE`, `redis_up` 0, memory state,
+  ping every 2 s, `REDIS BACK` on recovery.
+
+Tests with fakes: `tests/test_redis_remote.py`. These prove our handling, not Upstash's behaviour.
+
+**Limits (Upstash pricing and billing pages, `overall/pricing` and `overall/billing`):** free plan 500K
+commands per month, 10,000 commands per second, 10 MB request size, 250 MB data. `PING`, `AUTH`, `INFO`
+and similar are not billed. `EVAL` is billed as 1 + the `redis.call`s inside it. The pages do **not**
+say what happens when the 500K is used up, nor the free plan's connection limit. We could not confirm
+either; watch the Upstash dashboard.
+
+TLS: Upstash says TLS is always on and cannot be turned off (`howto/connect-client`), so `REDIS_URL`
+must start with `rediss://`. redis-py picks its TLS connection class from that scheme
+(`tests/test_redis_remote.py::test_rediss_url_uses_tls_and_both_timeouts_are_applied`); a real TLS handshake
+was not run.
+
+## How many Redis commands does one request make?
+
+Counted by running the real app against a recording fake (`tests/test_redis_load.py`, which fails if
+the numbers change), then adding the commands inside each Lua script from `core/atomic.py`.
+
+| Request | Commands the gateway sends | Commands Upstash bills |
+|---|---|---|
+| `GET /status` (any number of providers) | **4**: 2 `MGET` (breaker+cooldown keys; chaos keys), 1 `ZCOUNT`, 1 `GET` | 4 (if `MGET` counts as one) |
+| `POST /v1/chat/completions`, plain, first mock answers | **9**: `EVAL` (rate limit), `INCR` + `EXPIRE NX` (daily cap), 4 `GET` + 2 `SET` (provider gate and chaos switch) | **13**: the `EVAL` counts 1 + 4 inside |
+| startup | 1 `PING` | 0 (not billed) |
+
+Before this change `/status` made `3 x providers + 2` commands (8 with two mock providers, 14 with four).
+Chat requests with an `Idempotency-Key`, tenant budgets, retries or failover make more; those paths were
+not counted.
+
+What that means for the free plan (500,000 commands per month), by arithmetic on the numbers above:
+
+* One tab **kept visible** all day at 5 s: 17,280 polls x 4 = 69,120 commands per day, about 7 days to
+  use the month. At `VITE_POLL_MS=15000`: 23,040 per day, about 21 days. A hidden tab does not poll.
+* Chat is capped by `DAILY_CAP` (500 per day by default): at most 500 x 13 = 6,500 commands per day.
+
+## Troubleshooting
+
+"Verified" = checked in this repo's code or tests, or on the cited vendor page. "Unverified" = reasoned
+from documentation, not seen on a real deployment (none exists yet). Run
+`scripts/postdeploy_check.sh` first; its FAIL row usually names the problem.
+
+| Symptom | How to confirm | Fix |
+|---|---|---|
+| **UI banner "Gateway unreachable at ..."** (CORS) | The banner prints the URL it is calling. Browser console says "blocked by CORS policy". `curl -si -H "Origin: $UI" $GW/health \| grep -i access-control-allow-origin` prints nothing. Verified: the gateway only answers origins listed in `ALLOWED_ORIGINS` (`main.py`), compared as exact strings. | Set `ALLOWED_ORIGINS` on Render to the exact Vercel origin: `https://name.vercel.app`, no trailing slash, `https` not `http`. Preview deployments have different URLs and need adding. If the banner shows `http://localhost:8000`, the URL is the problem, not CORS (see the Vercel row). A sleeping Render instance shows the same banner until it wakes (unverified: how long). |
+| **`/status` says `memory`, not `redis`** | `curl $GW/status`; Render logs contain `REDIS UNREACHABLE (<error>)`; `redis_up 0` in `$GW/metrics`. Verified in `core/state.py`. If the logs show nothing: `REDIS_URL` was set to an empty value, which means memory-only on purpose (`main.py`). | Check `REDIS_URL` is the TCP string from Upstash and starts with `rediss://` (Upstash docs: a non-TLS client gets a connection reset). Check the password in it. If the error is a timeout, raise `REDIS_CONNECT_TIMEOUT_S` (e.g. 10) and/or `REDIS_TIMEOUT_S` (e.g. 2.0) and redeploy, or move the Upstash database to a region near Render. The gateway keeps serving from memory and reconnects by itself (ping every 2 s). `REDIS COMMAND REJECTED` lines instead mean Redis answered with an error: read the message (possibly the plan's command limit; unverified). |
+| **Render build failure or 502** | Render deploy log (build step) or service log. Verified: the image was built and run on a Mac in Phase 9 (Docker was **not** started in this prep). The `Dockerfile` binds `0.0.0.0` and `$PORT` (default 8000). Render's docs say a web service must bind `0.0.0.0` on the `PORT` it provides. | Build error: read the first red line of the build log (an unpinned or failing dependency is the usual cause; the project needs Python 3.13 in the image). 502 right after a deploy or a long idle: the instance is still starting; wait and retry (unverified how long). 502 that does not go away: see the PORT row. |
+| **Slow first request** | The first call after idle takes much longer than later ones. Not measured here (no deployment). | Expected on the free plan: the container is stopped when idle and starts on the next request (stated in this guide's step 2; the exact idle time was not confirmed on Render's pages). The gateway opens its Redis connection at startup (`warm_up`) so the first user request does not pay the TLS handshake. Keep the first request a `/health` ping, or accept it. A paid instance does not sleep. |
+| **Wrong PORT** (deploy never goes Live, health check fails, 502) | Render log shows no `Uvicorn running on http://0.0.0.0:<port>`, or a port different from the `PORT` variable. Verified: `CMD` uses `${PORT:-8000}`, and `render.yaml` sets `PORT=8000`, so they agree. | Do not override the Docker start command in Render. Keep `PORT` as in `render.yaml`, or delete the variable and let Render supply its own (Render's docs name 10000 as its default; the `CMD` follows whatever is set). |
+| **429 immediately, for everyone** (`rate limit: 30 requests per minute per IP`) | `$GW/status` -> `usage.rate_limit_left` is 0 from the first request. Verified in `core/safety.py`: with `TRUST_PROXY_HEADERS=false` every caller shares the proxy's IP and therefore one bucket. With `PROXY_HOPS` too high or too low the wrong `X-Forwarded-For` entry is used. | Keep `TRUST_PROXY_HEADERS=true` on Render. Then check which entry is the client: the check in section 6, step 6 (40 requests with forged first entries). **No 429 at all** means the first entry is forgeable: set `PROXY_HOPS=1`. **429 for everyone** while it is 1 means the proxy chain adds more addresses than assumed (how Render builds the header is unverified): try `PROXY_HOPS=0`, or 2. |
+| **Vercel blank page, or UI calls the wrong gateway** | Blank: browser console error and the Vercel build log. Wrong gateway: the banner and footer print the URL being polled; verified in `frontend/src/api.js`: `VITE_GATEWAY_URL` is baked in at build time and falls back to `http://localhost:8000` when unset. | Root Directory must be `frontend` (step 3). Set `VITE_GATEWAY_URL` (no trailing slash) for the **Production** environment, then **redeploy**: editing it does not change an existing build. A blank page with a clean console is unverified; check the build log for a failed `npm ci` or `vite build`. An `https` page cannot call an `http` gateway (browser rule, not tested here): use the `https://` Render URL. |
+
 ## Checklist
 
 - [ ] Upstash DB created, `rediss://` URL copied, region near Render
+- [ ] `scripts/predeploy_check.sh` passed before the push
 - [ ] Render Blueprint live, `/health` ok, `/status` says `redis`
 - [ ] `scripts/smoke.sh $GW` passes
 - [ ] Public request served by a mock
+- [ ] `scripts/postdeploy_check.sh $GW $UI` all PASS
 - [ ] Vercel live with `VITE_GATEWAY_URL`, `ALLOWED_ORIGINS` updated, UI shows LIVE

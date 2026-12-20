@@ -30,7 +30,9 @@ services:
       - key: TRUST_PROXY_HEADERS
         value: "true"             # Render's proxy sets X-Forwarded-For
       - key: REDIS_TIMEOUT_S
-        value: "0.25"             # raise if Upstash is in a far region (see docs/DEPLOY.md)
+        value: "1.0"              # per Redis command; a slower answer = memory fallback (see docs/DEPLOY.md)
+      - key: REDIS_CONNECT_TIMEOUT_S
+        value: "5.0"              # opening the TLS connection; also extra time for the first call
       # ---- Phase 8: explicit, safe values for the newer features (see docs/DEPLOY.md) ----
       - key: ADMIN_TOKEN          # OPTIONAL. Leave blank to keep trace/run/rollout endpoints closed to everyone.
         sync: false               # Set a long random string only if YOU want to read traces on the deployed gateway.
