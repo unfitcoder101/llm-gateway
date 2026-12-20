@@ -31,6 +31,12 @@ class ChaosSwitch:
     async def get_mode(self, name: str) -> str:
         return await self.store.get_json(f"chaos:{name}") or "ok"
 
+    async def get_modes(self, names) -> dict[str, str]:
+        """All modes in one store read (used by /status)."""
+        names = list(names)
+        vals = await self.store.get_many_json([f"chaos:{n}" for n in names])
+        return {n: v or "ok" for n, v in zip(names, vals, strict=True)}
+
     async def set_mode(self, name: str, mode: str):
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")

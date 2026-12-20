@@ -33,6 +33,10 @@ class MemoryStore:
         self._purge()
         return self.data.get(key)
 
+    async def get_many_json(self, keys: list[str]) -> list:
+        self._purge()
+        return [self.data.get(k) for k in keys]
+
     async def set_json(self, key: str, value, ttl_s: float | None = None):
         self.data[key] = value
         if ttl_s:
@@ -139,9 +143,13 @@ class HealthGate:
         """State for /status and the UI."""
         now = self.clock()
         out = {}
-        for name in names:
-            st = await self._get(name)
-            cooldown_until = await self.store.get_json(f"cooldown:{name}") or 0
+        names = list(names)
+        # one multi-key read for all providers (2 keys each), not 2 reads per provider
+        vals = await self.store.get_many_json(
+            [k for n in names for k in (f"breaker:{n}", f"cooldown:{n}")])
+        for i, name in enumerate(names):
+            st = BreakerState.from_dict(vals[2 * i])
+            cooldown_until = vals[2 * i + 1] or 0
             out[name] = {
                 "breaker": st.state,
                 "cooldown_left_s": self.breaker.cooldown_left(st, now),

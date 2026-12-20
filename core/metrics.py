@@ -10,6 +10,7 @@ error rate             -> gateway_requests_total{status,served_by}     (5xx / al
 failover count         -> gateway_failovers_total
 breaker state gauge    -> gateway_breaker_state{provider}  0 closed, 1 half-open, 2 open
 redis fallback         -> redis_fallback_total, redis_up
+redis rejected cmds    -> redis_command_errors_total{op}, redis_unsupported_total{feature}, redis_compat_ops_total{op}
 """
 from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram
 
@@ -26,6 +27,15 @@ class Metrics:
             "because Redis was unreachable", registry=r)
         self.redis_up = Gauge(
             "redis_up", "1 if shared state is in Redis, 0 if in local memory", registry=r)
+        self.redis_command_errors = Counter(
+            "redis_command_errors", "Redis answered with an error for a command (not a connection "
+            "failure); that call was served from memory", ["op"], registry=r)
+        self.redis_unsupported = Counter(
+            "redis_unsupported", "Redis feature rejected by the server; a weaker alternative is in "
+            "use from now on", ["feature"], registry=r)
+        self.redis_compat_ops = Counter(
+            "redis_compat_ops", "State operations done with the non-atomic alternative",
+            ["op"], registry=r)
         self.latency = Histogram(
             "gateway_request_duration_seconds", "Chat request latency seen by the caller",
             ["served_by"], buckets=LATENCY_BUCKETS, registry=r)

@@ -123,7 +123,8 @@ class Settings:
 
     # --- shared state ---
     redis_url: str = "redis://localhost:6379"
-    redis_timeout_s: float = 0.25   # per Redis call; then fall back to memory
+    redis_timeout_s: float = 1.0    # per Redis command; then fall back to memory (remote TLS Redis: 1 s)
+    redis_connect_timeout_s: float = 5.0  # opening a connection (TCP + TLS handshake); also the allowance for the first call
     redis_retry_s: float = 2.0      # how often to ping Redis while degraded
 
     # --- public demo safety ---
@@ -187,6 +188,7 @@ class Settings:
         s.redis_url = e("REDIS_URL", s.redis_url)  # empty = memory only
         s.redis_retry_s = float(e("REDIS_RETRY_S", s.redis_retry_s))
         s.redis_timeout_s = float(e("REDIS_TIMEOUT_S", s.redis_timeout_s))
+        s.redis_connect_timeout_s = float(e("REDIS_CONNECT_TIMEOUT_S", s.redis_connect_timeout_s))
         s.demo_use_real_providers = _bool(e("DEMO_USE_REAL_PROVIDERS"))
         s.allowed_origins = _list(e("ALLOWED_ORIGINS")) or s.allowed_origins
         s.rate_limit_per_min = int(e("RATE_LIMIT_PER_MIN", s.rate_limit_per_min))

@@ -66,8 +66,9 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     metrics = Metrics()
     store: FallbackStore | MemoryStore
     if s.redis_url:
-        store = FallbackStore(make_redis_client(s.redis_url, s.redis_timeout_s), metrics,
-                              timeout_s=s.redis_timeout_s, retry_s=s.redis_retry_s)
+        store = FallbackStore(make_redis_client(s.redis_url, s.redis_timeout_s, s.redis_connect_timeout_s),
+                              metrics, timeout_s=s.redis_timeout_s, retry_s=s.redis_retry_s,
+                              connect_timeout_s=s.redis_connect_timeout_s)
     else:
         store = MemoryStore()  # explicitly configured: no Redis, no warnings
     switch = ChaosSwitch(store)
@@ -81,6 +82,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     @asynccontextmanager
     async def lifespan(app):
+        if isinstance(store, FallbackStore):
+            await store.warm_up()   # open the (TLS) connection before the first request
         yield
         if isinstance(store, FallbackStore):
             await store.close()
@@ -140,12 +143,13 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     async def status(request: Request):
         names = [p.name for p in app.state.providers]
         health = await app.state.gate.snapshot(names)
+        modes = await switch.get_modes(names)
         providers_out = []
         for p in app.state.providers:
             providers_out.append({
                 "name": p.name,
                 "kind": "real" if p.is_real else "mock",
-                "chaos": await switch.get_mode(p.name),
+                "chaos": modes[p.name],
                 **health[p.name],
             })
         return {"providers": providers_out, "requests": list(app.state.recent),
