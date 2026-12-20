@@ -72,7 +72,7 @@
     "on": 0.9861
    },
    "flaky_provider": {
-    "off": 0.6944,
+    "off": 0.7361,
     "on": 0.9861
    },
    "provider_slow": {
@@ -369,7 +369,7 @@
  },
  "experiments": {
   "source": "docs/results/experiments.json",
-  "git_sha": "56e9eba",
+  "git_sha": "2445a78",
   "verdicts": {
    "redis_killed": {
     "title": "Redis killed mid-traffic",
