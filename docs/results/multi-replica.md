@@ -1,6 +1,6 @@
 # Multi-replica check (simulated, mock providers, two local uvicorn processes + one local redis-server)
 
-git `45f5745` · command `python -m experiments.multi_replica`
+git `7565136` · command `python -m experiments.multi_replica`
 
 | check | result |
 |---|---|

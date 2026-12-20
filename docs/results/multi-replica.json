@@ -1,6 +1,6 @@
 {
  "label": "simulated, mock providers, two local uvicorn processes + one local redis-server",
- "git_sha": "45f5745",
+ "git_sha": "7565136",
  "command": "python -m experiments.multi_replica",
  "measured": {
   "initial": {
