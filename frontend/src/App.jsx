@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GATEWAY, getStatus, setChaos } from './api.js'
 import { whatJustHappened } from './lib/narrate.js'
+import { createPoller, pollIntervalFromEnv } from './lib/poller.js'
 import PlatformView from './components/PlatformView.jsx'
 import RunsView from './components/RunsView.jsx'
 import { KNOWN, ProviderRow, SendBox, StatusStrip, Timeline, providerColors } from './components/Panels.jsx'
 
-const POLL_MS = 2000
+// How often /status is polled (VITE_POLL_MS, default 5000 ms). Polling pauses while the tab is hidden.
+const POLL_MS = pollIntervalFromEnv(import.meta.env.VITE_POLL_MS)
 
 export default function App() {
   const [status, setStatus] = useState(null)
@@ -15,10 +17,9 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const [tab, setTab] = useState('control')
-  const timer = useRef(null)
+  const poller = useRef(null)
 
-  const poll = useCallback(async () => {
-    clearTimeout(timer.current)
+  const fetchStatus = useCallback(async () => {
     try {
       const s = await getStatus()
       setStatus(s)
@@ -27,14 +28,17 @@ export default function App() {
     } catch {
       setDown(true) // keep showing the last data, dimmed
     }
-    timer.current = setTimeout(poll, POLL_MS)
   }, [])
 
+  // poll(): fetch now (e.g. after a click) and restart the timer
+  const poll = useCallback(() => poller.current?.pollNow(), [])
+
   useEffect(() => {
-    poll()
+    poller.current = createPoller({ fn: fetchStatus, intervalMs: POLL_MS, doc: document })
+    poller.current.start()
     const tick = setInterval(() => setNow(Date.now()), 250) // smooth countdowns between polls
-    return () => { clearTimeout(timer.current); clearInterval(tick) }
-  }, [poll])
+    return () => { poller.current.stop(); clearInterval(tick) }
+  }, [fetchStatus])
 
   async function onChaos(name, mode) {
     setBusy(true)
@@ -53,10 +57,10 @@ export default function App() {
 
   return (
     <div className={`app ${down ? 'is-down' : ''}`}>
-      <StatusStrip status={status} down={down} fetchedAt={fetchedAt} now={now} />
+      <StatusStrip status={status} down={down} fetchedAt={fetchedAt} now={now} pollMs={POLL_MS} />
       {down ? (
         <div className="banner" role="alert">
-          Gateway unreachable at <span className="mono">{GATEWAY}</span>. Showing the last known state; retrying every 2s.
+          Gateway unreachable at <span className="mono">{GATEWAY}</span>. Showing the last known state; retrying every {Math.round(POLL_MS / 1000)}s.
           (A sleeping Render free-tier instance can take a while to wake.)
         </div>
       ) : null}
@@ -80,7 +84,7 @@ export default function App() {
       </div>
       </div>
       <footer className="dim small">
-        Mock providers are labelled MOCK and return canned text. Chaos results are simulated. Polling <span className="mono">{GATEWAY}/status</span> every 2s.
+        Mock providers are labelled MOCK and return canned text. Chaos results are simulated. Polling <span className="mono">{GATEWAY}/status</span> every {Math.round(POLL_MS / 1000)}s (paused while this tab is hidden).
       </footer>
     </div>
   )

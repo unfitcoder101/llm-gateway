@@ -33,7 +33,7 @@ function Lock() {
   )
 }
 
-export function StatusStrip({ status, down, fetchedAt, now }) {
+export function StatusStrip({ status, down, fetchedAt, now, pollMs = 5000 }) {
   const u = status?.usage
   const cfg = status?.config
   const pct = u ? Math.min(100, (u.requests_today / Math.max(1, u.daily_cap)) * 100) : 0
@@ -41,7 +41,7 @@ export function StatusStrip({ status, down, fetchedAt, now }) {
     <header className="strip">
       <div className="brand"><Mark />LLM&nbsp;GATEWAY <span className="dim">// control room</span></div>
       <Stat label="link" value={<><i className={`pulse ${down ? 'off' : status ? 'on' : ''}`} aria-hidden="true" />{down ? 'DOWN' : status ? 'LIVE' : '…'}</>} tone={down ? 'bad' : 'ok'}
-        hint={down ? 'retrying every 2s' : status ? `updated ${Math.max(0, Math.round((now - fetchedAt) / 1000))}s ago` : ''} />
+        hint={down ? `retrying every ${Math.round(pollMs / 1000)}s` : status ? `updated ${Math.max(0, Math.round((now - fetchedAt) / 1000))}s ago` : ''} />
       <Stat label="state" value={status ? status.state_backend.toUpperCase() : '—'}
         tone={status?.state_backend === 'redis' ? 'ok' : 'warn'}
         hint={status?.state_backend === 'memory' ? 'not shared across instances' : 'shared'} />
