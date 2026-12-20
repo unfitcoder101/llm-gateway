@@ -47,7 +47,7 @@ jobs:
       - name: Start gateway with the replay mock
         run: |
           PROVIDER_ORDER=mock-replay REPLAY_CASSETTE=evals/cassettes/synthetic.jsonl \
-          RATE_LIMIT_PER_MIN=100000 DAILY_CAP=1000000 MAX_INPUT_CHARS=10000 REDIS_URL= \
+          RATE_LIMIT_PER_MIN=100000 DAILY_CAP=1000000 MAX_INPUT_CHARS=10000 REDIS_URL="" \
           TRACE_DB=/tmp/ci-traces.db uvicorn main:create_app --factory --port 8101 &
           sleep 3
       - run: python -m evals.run --url http://localhost:8101 --out /tmp/ci-eval
