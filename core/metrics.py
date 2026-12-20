@@ -62,6 +62,12 @@ class Metrics:
                                ["mode", "tier"], registry=r)
         self.escalations = Counter("gateway_escalations", "Cascade escalations to the strong tier",
                                    ["reason"], registry=r)
+        self.guardrail = Counter("gateway_guardrail", "Guardrail findings by stage, kind and action",
+                                 ["stage", "kind", "action"], registry=r)
+        self.prompt_outcomes = Counter("gateway_prompt_outcomes", "Prompt variant outcomes",
+                                       ["prompt", "version", "outcome"], registry=r)
+        self.rollbacks = Counter("gateway_prompt_rollbacks", "Automatic canary rollbacks", ["prompt"],
+                                 registry=r)
         self.breaker = Gauge(
             "gateway_breaker_state", "0 closed, 1 half-open, 2 open", ["provider"], registry=r)
 

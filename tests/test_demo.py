@@ -48,3 +48,14 @@ def test_demo_rejects_unknown_inputs_and_is_rate_limited(settings):
     assert c.post("/demo/agent-run?task=copy-1&scenario=none").status_code == 200
     assert c.post("/demo/agent-run?task=copy-1&scenario=none").status_code == 429
     assert c.get("/demo/options").json()["scenarios"][0] == "none"
+
+
+def test_demo_canary_rolls_back_the_bad_prompt(settings):
+    c = client(settings)
+    assert c.get("/public/canary").json()["rolled_back_after_request"] is None
+    r = c.post("/demo/canary").json()
+    assert r["label"] == "simulated, mock providers" and r["rollout"]["status"] == "rolled_back"
+    assert r["rolled_back_after_request"] and r["rolled_back_after_request"] < r["requests"]
+    assert r["rollout"]["variants"]["v1"]["ok_rate"] == 1.0 and r["rollout"]["variants"]["v2"]["ok_rate"] == 0.0
+    assert r["timeline"][-1]["variant"] == "v1"
+    assert c.get("/public/canary").json()["rolled_back_after_request"] == r["rolled_back_after_request"]

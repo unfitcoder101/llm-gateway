@@ -31,8 +31,11 @@ from core.cost import cost_usd, estimate_tokens, usage_of
 from core.embed import TrigramHashEmbedder
 from core.errors import AUTH
 from core.failover import route
+from core.guardrails import MODES as GUARD_MODES
+from core.guardrails import check_input, check_output, header_value
 from core.headers import missing_header, run_headers, too_long_header
 from core.idempotency import Idempotency
+from core.prompts import PromptRegistry
 from core.protect import ConcurrencyLimiter, HedgeBudget, RetryBudget
 from core.redact import prompt_hash, prompt_text, redact, snippet
 from core.router import Router, validate_reply
@@ -61,11 +64,18 @@ class Ctx:
     trusted: bool
     start: float
     reservation: Reservation | None = None
+    prompt_name: str | None = None
+    prompt_version: str | None = None
+    in_findings: list | None = None
+    expect_json: bool = False
 
 
 class Pipeline:
-    def __init__(self, settings, store, gate, providers, metrics, traces, clock, recent):
+    def __init__(self, settings, store, gate, providers, metrics, traces, clock, recent, prompts=None):
         s = self.s = settings
+        if s.guardrail_mode not in GUARD_MODES:
+            raise ValueError(f"GUARDRAIL_MODE must be one of {GUARD_MODES}")
+        self.prompts = prompts or PromptRegistry(s.prompt_min_samples, s.prompt_alpha)
         self.store, self.gate, self.providers = store, gate, providers
         self.metrics, self.traces, self.clock, self.recent = metrics, traces, clock, recent
         self.budgets = BudgetManager(store, s.tenant_daily_tokens, s.tenant_daily_usd,
@@ -131,6 +141,9 @@ class Pipeline:
 
         ctx = Ctx(request, h["x-request-id"], h["x-tenant"], h["x-feature"], run_id, step, body,
                   trusted, start)
+        if blocked := self._prepare(ctx):
+            return blocked, None
+        body = ctx.body
         idem_key = h.get("idempotency-key")
         if idem_key and wants_stream:
             return error(400, "Idempotency-Key is not supported with stream=true",
@@ -153,6 +166,8 @@ class Pipeline:
 
         try:
             resp, result = await self._guarded(ctx, wants_stream)
+            if "x-guardrail" not in resp.headers:           # streams and early exits
+                resp.headers["x-guardrail"] = header_value(ctx.in_findings or [], s.guardrail_mode, False)
         except BaseException:
             if claim is not None:
                 await self.idem.abandon(claim)   # cancelled or crashed: let a retry run
@@ -166,6 +181,34 @@ class Pipeline:
             else:
                 await self.idem.abandon(claim)   # only successes are replayable
         return resp, result
+
+    def _prepare(self, ctx: Ctx):
+        """Pick the prompt variant (if the caller named a registered prompt) and run the input guard.
+        Returns an error response when the guard is in block mode and found something."""
+        h, s = ctx.request.headers, self.s
+        name = h.get("x-prompt")
+        if name:
+            if not self.prompts.known(name):
+                return error(400, f"unknown prompt '{name[:60]}'", "unknown_prompt")
+            key = h.get("x-prompt-key") or f"{ctx.tenant}:{ctx.rid}"
+            ctx.prompt_name = name
+            ctx.prompt_version, text = self.prompts.choose(name, key)
+            ctx.body = {**ctx.body, "messages": [{"role": "system", "content": text}, *ctx.body["messages"]]}
+        rf = ctx.body.get("response_format")
+        ctx.expect_json = h.get("x-expect-json", "").lower() == "true" or (
+            isinstance(rf, dict) and rf.get("type") in ("json_object", "json_schema"))
+        if s.guardrail_mode == "off":
+            ctx.in_findings = []
+            return None
+        # Only the CALLER's text is scanned, never our own injected system prompt.
+        caller = [m for m in ctx.body["messages"][1 if ctx.prompt_name else 0:] if isinstance(m, dict)]
+        ctx.in_findings = check_input(prompt_text(caller))
+        for f in ctx.in_findings:
+            self.metrics.guardrail.labels("input", f.kind, "block" if s.guardrail_mode == "block" else "flag").inc()
+        if ctx.in_findings and s.guardrail_mode == "block":
+            return error(400, "request blocked by input guardrail", "guardrail_blocked",
+                         {"x-guardrail": header_value(ctx.in_findings, "block", True), "x-request-id": ctx.rid})
+        return None
 
     async def _guarded(self, ctx: Ctx, wants_stream: bool):
         """Budget + daily cap + provider choice + the actual call."""
@@ -274,7 +317,25 @@ class Pipeline:
         out = _content(result.response)
         tin, tout, _ = usage_of(result.response, prompt_text(body["messages"]), out)
         cost = cost_usd((result.response or {}).get("model", ""), tin, tout) if result.response else 0.0
-        if cache is not None and cacheable and result.response and result.provider and not follower:
+        out_findings = check_output(out, ctx.expect_json) if (result.response and s.guardrail_mode != "off") else []
+        for f in out_findings:
+            self.metrics.guardrail.labels("output", f.kind, "block" if s.guardrail_mode == "block" else "flag").inc()
+        findings = (ctx.in_findings or []) + out_findings
+        blocked = s.guardrail_mode == "block" and bool(out_findings)
+        if blocked:
+            resp = error(422, "response blocked by output guardrail", "guardrail_blocked",
+                         {"x-request-id": ctx.rid})
+        resp.headers["x-guardrail"] = header_value(findings, s.guardrail_mode, blocked)
+        if ctx.prompt_name:
+            resp.headers["x-prompt-version"] = f"{ctx.prompt_name}:{ctx.prompt_version}"
+            ok = result.response is not None and not out_findings
+            self.metrics.prompt_outcomes.labels(ctx.prompt_name, ctx.prompt_version or "", "ok" if ok else "bad").inc()
+            before = (self.prompts.rollouts.get(ctx.prompt_name) or None) and self.prompts.rollouts[ctx.prompt_name].status
+            ro = self.prompts.record(ctx.prompt_name, ctx.prompt_version or "", ok)
+            if ro is not None and before == "active" and ro.status == "rolled_back":
+                self.metrics.rollbacks.labels(ctx.prompt_name).inc()
+        if cache is not None and cacheable and result.response and result.provider and not follower \
+                and not out_findings:
             await cache.store(ns, body, result.response)
         if ctx.reservation:
             if result.response:

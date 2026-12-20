@@ -20,6 +20,13 @@ class MockProvider:
         self.chunk_delay_s = chunk_delay_s  # pause between streamed chunks (simulated)
 
     def _text(self, body: dict) -> str:
+        system = " ".join(str(m.get("content", "")) for m in body.get("messages", [])
+                          if isinstance(m, dict) and m.get("role") == "system")
+        # Demo markers so the canary demo can have a "good" and a "bad" prompt with no real model.
+        if "[mock:json]" in system:
+            return '{"answer": "ok", "source": "mock"}'
+        if "[mock:bad]" in system:
+            return "[mock] Sure! Here is a chatty answer that is not JSON."
         last = next((m.get("content", "") for m in reversed(body.get("messages", []))
                      if isinstance(m, dict)), "")
         return f"[mock] Canned reply from {self.name}. You said: {str(last)[:200]}"

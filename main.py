@@ -22,6 +22,7 @@ from core.chaos import MODES, ChaosProvider, ChaosSwitch
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
 from core.pipeline import Pipeline, error
+from core.prompts import PromptRegistry
 from core.safety import client_ip, rate_limit_wait, usage
 from core.state import FallbackStore, make_redis_client
 from core.trace import TraceStore
@@ -95,7 +96,12 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     app.state.chaos = switch
     app.state.recent = deque(maxlen=RECENT_REQUESTS)  # newest first via appendleft
 
-    pipeline = Pipeline(s, store, app.state.gate, wrapped, metrics, traces, clock, app.state.recent)
+    prompts = PromptRegistry(s.prompt_min_samples, s.prompt_alpha)
+    if s.demo_prompts:   # mock-only demo prompts: "[mock:json]" makes the mock answer JSON, "[mock:bad]" prose
+        prompts.register("demo-json", "v1", "Answer in JSON only. [mock:json]")
+        prompts.register("demo-json", "v2", "Be friendly and chatty. [mock:bad]")
+    app.state.prompts = prompts
+    pipeline = Pipeline(s, store, app.state.gate, wrapped, metrics, traces, clock, app.state.recent, prompts)
     app.state.pipeline = pipeline
 
     # Browsers may only call us from allowlisted origins. x-chaos-token is NOT an
@@ -198,6 +204,22 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         app.state.demo_runs.appendleft(result)
         return result
 
+    app.state.last_canary = None
+
+    @app.post("/demo/canary")
+    async def demo_canary(request: Request):
+        """Public, mock-only, simulated: a bad prompt gets a canary slice and is rolled back."""
+        from core.demo import run_canary
+        if limited := await too_many(request, "demo"):
+            return limited
+        app.state.last_canary = await run_canary()
+        return app.state.last_canary
+
+    @app.get("/public/canary")
+    async def public_canary():
+        return app.state.last_canary or {"label": "simulated, mock providers", "rolled_back_after_request": None,
+                                         "note": "POST /demo/canary to run one"}
+
     @app.get("/demo/options")
     async def demo_options():
         from bench.run import SCENARIOS
@@ -221,6 +243,30 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     def deny():
         return error(401, "valid admin or tenant token required", "unauthorized")
+
+    @app.get("/rollouts")
+    async def rollouts(request: Request):
+        """Prompt canary state (admin only): per-variant counts, rates and the rollback reason."""
+        who = principal(request)
+        if who is None or who.kind != "admin":
+            return deny()
+        return {"rollouts": prompts.snapshot()}
+
+    @app.post("/rollouts/{name}")
+    async def start_rollout(name: str, request: Request):
+        """Admin: start a canary. Body: {stable, candidate, percent}. Promote with {"promote": true}."""
+        who = principal(request)
+        if who is None or who.kind != "admin":
+            return deny()
+        try:
+            b = await request.json()
+            if b.get("promote"):
+                prompts.promote(name)
+            else:
+                prompts.start_rollout(name, str(b["stable"]), str(b["candidate"]), float(b["percent"]))
+        except (KeyError, ValueError, TypeError, AttributeError) as e:
+            return error(400, f"bad rollout request: {str(e)[:80]}", "bad_request")
+        return {"rollouts": prompts.snapshot()}
 
     @app.get("/trace/{request_id}")
     async def get_trace(request_id: str, request: Request):

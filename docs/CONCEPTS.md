@@ -156,3 +156,22 @@ replicas cannot both take the last slot. `MemoryStore` has the same logic in pur
 **Honest limit.** The labels here come from synthetic cassettes, so the evaluation shows the *pipeline*, not that a learned router would beat the heuristic on real traffic. Held-out split, swept thresholds, raw results saved.
 **Interview.** (b) Why train offline, serve without PyTorch? (m) Why a held-out split? (a) What breaks when the training distribution drifts?
 **Exercise.** Replace the hidden layer with logistic regression and compare on the same split.
+
+---
+## 14. Prompt versions, canaries and automatic rollback (`core/prompts.py`)
+**Problem.** A prompt change is a deployment. A bad one degrades every answer, silently, and nobody sees an error.
+**How.** Register versions; send a % of callers to the candidate by a *stable hash* (same caller, same variant); record ok/not-ok per variant; once both have `min_samples` outcomes, a one-sided two-proportion z-test asks "is the candidate worse than stable?". p < alpha means roll back to stable and record why.
+**Why this way.** Hash split: no flip-flopping inside a conversation, no state needed. Minimum sample: tiny samples make wild rates. One-sided: we only act on "worse", never on "different".
+**Tradeoffs and limits.** Testing after every request is *peeking*: it raises the chance of a false rollback above alpha (a sequential test or alpha-spending would fix that). "ok" is only what the gateway can check (HTTP success, guardrail pass, valid JSON when asked), not answer quality. Outcomes are in memory per replica (not shared; lost on restart). Streaming requests do not report outcomes.
+**Reproduce.** `POST /demo/canary` (mock, simulated) or `tests/test_guardrails_prompts.py::test_gateway_canary_rolls_back_a_bad_prompt_end_to_end`.
+**Break it.** Set `min_samples` to 2 and watch random rollbacks.
+**Interview.** (b) Why a stable hash instead of random? (m) Why a minimum sample? (a) What is the peeking problem and how would you fix it?
+**Exercise.** Implement an alpha-spending rule so the overall false-rollback rate stays at 5%.
+
+## 15. Guardrails (`core/guardrails.py`)
+**Problem.** Callers paste secrets; users try to hijack the model; models return PII or broken JSON.
+**How.** Input rules (injection phrases, email/phone/SSN/Luhn-valid cards, API-key shapes) and output rules (PII, secrets, invalid JSON when asked). Modes: off, flag (default: header `x-guardrail` + metrics), block (400 for input, 422 for output). Findings keep only `kind:rule`, never the matched text.
+**Measured limits.** `docs/results/guardrails-eval.md`: canonical injection phrasing and detectable PII are caught; paraphrases, typos, other languages, base64 and spelled-out digits are missed (shown on purpose); one false positive on a benign prompt. A regex layer is a seatbelt.
+**Alternatives.** A classifier or a second LLM (better recall, costs latency, can itself be attacked); allow-listing output formats; strict tool permissions (the real defence against injection is least privilege, not detection).
+**Interview.** (b) Why not log the matched text? (m) Flag vs block: when each? (a) Why can't detection alone stop prompt injection?
+**Exercise.** Add a rule for IBAN numbers with a checksum and add 5 positive and 5 negative examples.

@@ -395,3 +395,7 @@ Learned: observed failure (a fact in the trace) and inferred cause (a hypothesis
 ### Phase 4 (cache, routing, learned router)
 Learned: a semantic cache fails silently when wrong, so measure wrong-hit rate before enabling it; a character-hash embedder cannot do semantics at all, and even MiniLM reuses ~10-13% of near-misses at 0.9-0.95. Cascades only catch checkable failures. Train offline, serve without PyTorch (a parity test ties the two). Details: `docs/CONCEPTS.md` 11-13, `docs/ROUTING-CACHE.md`, ADR 0007.
 Rebuild exercise: write `core/cache.py` from scratch, then the semantic sweep, and predict the threshold before running it.
+
+### Phase 5 (prompt rollouts, canary rollback, guardrails)
+Learned: a prompt change is a deploy, so it needs a canary and an automatic rollback with a statistical rule; the stable-hash split keeps a caller on one variant. Peeking inflates false rollbacks. Guardrails by regex catch only known wordings (66% of my attack set, 4% false positives, evasive cases missed on purpose): the numbers are in `docs/results/guardrails-eval.md`. Details: `docs/CONCEPTS.md` 14-15.
+Rebuild exercise: write the two-proportion test and the rollout class without looking, then prove with a test that equal variants never roll back.
