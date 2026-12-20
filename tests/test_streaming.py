@@ -6,7 +6,6 @@ import threading
 import time
 
 import httpx
-import pytest
 import uvicorn
 from fastapi.testclient import TestClient
 

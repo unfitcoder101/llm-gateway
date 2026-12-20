@@ -5,7 +5,7 @@ import asyncio
 import pytest
 
 import core.failover as fo
-from core.breaker import CLOSED, HALF_OPEN, OPEN, Breaker, BreakerState
+from core.breaker import HALF_OPEN, OPEN, Breaker, BreakerState
 from core.errors import RATE_LIMITED, SERVER_ERROR, TIMEOUT, ProviderError
 from core.failover import HEDGE_CANCELLED, route
 from core.health import HealthGate, MemoryStore

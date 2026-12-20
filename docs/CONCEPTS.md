@@ -56,3 +56,58 @@ into a golden item only with a human-supplied expectation.
 **Break it.** Edit a rule in `_infer` to return `confirmed=True`: `test_invariants_hold_for_any_run` fails.
 **Interview.** (beginner) Observed vs inferred? (mid) Why does promote refuse snippet-only candidates? (advanced) How would you validate the inference rules against ground truth?
 **Exercise.** Add a rule for "same prompt hash failed twice" and test it with Hypothesis.
+
+---
+## 4. Sliding-window limiter and atomic primitives (`core/limiter.py`, `core/atomic.py`, `core/state.py`)
+**Problem.** A "30 per minute" counter that resets on the clock minute lets a caller send 30 at 00:59 and 30 at 01:00.
+**Why it happens.** A fixed window forgets history at the boundary.
+**How it works.** Keep a log of accepted timestamps; allow a new hit only if fewer than `limit` remain inside
+`(now - window, now]`. In Redis the log is a sorted set and the whole decision is one Lua script, so two
+replicas cannot both take the last slot. `MemoryStore` has the same logic in pure Python (`window_decide`).
+**Why this way.** Exact, simple to explain; Lua gives atomicity without locks.
+**Alternatives.** Token bucket (smooth bursts, harder "N per minute" promise); fixed window (cheap, boundary-bursty); leaky bucket.
+**Files.** `core/limiter.py`, `core/atomic.py`, `core/state.py::sliding_window`, `core/safety.py::rate_limit_wait`.
+**Reproduce.** `pytest tests/test_atomic.py -k 0059` (runs on memory and real Redis).
+**Break it.** Change `t > now - window_s` to `>=` in `window_decide`: `test_window_decide_values` fails (mutation testing found this class of bug).
+**Interview.** (b) Why is a read-then-write limiter wrong with two replicas? (m) Sorted set vs counter memory cost? (a) How would you rate-limit without Redis round trips per request?
+**Exercise.** Write `window_decide` and the Lua script from scratch, then make `tests/test_atomic.py` pass on both.
+
+---
+## 5. Tenant budgets (`core/budget.py`)
+**Problem.** One tenant can burn the whole token/cost allowance.
+**Why.** Provider bills do not know your tenants; "check then charge" races under concurrency.
+**How.** `reserve` atomically takes worst-case tokens (prompt estimate + max_tokens) and worst-case cost; `settle` refunds the difference after the answer; `release` refunds all on failure. Denied -> 429 with `x-budget-remaining-*`.
+**Why.** Reserving makes overspend impossible by construction. **Alternatives.** Post-hoc billing (overspends), per-request quotas.
+**Files.** `core/budget.py`, `core/pipeline.py::_guarded`. **Reproduce.** `TENANT_DAILY_TOKENS=2000` then send requests. **Break.** Replace the atomic `take` by `get` then `set`: `test_concurrent_requests_cannot_overspend_a_budget` fails.
+**Interview.** (b) Why reserve? (m) Why integer micro-dollars? (a) What happens to reservations if the process crashes mid-request?
+**Exercise.** Add a monthly budget layered over the daily one.
+
+---
+## 6. Idempotency and coalescing (`core/idempotency.py`, `core/coalesce.py`)
+**Problem.** Clients retry on timeouts; a retry must not run (and bill) twice. Many clients sometimes send the same prompt at once.
+**How.** Idempotency: `set_nx` claims `idem:{tenant}:{key}`; same body replays, different body = 422, in-flight duplicates wait. Coalescing: identical in-flight requests share one asyncio Task; clients await a shielded view; the last one to leave cancels the work.
+**Why.** `set_nx` gives exactly one winner. Shielding keeps one disconnect from killing others' answers.
+**Alternatives.** Client-generated dedupe only; a response cache (Phase 4) which also helps later duplicates, not just concurrent ones.
+**Files.** the two modules + `core/pipeline.py::_handle/_complete`. **Break.** Remove `asyncio.shield`: `test_one_client_leaving_does_not_cancel_the_shared_call` fails.
+**Interview.** (b) What is an idempotency key? (m) Why store only 200s? (a) Race: owner crashes after `set_nx` but before `finish`.
+**Exercise.** Rebuild `Coalescer.run` from memory.
+
+---
+## 7. Overload protection: concurrency limit, load shedding, retry budget, hedging (`core/protect.py`, `core/failover.py`)
+**Problem.** A slow provider fills your connections; retries multiply load; one slow call ruins p99.
+**How.** Per-provider in-flight cap: full => skip (shed), all full => 503 + Retry-After. Retry budget: first attempts earn tokens, retries spend them. Hedging: if a call exceeds `hedge_after_s`, start one backup call on the next healthy provider, take the first success, cancel the loser; capped by a budget.
+**Why.** Queueing hides overload; retry storms turn a blip into an outage ("metastable failure"); hedging trades extra load for tail latency.
+**Alternatives.** Queue with timeouts, adaptive concurrency (AIMD), always-hedge (doubles cost).
+**Files.** `core/protect.py`, `core/failover.py::_hedged`. **Reproduce.** `pytest tests/test_protect.py`. **Break.** Delete the `finally` in `_guarded_call`: slots leak and `test_slot_is_released_when_the_call_is_cancelled` fails.
+**Interview.** (b) What is load shedding? (m) Why is the hedge loser's outcome not fed to the breaker? (a) When does hedging make things worse?
+**Exercise.** Add an adaptive concurrency limit (AIMD) behind the same interface.
+
+---
+## 8. Streaming (`core/streaming.py`, `docs/STREAMING.md`)
+**Problem.** Users want tokens as they are produced; failover after partial output corrupts the answer.
+**How.** `open_stream` finds a provider that yields a FIRST chunk (retry/failover allowed); `sse_events` forwards the rest, interrupts on idle, cleans up on cancel.
+**Why.** The commit point is the only moment a switch is invisible. **Alternatives.** Buffer the whole stream (kills TTFT); resume from the partial text (provider-specific, risky).
+**Files.** `core/streaming.py`, mock `stream()` methods, `core/chaos.py` (`break`, `stall`). **Reproduce.** `curl -N -H ... -d '{"stream":true,...}'` then `POST /chaos/mock-a?mode=break`.
+**Break.** Add failover inside `sse_events` and `test_mid_stream_break_never_fails_over_and_never_duplicates` fails.
+**Interview.** (b) What is SSE? (m) Why can't you fail over mid-stream? (a) How does client cancellation propagate to the provider socket?
+**Exercise.** Implement a `stream_options.include_usage` final chunk.

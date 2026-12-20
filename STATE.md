@@ -9,7 +9,7 @@ Types: `.venv/bin/mypy core providers evals forensics`.
 |---|---|
 | 0 Quality baseline | DONE: ruff, mypy, coverage gate 90, pip-audit, secret scan, ADRs 0001-0006, THREAT-MODEL |
 | 1 Evals + tracing + forensics | DONE (see below for gaps) |
-| 2 Reliability + streaming | not started |
+| 2 Reliability + streaming | DONE: Lua limiter, budgets, idempotency, coalescing, shedding, retry budget, hedging, SSE, mutmut 94.3% (see docs/results/mutation.md) |
 | 3 Agent + bench + run UI | not started |
 | 4 Cache + routing | not started |
 | 5 Prompts/canary/guardrails | not started |

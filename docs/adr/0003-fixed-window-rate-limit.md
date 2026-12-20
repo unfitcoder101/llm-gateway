@@ -1,6 +1,6 @@
 # ADR 0003: Fixed-window per-IP limit first, sliding window later
 
-Status: superseded in part by ADR 0006 (sliding window for the chat path); kept for history.
+Status: superseded by ADR 0006 for the per-IP limiter (done in Phase 2). The global daily cap still uses a fixed UTC-day counter on purpose (a calendar day is the policy).
 
 ## Context
 Public demo needs an abuse brake that is trivial to reason about.
