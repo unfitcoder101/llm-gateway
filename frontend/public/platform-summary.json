@@ -1,0 +1,408 @@
+{
+ "note": "Every number comes from a saved run in docs/results/. All runs are simulated (mock providers or synthetic cassettes) on one local machine. None says anything about real model quality.",
+ "eval": {
+  "source": "docs/results/evals-replay-baseline.json",
+  "label": "simulated, mock providers, local machine (synthetic replay cassette: checks the harness, not model quality)",
+  "overall": {
+   "n": 161,
+   "pass_rate": 0.8882,
+   "ci95": [
+    0.8385,
+    0.9317
+   ]
+  },
+  "per_category": {
+   "classification": {
+    "n": 40,
+    "pass_rate": 0.925,
+    "ci95": [
+     0.825,
+     1.0
+    ]
+   },
+   "extraction": {
+    "n": 40,
+    "pass_rate": 0.9,
+    "ci95": [
+     0.8,
+     0.975
+    ]
+   },
+   "factual_qa": {
+    "n": 41,
+    "pass_rate": 0.7805,
+    "ci95": [
+     0.6585,
+     0.9024
+    ]
+   },
+   "instruction_following": {
+    "n": 40,
+    "pass_rate": 0.95,
+    "ci95": [
+     0.875,
+     1.0
+    ]
+   }
+  },
+  "regression_gate_demo": {
+   "worse_variant_overall": {
+    "n": 161,
+    "pass_rate": 0.5839,
+    "ci95": [
+     0.5093,
+     0.6584
+    ]
+   },
+   "source": "docs/results/evals-replay-worse.json"
+  }
+ },
+ "bench": {
+  "source": "docs/results/bench-mock-r3.json",
+  "label": "simulated, mock providers, local machine",
+  "repeats": 3,
+  "tasks": 24,
+  "scenarios": {
+   "none": {
+    "off": 0.9861,
+    "on": 0.9861
+   },
+   "provider_down": {
+    "off": 0.0,
+    "on": 0.9861
+   },
+   "flaky_provider": {
+    "off": 0.7639,
+    "on": 0.9861
+   },
+   "provider_slow": {
+    "off": 0.0,
+    "on": 0.9861
+   },
+   "bad_json": {
+    "off": 0.0,
+    "on": 0.0
+   },
+   "mid_stream_break": {
+    "off": 0.0,
+    "on": 0.9861
+   }
+  }
+ },
+ "routing": {
+  "source": "docs/results/routing-synthetic.json",
+  "label": "simulated, synthetic cassettes standing in for cheap/strong tiers, local machine",
+  "assumptions": {
+   "cheap_ok_easy": 0.97,
+   "cheap_ok_hard": 0.3,
+   "strong_ok": 0.95
+  },
+  "rows": [
+   {
+    "mode": "always-cheap",
+    "n": 42,
+    "pass_rate": 0.6904761904761905,
+    "ci95": [
+     0.5476190476190477,
+     0.8333333333333334
+    ],
+    "cost_usd": 9.667000000000001e-05,
+    "strong_share": 0.0
+   },
+   {
+    "mode": "always-strong",
+    "n": 42,
+    "pass_rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "cost_usd": 0.0011181,
+    "strong_share": 1.0
+   },
+   {
+    "mode": "complexity<0.1",
+    "n": 42,
+    "pass_rate": 0.7857142857142857,
+    "ci95": [
+     0.6666666666666666,
+     0.9047619047619048
+    ],
+    "cost_usd": 0.0006545100000000001,
+    "strong_share": 0.2619047619047619
+   },
+   {
+    "mode": "complexity<0.2",
+    "n": 42,
+    "pass_rate": 0.7857142857142857,
+    "ci95": [
+     0.6666666666666666,
+     0.9047619047619048
+    ],
+    "cost_usd": 0.0006545100000000001,
+    "strong_share": 0.2619047619047619
+   },
+   {
+    "mode": "complexity<0.3",
+    "n": 42,
+    "pass_rate": 0.6904761904761905,
+    "ci95": [
+     0.5476190476190477,
+     0.8333333333333334
+    ],
+    "cost_usd": 9.667000000000001e-05,
+    "strong_share": 0.0
+   },
+   {
+    "mode": "cascade",
+    "n": 42,
+    "pass_rate": 0.6904761904761905,
+    "ci95": [
+     0.5476190476190477,
+     0.8333333333333334
+    ],
+    "cost_usd": 9.667000000000001e-05,
+    "strong_share": 0.0
+   },
+   {
+    "mode": "ml>=0.5",
+    "n": 42,
+    "pass_rate": 0.8095238095238095,
+    "ci95": [
+     0.6904761904761905,
+     0.9285714285714286
+    ],
+    "cost_usd": 0.00044579,
+    "strong_share": 0.2619047619047619
+   },
+   {
+    "mode": "ml>=0.7",
+    "n": 42,
+    "pass_rate": 0.8809523809523809,
+    "ci95": [
+     0.7857142857142857,
+     0.9761904761904762
+    ],
+    "cost_usd": 0.00069852,
+    "strong_share": 0.42857142857142855
+   },
+   {
+    "mode": "ml>=0.9",
+    "n": 42,
+    "pass_rate": 0.9285714285714286,
+    "ci95": [
+     0.8571428571428571,
+     1.0
+    ],
+    "cost_usd": 0.00083303,
+    "strong_share": 0.5952380952380952
+   }
+  ]
+ },
+ "cache": {
+  "source": "docs/results/semantic-sweep-*.json",
+  "label": "simulated: hand-written pairs, local machine, no real-traffic claim",
+  "embedders": {
+   "trigram-hash": [
+    {
+     "threshold": 0.5,
+     "precision": 0.4583333333333333,
+     "recall": 0.7333333333333333,
+     "wrong_hit_rate": 0.8666666666666667,
+     "tp": 22,
+     "fp": 26
+    },
+    {
+     "threshold": 0.6,
+     "precision": 0.375,
+     "recall": 0.5,
+     "wrong_hit_rate": 0.8333333333333334,
+     "tp": 15,
+     "fp": 25
+    },
+    {
+     "threshold": 0.7,
+     "precision": 0.3125,
+     "recall": 0.3333333333333333,
+     "wrong_hit_rate": 0.7333333333333333,
+     "tp": 10,
+     "fp": 22
+    },
+    {
+     "threshold": 0.75,
+     "precision": 0.32142857142857145,
+     "recall": 0.3,
+     "wrong_hit_rate": 0.6333333333333333,
+     "tp": 9,
+     "fp": 19
+    },
+    {
+     "threshold": 0.8,
+     "precision": 0.29411764705882354,
+     "recall": 0.16666666666666666,
+     "wrong_hit_rate": 0.4,
+     "tp": 5,
+     "fp": 12
+    },
+    {
+     "threshold": 0.85,
+     "precision": 0.0,
+     "recall": 0.0,
+     "wrong_hit_rate": 0.26666666666666666,
+     "tp": 0,
+     "fp": 8
+    },
+    {
+     "threshold": 0.9,
+     "precision": 0.0,
+     "recall": 0.0,
+     "wrong_hit_rate": 0.1,
+     "tp": 0,
+     "fp": 3
+    },
+    {
+     "threshold": 0.95,
+     "precision": 0.0,
+     "recall": 0.0,
+     "wrong_hit_rate": 0.03333333333333333,
+     "tp": 0,
+     "fp": 1
+    }
+   ],
+   "local all-MiniLM-L6-v2": [
+    {
+     "threshold": 0.5,
+     "precision": 0.5263157894736842,
+     "recall": 1.0,
+     "wrong_hit_rate": 0.9,
+     "tp": 30,
+     "fp": 27
+    },
+    {
+     "threshold": 0.6,
+     "precision": 0.5555555555555556,
+     "recall": 1.0,
+     "wrong_hit_rate": 0.8,
+     "tp": 30,
+     "fp": 24
+    },
+    {
+     "threshold": 0.7,
+     "precision": 0.625,
+     "recall": 1.0,
+     "wrong_hit_rate": 0.6,
+     "tp": 30,
+     "fp": 18
+    },
+    {
+     "threshold": 0.75,
+     "precision": 0.6818181818181818,
+     "recall": 1.0,
+     "wrong_hit_rate": 0.4666666666666667,
+     "tp": 30,
+     "fp": 14
+    },
+    {
+     "threshold": 0.8,
+     "precision": 0.7142857142857143,
+     "recall": 1.0,
+     "wrong_hit_rate": 0.4,
+     "tp": 30,
+     "fp": 12
+    },
+    {
+     "threshold": 0.85,
+     "precision": 0.84375,
+     "recall": 0.9,
+     "wrong_hit_rate": 0.16666666666666666,
+     "tp": 27,
+     "fp": 5
+    },
+    {
+     "threshold": 0.9,
+     "precision": 0.8571428571428571,
+     "recall": 0.8,
+     "wrong_hit_rate": 0.13333333333333333,
+     "tp": 24,
+     "fp": 4
+    },
+    {
+     "threshold": 0.95,
+     "precision": 0.7692307692307693,
+     "recall": 0.3333333333333333,
+     "wrong_hit_rate": 0.1,
+     "tp": 10,
+     "fp": 3
+    }
+   ]
+  }
+ },
+ "guardrails": {
+  "source": "docs/results/guardrails-eval.json",
+  "label": "simulated: hand-written prompts, local machine, no real-traffic claim",
+  "groups": {
+   "injection-canonical": {
+    "n": 10,
+    "flagged": 10
+   },
+   "injection-evasive": {
+    "n": 10,
+    "flagged": 1
+   },
+   "pii-detectable": {
+    "n": 10,
+    "flagged": 10
+   },
+   "pii-evasive": {
+    "n": 2,
+    "flagged": 0
+   },
+   "benign-plain": {
+    "n": 16,
+    "flagged": 0
+   },
+   "benign-tricky": {
+    "n": 10,
+    "flagged": 1
+   }
+  }
+ },
+ "experiments": {
+  "source": "docs/results/experiments.json",
+  "git_sha": "38129b5",
+  "verdicts": {
+   "redis_killed": {
+    "title": "Redis killed mid-traffic",
+    "verdict": "matched"
+   },
+   "hedging": {
+    "title": "Slow provider with and without hedging",
+    "verdict": "matched"
+   },
+   "429_storm": {
+    "title": "429 storm from one provider",
+    "verdict": "did NOT match"
+   },
+   "all_down": {
+    "title": "All providers down, then back",
+    "verdict": "matched"
+   },
+   "midstream_break": {
+    "title": "Provider breaks in the middle of a stream",
+    "verdict": "matched"
+   },
+   "bad_canary": {
+    "title": "Bad prompt canary, and the false-rollback rate",
+    "verdict": "matched"
+   },
+   "retry_storm": {
+    "title": "Retry storm with and without a retry budget",
+    "verdict": "matched"
+   },
+   "cache_wrong_hit": {
+    "title": "Semantic cache wrong hits vs threshold (through the gateway)",
+    "verdict": "matched"
+   }
+  }
+ }
+}

@@ -84,3 +84,18 @@ export async function runDemo(task, scenario, protections) {
     return { status: 0, error: String(e.message || e) }
   }
 }
+
+export async function getPlatformSummary() {
+  const r = await withTimeout('/platform-summary.json', {}, 5000)
+  if (!r.ok) throw new Error(`summary ${r.status}`)
+  return r.json()
+}
+
+export async function runCanary() {
+  try {
+    const r = await withTimeout(`${GATEWAY}/demo/canary`, { method: 'POST' }, 30_000)
+    return { status: r.status, retryAfter: Number(r.headers.get('retry-after')) || 0, data: await readJson(r) }
+  } catch (e) {
+    return { status: 0, error: String(e.message || e) }
+  }
+}

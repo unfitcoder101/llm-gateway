@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GATEWAY, getStatus, setChaos } from './api.js'
 import { whatJustHappened } from './lib/narrate.js'
+import PlatformView from './components/PlatformView.jsx'
 import RunsView from './components/RunsView.jsx'
 import { KNOWN, ProviderRow, SendBox, StatusStrip, Timeline, providerColors } from './components/Panels.jsx'
 
@@ -62,8 +63,10 @@ export default function App() {
       <div className="tabs" role="tablist">
         <button role="tab" className="tab" aria-selected={tab === 'control'} onClick={() => setTab('control')}>control room</button>
         <button role="tab" className="tab" aria-selected={tab === 'runs'} onClick={() => setTab('runs')}>agent runs</button>
+        <button role="tab" className="tab" aria-selected={tab === 'platform'} onClick={() => setTab('platform')}>platform</button>
       </div>
       {tab === 'runs' ? <RunsView /> : null}
+      {tab === 'platform' ? <PlatformView /> : null}
       <div hidden={tab !== 'control'}>
       <p className="happened" aria-live="polite">
         <span className="label">what just happened</span>
