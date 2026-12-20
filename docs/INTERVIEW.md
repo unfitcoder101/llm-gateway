@@ -34,7 +34,7 @@ outage goes from 0% to 99% pass in the simulation. The same table shows a case t
 a provider that returns HTTP 200 with junk.
 
 **Evidence over claims.** Deterministic scorers are separate from an LLM judge; reports use bootstrap
-intervals and paired tests; mutation testing took the core from 79% to 94% killed mutants. Fault
+intervals and paired tests; mutation testing of the breaker, limiter and failover loop took them from 79% to 97% killed mutants. Fault
 experiments state the hypothesis first. One was wrong (a 429 is handled by the cooldown, not the
 breaker) and one exposed a flaw in my design (peeking inflated false canary rollbacks to about a
 quarter, so I tightened the default).

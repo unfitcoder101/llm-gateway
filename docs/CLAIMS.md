@@ -52,7 +52,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | R43 | Mock providers are always named/labelled `mock` | `tests/test_slice5_mock_chaos_status.py::test_mock_name_must_say_mock`, `tests/test_slice5_mock_chaos_status.py::test_mock_is_labelled_and_openai_shaped` | TEST |
 | R44 | Prometheus metrics have no tenant/request-id labels | `tests/test_slice8_metrics.py::test_metrics_do_not_leak_tenant_or_request_ids` | TEST |
 | R45 | Coverage of `core/` about 94%, gate 90% | `docs/results/coverage.md` (regenerate with the command in it) | RESULT |
-| R46 | Mutation score 94.3% on breaker/limiter/failover | `docs/results/mutation.md` (measured at git fd63fff; `core/failover.py` changed since for output contracts; NOT re-run) | RESULT (stale) |
+| R46 | Mutation score 97.2% (381 of 392 mutants killed) on breaker/limiter/failover; the 11 survivors are listed and categorised | `docs/results/mutation.md`, `docs/results/mutation-run.log`; command `.venv/bin/mutmut run`; gaps it found are pinned by `tests/test_failover_gaps.py::test_retries_means_exactly_that_many_extra_calls` | RESULT |
 | R47 | The CI workflow is green on GitHub | none: the repo was never pushed | UNVERIFIED |
 | R48 | The Docker image builds and runs; compose profiles start | none: Docker never run | UNVERIFIED |
 | R49 | Deployed on Render/Vercel as documented | none: never deployed | UNVERIFIED |
@@ -70,14 +70,15 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | M6 | Peeking: 53/200 false rollbacks at alpha 0.05 vs 1/200 at 0.001 | `docs/results/experiments.json` (`bad_canary`) | RESULT |
 | M7 | Routing comparison (synthetic tiers with INVENTED accuracies) | `docs/results/routing-synthetic.md` | RESULT (synthetic) |
 | M8 | Guardrails: 21/32 attacks flagged, 1/26 benign flagged (58 hand-written prompts) | `docs/results/guardrails-eval.md` | RESULT |
-| M9 | No latency/uptime/failover-time numbers are claimed | n/a (`scripts/load_test.py --save` was never run by the owner) | UNVERIFIED by design |
+| M9 | Load test against MOCK providers (200 requests per phase, concurrency 10): latency percentiles and the measured time of one failover request. Says nothing about real providers or uptime. | `docs/results/load-test-mock.txt`; command in its header | RESULT (simulated) |
+| M10 | Real-provider latency, uptime and failover time | none: no real call was ever made | UNVERIFIED |
 
 ## docs/INTERVIEW.md
 | # | Claim | Evidence | Status |
 |---|---|---|---|
 | I1 | "Provider outage goes from 0% to 99% pass in the simulation" | M1 (`provider_down`: 0% -> 98.6%) | RESULT |
 | I2 | Contracts let the gateway fail over from HTTP-200 junk; valid-but-wrong JSON is invisible | R26, M1 | TEST + RESULT |
-| I3 | "Mutation testing took the core from 79% to 94%" | R46 (only breaker, limiter, failover; stale) | RESULT (stale) |
+| I3 | "Mutation testing took the core from 79% to 97%" (breaker, limiter, failover only, not the whole core) | R46 | RESULT |
 | I4 | "Experiments: one hypothesis wrong (429), one exposed a design flaw (peeking)" | `docs/EXPERIMENTS.md` | RESULT |
 | I5 | Breaker 10/5/50%, 30 s open, 3 probes, redis timeout 0.25 s, background ping every 2 s | `tests/test_slice4_breaker.py`, `tests/test_slice6_state.py::test_hung_redis_hits_short_timeout`, `config.py` defaults | TEST + CODE |
 | I6 | Public chaos is mock-only; real needs `x-chaos-token`, not CORS-allowed | `tests/test_slice5_mock_chaos_status.py::test_chaos_on_real_provider_needs_token`, `tests/test_slice7_safety.py::test_browser_cannot_send_chaos_token` | TEST |
