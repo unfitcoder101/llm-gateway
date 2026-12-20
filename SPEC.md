@@ -81,8 +81,8 @@ Done and verified by automated tests (and a local run where noted):
 
 Still to do by hand (owner):
 - [ ] `docker compose up --build`, then `docker compose stop redis` and watch `redis_up` / `redis_fallback_total` in Prometheus
-- [ ] Look at the control-room UI in a browser (rendering was only checked by tests, not visually)
-- [ ] `scripts/load_test.py --save` for the measured, simulated failover time and p50/p95
+- [x] Look at the control-room UI in a browser (Phase 9: headless Chromium screenshots, docs/screenshots/)
+- [x] `scripts/load_test.py --save` (Phase 9: docs/results/load-test-mock.txt, simulated, mock providers)
 - [ ] Push to GitHub and confirm the CI workflow goes green (never run on GitHub yet)
 - [ ] Deploy: Upstash → Render → Vercel following `docs/DEPLOY.md`, then `scripts/smoke.sh <render-url>`
 
@@ -97,3 +97,7 @@ See STATE.md for the precise list. Done: quality baseline, evals + tracing + for
 ## Phase 8 (honesty pass on branch `platform`): status
 Done and tested: Docker image contents checked without Docker (found and fixed a missing `ml/`); output contracts so HTTP-200 junk fails over as `bad_output` (ADR 0008); 429 behaviour diagnosed (cooldown, not a bug); claims ledger `docs/CLAIMS.md` with a test that its evidence exists; as-deployed security tests built from `render.yaml`, new `PROXY_HOPS`; label review tool `python -m evals.review`; real-provider baseline script (written, never run); walkthrough, five exercises, narrated demo and demo doc.
 Definition of done for Phase 8 items = a test or a saved result, as listed in docs/CLAIMS.md. Still NOT done (needs you, a browser, Docker or real keys): human review of the 161 golden labels, viewing the UI in a browser, Docker/compose/nginx/promtool runs, GitHub push and CI, Render/Vercel deploy, any real-provider run, re-measuring the mutation score after the failover change. See STATE.md "Remaining work".
+
+## Phase 9 (verification pass on branch `platform`): status
+Ran for the first time: Docker compose stack, Redis outage, two replicas behind nginx, Grafana dashboard queries, promtool, a headless-browser pass over every UI state, a local CI replay (incl. a clean Python 3.13 container), actionlint, and all measurements re-run (experiments, bench, load test, mutation 97.2%). Real bug found by running: SLO ratio rules returned no data without 5xx series (fixed, tested). Details: STATE.md "Phase 9", raw evidence under docs/results/.
+Still NOT done (needs you or real accounts): push to GitHub and a green CI run, Render/Vercel deploy, real-provider runs, human review of golden labels.

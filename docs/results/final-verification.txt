@@ -1,0 +1,26 @@
+# Final verification, local machine (Python 3.14.6), 2026-12-20T21:32:51Z, git 12356ba
+## ruff
+All checks passed!
+## mypy
+Success: no issues found in 66 source files
+## pytest + coverage
+Required test coverage of 90% reached. Total coverage: 93.87%
+SKIPPED [1] tests/test_ml_router.py:40: could not import 'torch': No module named 'torch'
+464 passed, 1 skipped, 6 warnings in 22.91s
+## pip-audit
+No known vulnerabilities found
+## npm test
+ Test Files  5 passed (5)
+      Tests  25 passed (25)
+## npm build
+✓ built in 82ms
+## npm audit
+found 0 vulnerabilities
+## secret scan
+secret scan: 0 finding(s) in 313 tracked files
+## .env tracked?
+no
+## demo.sh --fast exit
+0
+## shell scripts parse
+ok

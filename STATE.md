@@ -13,8 +13,8 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 | 3 Agent + bench + run UI | DONE: agent/, bench/ (24 tasks, 6 scenarios x ON/OFF), run-forensics, /demo/agent-run + frontend Runs tab (built + vitest only, NOT visually checked in a browser) |
 | 4 Cache + routing | DONE: core/cache.py, embed.py (trigram, API, local ST), catalog.py, router.py (modes + cascade), ml/ (PyTorch in .venv-ml, JSON weights, pure-Python inference), results in docs/results/{semantic-sweep-*,routing-synthetic}. NOT done: API embedder never exercised (needs a key); cache/router metrics not on the frontend; ML router not wired into the bench |
 | 5 Prompts/canary/guardrails | DONE: core/prompts.py, core/guardrails.py, GET/POST /rollouts (admin), POST /demo/canary, /public/canary, x-guardrail + x-prompt-version headers, evals/guardrail_eval.py (58 prompts). NOT done: output guard does not apply to streams; a guardrail finding does not trigger failover/retry (so bench bad_json is still unhealed); rollout stats are per-replica memory; frontend has no canary panel yet (Phase 6 Platform panel) |
-| 6 Experiments/SLO/dashboard | DONE: experiments/run.py (8 experiments, 7 matched, `429_storm` did NOT match and is kept), docs/EXPERIMENTS.md, docs/SLO.md + ops/slo-rules.yml (promtool NOT run), frontend Platform tab fed by frontend/public/platform-summary.json (scripts/build_platform_summary.py). Frontend never viewed in a browser (the Chrome tool timed out) |
-| 7 Multi-replica | DONE: experiments/multi_replica.py (2 uvicorn + 1 redis-server, 5/5 checks), tests/test_multi_replica.py, docs/MULTI-REPLICA.md, ops/nginx.conf, Grafana provisioning, compose profiles `replicas` and `grafana` (syntax-checked by tests only; Docker/nginx/Grafana never run) |
+| 6 Experiments/SLO/dashboard | DONE: experiments/run.py (8 experiments, 7 matched, `429_storm` did NOT match and is kept), docs/EXPERIMENTS.md, docs/SLO.md + ops/slo-rules.yml (promtool check rules passes, run in Docker in Phase 9), frontend Platform tab fed by frontend/public/platform-summary.json (scripts/build_platform_summary.py). UI screenshot-checked in headless Chromium in Phase 9 (docs/screenshots/) |
+| 7 Multi-replica | DONE: experiments/multi_replica.py (2 uvicorn + 1 redis-server, 5/5 checks), tests/test_multi_replica.py, docs/MULTI-REPLICA.md, ops/nginx.conf, Grafana provisioning, compose profiles `replicas` and `grafana` (run in Docker in Phase 9, see the Phase 9 section) |
 
 ## Phase 1 known gaps
 - `evals/run.py --stream` needs the SSE endpoint from Phase 2 (untested until then).
@@ -24,8 +24,8 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 
 ## Remaining work (precise)
 1. Human-review golden labels (`evals/datasets/*.jsonl`, all `draft`) and `evals/candidates.jsonl` (81 `needs_human_label`).
-2. View the UI in a browser: `uvicorn main:create_app --factory --port 8000` + `cd frontend && npm run dev`; check the "agent runs" and "platform" tabs.
-3. Run `promtool check rules ops/slo-rules.yml`, `nginx -t` and `docker compose --profile replicas --profile grafana config` (commands in docs/SLO.md, docs/MULTI-REPLICA.md). Needs Docker; ask the owner first.
+2. (Done in Phase 9 with headless Chromium; looking at it yourself in a real browser is still worth 5 minutes.)
+3. (Done in Phase 9: promtool, nginx -t, compose config and the full stack ran in Docker.)
 4. Real-provider runs: docs/RUN-REAL.md (never run here). Exercise `ApiEmbedder`.
 5. (Done in Phase 8 for JSON contracts; still open: apply guardrails and contracts to streams, which is impossible before the first byte.)
 6. Shared (Redis) cache and rollout stats; sequential canary test.
@@ -34,12 +34,12 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 ## Known failures / caveats
 - Experiment `429_storm`: the first hypothesis was wrong and was rewritten after diagnosis; all 8 experiments now "matched" (docs/EXPERIMENTS.md).
 - Bench `bad_json`: 0% without protections, 98.6% with output contracts (bench-mock-r3-contracts); old bench-mock-r3 (0/0) is kept.
-- Mutation score (94.3%) is STALE: failover.py/limiter.py changed afterwards; not re-run.
+- Mutation score re-measured in Phase 9: 97.2% (381/392), 11 survivors documented (docs/results/mutation.md).
 - bench-mock-r3 meta git_sha is `fb39dfc+dirty` (run before commit).
 - Cascade escalated 0 times in the routing eval (wrong answers were fluent).
 
-## Verification commands (last run, all green)
-`ruff check .`; `mypy core providers evals forensics agent bench main.py config.py ml`; `pytest -q --cov --cov-fail-under=90` (330 passed, 1 skipped, core+ coverage 93.8%); `python scripts/secret_scan.py` (0); `pip-audit -r requirements.txt` (none); `cd frontend && npm test && npm run build && npm audit --omit=dev` (23 tests, 0 vulns).
+## Verification commands (last run in Phase 9, all green; raw output in docs/results/final-verification.txt)
+`ruff check .`; `mypy core providers evals forensics agent bench main.py config.py ml` (66 files); `pytest -q --cov --cov-fail-under=90` (464 passed, 1 skipped = torch parity test outside .venv-ml; coverage 93.87%); `python scripts/secret_scan.py` (0); `pip-audit -r requirements.txt` (none); `cd frontend && npm test && npm run build && npm audit` (25 tests, 0 vulns).
 
 ## Phase 8 progress
 - [x] 1 Docker image completeness (checked without Docker): found `ml/` was missing from the image (app would crash at import) and the default trace path unwritable for the non-root user. Fixed Dockerfile (`ml/`, `/data`, `TRACE_DB`), TraceStore falls back to memory loudly. Guards: tests/test_image_contents.py, scripts/check_image_contents.sh (fresh Python 3.13 venv + smoke.sh passed). Docker itself still never run.
@@ -52,3 +52,14 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 - [x] 8 Learning assets: docs/WALKTHROUGH.md (4 scenes, each with code path, predict-then-run) + scripts/walkthrough.py (in-process, mock, deterministic) + tests/test_walkthrough.py (files/symbols exist, scene outputs match the text). exercises/ (5 exercises: SPEC.md, empty stub my_*.py, test file; `EXERCISES_USE_REFERENCE=1` points tests at core/). tests/test_exercises.py proves each passes against the reference and fails (not errors) against the untouched stub. Found+fixed a real bug on the way: window_decide(limit=0) IndexError. LEARN.md Phase 8 entry appended.
 - [x] 9 Demo kit: scripts/demo.sh (5 narrated acts, --fast, temp dir only, shows $WORK not real paths) + scripts/demo_run.py + docs/DEMO.md (90 s script, screenshot do/don't checklist). tests/test_demo_kit.py runs it end to end. bench.make_app gained an optional trace_db argument. Not done: nobody has recorded the video or viewed the UI in a browser.
 - [x] 10 Final verification (this commit): ruff clean; mypy clean (66 files); pytest 453 passed, 1 skipped (the PyTorch parity test, needs .venv-ml); coverage 94% (docs/results/coverage.md refreshed); frontend 23 tests pass and build OK; secret scan 0 findings; pip-audit clean; tests/test_documented_commands.py checks README/docs commands (modules, scripts, flags) exist.
+
+## Phase 9 (verify what was never run): status
+Code measured at `2445a78`; everything after it is results, docs, tests and the mutmut config (check: `git diff 2445a78 HEAD -- '*.py'` lists only tests and scripts/build_readme_tables.py and the load-test `--save` fix, no gateway code).
+**Verified by running it (raw evidence in docs/results/):**
+- Docker compose (gateway, Redis, Prometheus; mocks only via `ops/compose.mocks-only.yml`): healthy, smoke.sh and chaos_demo.sh pass, Redis stopped -> 10/10 requests still 200, `redis_up` 1->0->1, `redis_fallback_total` rose (docs/results/docker/). Prometheus loads all rule groups; found and fixed a real bug (SLO ratios returned "no data" with no 5xx series).
+- Two replicas behind nginx on one Redis: a breaker opened via replica A was respected by replica B. Grafana 11.2 provisioned dashboard: all 6 panel queries answered by its API. Memory caps on every container.
+- UI: 36 screenshots (17 states x desktop and mobile) in docs/screenshots/, 0 uncaught page errors; fixed layout, contrast, bar colour, rounding and mobile problems.
+- CI: every ci.yml step run locally (Python 3.14) and the backend job replayed in a clean python:3.13-slim container; actionlint clean; fixed missing pyyaml in requirements-dev and hard-coded `.venv` paths.
+- Measurements re-run: experiments (8/8 matched), agent bench, load test (`--save` crash fixed), mutation (97.2%).
+**Still NOT verified:** GitHub Actions on GitHub (never pushed; `origin` points at a repo that did not exist), Render/Vercel deploy, any real provider, human review of the 161 golden labels, browsers other than headless Chromium, the torch parity test in the normal venv, Grafana looked at by a person.
+**Docker cleanup:** compose torn down (`docker compose down`); no `llmgw` containers remain. Other containers on the machine belong to another project and were not touched.
