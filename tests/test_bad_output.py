@@ -195,7 +195,7 @@ def test_counting_bad_output_lets_a_bad_prompt_take_a_single_provider_offline(se
     results = {}
     for counts in (False, True):
         c = client(settings, [MockProvider("mock-a", latency_s=0)], bad_output_counts_toward_breaker=counts)
-        bad = [post(c, headers={"x-expect": "json", "x-request-id": f"b{counts}{i}", "x-prompt": "demo-json",
+        [post(c, headers={"x-expect": "json", "x-request-id": f"b{counts}{i}", "x-prompt": "demo-json",
                                 "x-prompt-key": "x"}).status_code for i in range(8)]
         c.app.state.prompts.start_rollout("demo-json", "v1", "v2", 0)      # now everyone gets the good prompt
         good = post(c, headers={"x-expect": "json", "x-request-id": f"g{counts}", "x-prompt": "demo-json"}).status_code

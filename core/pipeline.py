@@ -27,7 +27,7 @@ from core.budget import BudgetDenied, BudgetManager, Reservation
 from core.cache import ResponseCache, cacheable_request, namespace
 from core.catalog import tier_of
 from core.coalesce import Coalescer, request_fingerprint
-from core.contract import contract_from_request, validate
+from core.contract import Contract, contract_from_request, validate
 from core.cost import cost_usd, estimate_tokens, usage_of
 from core.embed import TrigramHashEmbedder
 from core.errors import AUTH
@@ -69,7 +69,7 @@ class Ctx:
     prompt_version: str | None = None
     in_findings: list | None = None
     expect_json: bool = False
-    contract: object = None
+    contract: Contract | None = None
 
 
 class Pipeline:
@@ -281,7 +281,7 @@ class Pipeline:
                 backoff_base_s=s.backoff_base_s, call_timeout_s=s.call_timeout_s,
                 limiter=self.limiter, retry_budget=self.retry_budget,
                 hedge_after_s=s.hedge_after_s or None, hedge_budget=self.hedge_budget,
-                validator=(lambda r: validate(ctx.contract, r)) if ctx.contract is not None else None)
+                validator=(lambda r, c=ctx.contract: validate(c, r)) if ctx.contract is not None else None)
 
         async def work():
             if not plan.cascade:
@@ -354,7 +354,7 @@ class Pipeline:
         resp.headers["x-routing-reason"] = reason[:200]
         if follower:
             resp.headers["x-coalesced"] = "true"
-        flags = {"coalesced": True} if follower else {}
+        flags: dict = {"coalesced": True} if follower else {}
         if result.escalated:
             flags["escalated"] = result.escalated
         bad = [{"provider": a.provider, "reason": a.detail} for a in result.attempts if a.outcome == "bad_output"]

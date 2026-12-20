@@ -96,12 +96,24 @@ async def test_agent_recovers_from_tool_errors_and_bad_json_when_mistakes_are_sp
     assert any(ok and (res.tool_errors or res.bad_outputs) for _, res, ok in outcomes)   # and were recovered
 
 
-async def test_garbled_output_burns_steps_until_the_agent_gives_up():
-    app, res, ok = await _one_run(0.0, 0, 0, chaos={"mock-agent-a": "garble", "mock-agent-b": "garble"})
+async def test_garbled_output_burns_steps_until_the_agent_gives_up_when_the_gateway_cannot_check():
+    # protections off = no output contract enforcement: the junk reaches the agent
+    app, res, ok = await _one_run(0.0, 0, 0, mode="protections_off", chaos={"mock-agent-a": "garble"})
     assert not ok and res.bad_outputs >= 5 and "gave up" in res.error
     d = analyze_run(app.state.traces.get_run("t-run"))
     assert d.outcome == "failed" and d.first_observed_failure.kind == "bad_output"
     assert all(i.status == "inferred" and not i.confirmed for i in d.inferred_causes)
+
+
+async def test_gateway_heals_a_garbling_provider_and_reports_bad_output_when_all_garble():
+    app, res, ok = await _one_run(0.0, 0, 0, chaos={"mock-agent-a": "garble"})
+    assert ok                                             # failed over to mock-agent-b
+    d = analyze_run(app.state.traces.get_run("t-run"))
+    assert d.outcome == "recovered" and any("bad_output" in str(r) for r in d.recovered)
+    app2, res2, ok2 = await _one_run(0.0, 0, 0, chaos={"mock-agent-a": "garble", "mock-agent-b": "garble"})
+    assert not ok2 and 502 in res2.gateway_errors
+    d2 = analyze_run(app2.state.traces.get_run("t-run"))
+    assert d2.outcome == "failed" and d2.first_observed_failure.evidence["error_type"] == "bad_output"
 
 
 async def test_forensics_finds_the_first_failure_of_a_real_failed_run():

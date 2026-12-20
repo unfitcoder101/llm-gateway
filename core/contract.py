@@ -47,7 +47,7 @@ def _parse(text: str):
     return json.loads((m.group(1) if m else text).strip())
 
 
-_TYPES = {"object": dict, "array": list, "string": str, "boolean": bool,
+_TYPES: dict[str, type | tuple] = {"object": dict, "array": list, "string": str, "boolean": bool,
           "integer": int, "number": (int, float), "null": type(None)}
 
 
