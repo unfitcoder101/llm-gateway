@@ -63,7 +63,7 @@ class Counting(MockProvider):
 
 
 NOTES = {
-    "429_storm": "The hypothesis named the wrong mechanism. A 429 parks the provider (rate-limit cooldown) after the FIRST call, so only 1 call reached it with or without the breaker. The breaker is not what protects a rate-limited provider; the cooldown is.",
+    "429_storm": "DIAGNOSED: not a gateway bug. The first version of this experiment hypothesised that the breaker stops traffic to a rate-limited provider and compared breaker on vs off; both got exactly 1 call. Reason (core/health.py HealthGate.record): a 429 sets a per-provider cooldown and returns before the breaker is updated, and skip_reason() consults the cooldown first. The original result is kept in git history (commit 38f1399 results). Unit evidence: tests/test_429_cooldown.py (trace shows one rate_limited attempt then skipped_cooldown).",
     "bad_canary": "FINDING: with alpha 0.05 and a check after every request, about a quarter of identical variants were rolled back (peeking). The default prompt_alpha was changed to 0.001 (a Haybittle-Peto style interim boundary) as a result; the second control row shows the effect. Still not a full sequential test.",
     "midstream_break": "The interrupted streams are the ones issued before the breaker learned the primary was broken: failover is impossible after the first chunk, by design (docs/STREAMING.md).",
     "hedging": "Hedging is paid for with extra upstream calls (see upstream_calls); the hedge budget limits it.",
@@ -143,17 +143,41 @@ async def exp_hedging(n=40):
     return out
 
 
+class Limited(Counting):
+    """Always answers 429 (optionally with a Retry-After)."""
+
+    def __init__(self, name, retry_after=None):
+        super().__init__(name)
+        self.retry_after = retry_after
+
+    async def chat(self, b):
+        self.calls += 1
+        raise ProviderError(self.name, RATE_LIMITED, 429, retry_after=self.retry_after)
+
+
 async def exp_429_storm(n=60):
+    """Re-written after diagnosis (docs/EXPERIMENTS.md): the 429 cooldown, not the breaker, parks the provider."""
     out = {}
-    for label, kw in (("breaker_disabled", dict(breaker_min_samples=10**9)), ("breaker_enabled", {})):
-        a, b = Counting("mock-a", fail=RATE_LIMITED), Counting("mock-b")
-        app = create_app(settings(retries_per_provider=1, **kw), providers=[a, b])
-        ok = 0
+    for label, retry_after, gap in (("default_cooldown_10s", None, 0.0), ("retry_after_0.25s", 0.25, 0.025)):
+        a, b = Limited("mock-a", retry_after), Counting("mock-b")
+        app = create_app(settings(retries_per_provider=1), providers=[a, b])
+        ok, t0 = 0, time.perf_counter()
         async with client(app) as c:
             for i in range(n):
                 r = await c.post("/v1/chat/completions", json=body(f"s{i}"), headers=hdr())
                 ok += r.status_code == 200
-        out[label] = {"requests": n, "ok": ok, "calls_to_rate_limited_provider": a.calls, "calls_to_healthy_provider": b.calls}
+                if gap:
+                    await asyncio.sleep(gap)
+            status = (await c.get("/status")).json()
+        outcomes: dict[str, int] = {}
+        for rec in app.state.recent:
+            for att in rec.get("attempts", []):
+                if att["provider"] == "mock-a":
+                    outcomes[att["outcome"]] = outcomes.get(att["outcome"], 0) + 1
+        pa = next(p for p in status["providers"] if p["name"] == "mock-a")
+        out[label] = {"requests": n, "ok": ok, "seconds": round(time.perf_counter() - t0, 2),
+                      "calls_to_rate_limited_provider": a.calls, "mock_a_attempt_outcomes_in_last_50": outcomes,
+                      "breaker_after": pa["breaker"], "breaker_window_size": pa["window_size"]}
     return out
 
 
@@ -271,11 +295,11 @@ EXPERIMENTS = {
         expected="p95 drops from ~400 ms to ~60 ms with hedging; upstream calls rise (the cost).",
         verdict=lambda m: "matched" if m["hedging_50ms"]["p95_ms"] < m["no_hedging"]["p95_ms"] * 0.5 and m["hedging_50ms"]["upstream_calls"] > m["no_hedging"]["upstream_calls"] else "did NOT match"),
     "429_storm": dict(
-        fn=exp_429_storm, title="429 storm from one provider",
-        hypothesis="After a few 429s the breaker stops sending traffic to the limited provider while users still get answers.",
-        fault="Primary returns 429 on every call.",
-        expected="All requests succeed via the backup either way; with the breaker the limited provider receives far fewer calls.",
-        verdict=lambda m: "matched" if m["breaker_enabled"]["ok"] == m["breaker_enabled"]["requests"] and m["breaker_enabled"]["calls_to_rate_limited_provider"] < m["breaker_disabled"]["calls_to_rate_limited_provider"] / 2 else "did NOT match"),
+        fn=exp_429_storm, title="429 storm from one provider (re-run after diagnosis)",
+        hypothesis="A 429 parks the provider in a per-provider cooldown (Retry-After, else 10 s) after ONE call, so it receives about one call per cooldown window; the breaker takes no part and stays closed; users keep getting answers from the backup.",
+        fault="Primary returns 429 on every call: (a) without Retry-After, 60 requests; (b) with Retry-After 0.25 s, 60 requests 25 ms apart.",
+        expected="(a) exactly 1 call to the primary, breaker closed, window empty; (b) about elapsed/0.25 calls (roughly 6-8), still no breaker involvement; all 120 requests succeed.",
+        verdict=lambda m: "matched" if (m["default_cooldown_10s"]["calls_to_rate_limited_provider"] == 1 and m["default_cooldown_10s"]["breaker_after"] == "closed" and m["default_cooldown_10s"]["breaker_window_size"] == 0 and 3 <= m["retry_after_0.25s"]["calls_to_rate_limited_provider"] <= 12 and m["retry_after_0.25s"]["ok"] == 60 and m["default_cooldown_10s"]["ok"] == 60) else "did NOT match"),
     "all_down": dict(
         fn=exp_all_down, title="All providers down, then back",
         hypothesis="Callers get a clean 503 (not a hang) while down, and service resumes within about one breaker-open window after recovery.",
