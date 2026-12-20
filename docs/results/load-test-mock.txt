@@ -1,0 +1,22 @@
+# Load test, simulated, mock providers, local machine (one uvicorn process, Python 3.14.6).
+# git 1f9f0c5  2026-12-20T21:24:39Z
+# command: python scripts/load_test.py -n 200 -c 10 --url http://localhost:8000 --save
+# Latency here is mostly the mock's configured delay (MOCK_LATENCY_S) plus local HTTP overhead: it says
+# nothing about real providers.
+
+LOAD TEST (simulated, mock providers, local machine)
+run at 2026-12-20 21:24:39 UTC · 200 requests per phase · concurrency 10
+
+phase 1 - both mocks ok
+  requests   200   errors    0 (0.0%)   p50 55.5 ms   p95 61.2 ms
+  served by {'mock-a': 200}
+
+phase 2 - mock-a set to fail, one request timed alone (failover time, simulated)
+  status 200   served by mock-b   failovers 1   latency 389.8 ms
+
+phase 3 - mock-a still failing (breaker opens, later requests skip it)
+  requests   200   errors    0 (0.0%)   p50 56.5 ms   p95 65.8 ms
+  served by {'mock-b': 200}
+
+Latency is measured by this script on the client side and includes the gateway's
+retry backoff. Mock latency is a config value (MOCK_LATENCY_S), not a real provider.
