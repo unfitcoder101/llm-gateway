@@ -382,3 +382,16 @@ the interview notes explain the design in plain words.
    "unreachable" and DevTools shows a CORS error. Fix the variable, redeploy.
 2. Put the Upstash database on another continent → `/status` flips to `memory` and logs show
    `REDIS UNREACHABLE`; raise `REDIS_TIMEOUT_S` and watch it settle on `redis`.
+
+---
+## Platform build log (branch `platform`)
+
+### Phase 0-2 (quality baseline, evals + tracing, reliability + streaming)
+Learned: tests must exercise failure (Redis killed, provider stalls), not only the happy path. Mutation testing (mutmut) showed 21% of mutants survived the first time: line coverage said 94% but boundary conditions were untested. Atomic Lua scripts need identical in-memory twins so both paths are tested. Streaming has a commit point: after the first byte you cannot fail over without duplicating output. Details: `docs/CONCEPTS.md` 1-8, `docs/STREAMING.md`, `docs/RELIABILITY-GUARANTEES.md`, `docs/results/mutation.md`.
+
+### Phase 3 (agent, bench, run-level forensics)
+Learned: observed failure (a fact in the trace) and inferred cause (a hypothesis) must be stored apart. The gateway cannot see a 200 response with junk (`bad_json`): the bench shows protections do not help there, which is why output validation exists. Path confinement needs `realpath` before comparing. Details: `docs/CONCEPTS.md` 9-10, `docs/BENCH.md`.
+
+### Phase 4 (cache, routing, learned router)
+Learned: a semantic cache fails silently when wrong, so measure wrong-hit rate before enabling it; a character-hash embedder cannot do semantics at all, and even MiniLM reuses ~10-13% of near-misses at 0.9-0.95. Cascades only catch checkable failures. Train offline, serve without PyTorch (a parity test ties the two). Details: `docs/CONCEPTS.md` 11-13, `docs/ROUTING-CACHE.md`, ADR 0007.
+Rebuild exercise: write `core/cache.py` from scratch, then the semantic sweep, and predict the threshold before running it.

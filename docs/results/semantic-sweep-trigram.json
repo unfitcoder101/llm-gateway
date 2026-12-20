@@ -1,0 +1,434 @@
+{
+ "label": "simulated: hand-written pairs, local machine, no real-traffic claim",
+ "embedder": "trigram-hash",
+ "git_sha": "2552c37",
+ "command": "python -m evals.semantic_eval --embedder trigram",
+ "rows": [
+  {
+   "threshold": 0.5,
+   "precision": 0.4583333333333333,
+   "recall": 0.7333333333333333,
+   "wrong_hit_rate": 0.8666666666666667,
+   "tp": 22,
+   "fp": 26
+  },
+  {
+   "threshold": 0.6,
+   "precision": 0.375,
+   "recall": 0.5,
+   "wrong_hit_rate": 0.8333333333333334,
+   "tp": 15,
+   "fp": 25
+  },
+  {
+   "threshold": 0.7,
+   "precision": 0.3125,
+   "recall": 0.3333333333333333,
+   "wrong_hit_rate": 0.7333333333333333,
+   "tp": 10,
+   "fp": 22
+  },
+  {
+   "threshold": 0.75,
+   "precision": 0.32142857142857145,
+   "recall": 0.3,
+   "wrong_hit_rate": 0.6333333333333333,
+   "tp": 9,
+   "fp": 19
+  },
+  {
+   "threshold": 0.8,
+   "precision": 0.29411764705882354,
+   "recall": 0.16666666666666666,
+   "wrong_hit_rate": 0.4,
+   "tp": 5,
+   "fp": 12
+  },
+  {
+   "threshold": 0.85,
+   "precision": 0.0,
+   "recall": 0.0,
+   "wrong_hit_rate": 0.26666666666666666,
+   "tp": 0,
+   "fp": 8
+  },
+  {
+   "threshold": 0.9,
+   "precision": 0.0,
+   "recall": 0.0,
+   "wrong_hit_rate": 0.1,
+   "tp": 0,
+   "fp": 3
+  },
+  {
+   "threshold": 0.95,
+   "precision": 0.0,
+   "recall": 0.0,
+   "wrong_hit_rate": 0.03333333333333333,
+   "tp": 0,
+   "fp": 1
+  }
+ ],
+ "pairs": [
+  {
+   "a": "What is the capital of France?",
+   "b": "Which city is the capital of France?",
+   "same": true,
+   "sim": 0.8105746418436738
+  },
+  {
+   "a": "How do I reset my password?",
+   "b": "What are the steps to reset my password?",
+   "same": true,
+   "sim": 0.5487954724560282
+  },
+  {
+   "a": "Convert 100 Fahrenheit to Celsius.",
+   "b": "What is 100 degrees Fahrenheit in Celsius?",
+   "same": true,
+   "sim": 0.47387910220727386
+  },
+  {
+   "a": "Summarize the plot of Romeo and Juliet.",
+   "b": "Give me a short summary of the plot of Romeo and Juliet.",
+   "same": true,
+   "sim": 0.8003905296791061
+  },
+  {
+   "a": "What is the boiling point of water at sea level?",
+   "b": "At sea level, at what temperature does water boil?",
+   "same": true,
+   "sim": 0.5744682204123535
+  },
+  {
+   "a": "Who wrote Pride and Prejudice?",
+   "b": "Which author wrote Pride and Prejudice?",
+   "same": true,
+   "sim": 0.80778069580156
+  },
+  {
+   "a": "Explain what an API is.",
+   "b": "Can you explain what an API is?",
+   "same": true,
+   "sim": 0.7985494095046907
+  },
+  {
+   "a": "How many days are in a leap year?",
+   "b": "How many days does a leap year have?",
+   "same": true,
+   "sim": 0.7042952122737638
+  },
+  {
+   "a": "Translate 'good morning' into Spanish.",
+   "b": "How do you say 'good morning' in Spanish?",
+   "same": true,
+   "sim": 0.5638838744346009
+  },
+  {
+   "a": "What does HTTP stand for?",
+   "b": "What is HTTP an abbreviation of?",
+   "same": true,
+   "sim": 0.35355339059327373
+  },
+  {
+   "a": "List three primary colors.",
+   "b": "Name three primary colors.",
+   "same": true,
+   "sim": 0.8076923076923077
+  },
+  {
+   "a": "What is the square root of 144?",
+   "b": "Compute the square root of 144.",
+   "same": true,
+   "sim": 0.6878359394287948
+  },
+  {
+   "a": "How do I create a Python virtual environment?",
+   "b": "What is the way to create a virtual environment in Python?",
+   "same": true,
+   "sim": 0.616857759715211
+  },
+  {
+   "a": "Define photosynthesis.",
+   "b": "What is photosynthesis?",
+   "same": true,
+   "sim": 0.5779204918167031
+  },
+  {
+   "a": "What time zone is New York in?",
+   "b": "Which time zone does New York use?",
+   "same": true,
+   "sim": 0.5809475019311124
+  },
+  {
+   "a": "Why is the sky blue?",
+   "b": "What makes the sky look blue?",
+   "same": true,
+   "sim": 0.5252257314388903
+  },
+  {
+   "a": "What is the largest planet in the solar system?",
+   "b": "Which planet is the largest in our solar system?",
+   "same": true,
+   "sim": 0.8084520834544433
+  },
+  {
+   "a": "How do I undo the last git commit?",
+   "b": "What is the way to undo my most recent git commit?",
+   "same": true,
+   "sim": 0.4811252243246882
+  },
+  {
+   "a": "Is a tomato a fruit or a vegetable?",
+   "b": "Should a tomato be called a fruit or a vegetable?",
+   "same": true,
+   "sim": 0.7810176455845598
+  },
+  {
+   "a": "What is the speed of light?",
+   "b": "How fast does light travel?",
+   "same": true,
+   "sim": 0.15488061853247326
+  },
+  {
+   "a": "Write a haiku about autumn.",
+   "b": "Compose a haiku about the autumn season.",
+   "same": true,
+   "sim": 0.6085806194501846
+  },
+  {
+   "a": "What are the symptoms of the common cold?",
+   "b": "Which symptoms does the common cold cause?",
+   "same": true,
+   "sim": 0.6005286407578722
+  },
+  {
+   "a": "How many continents are there?",
+   "b": "What is the number of continents?",
+   "same": true,
+   "sim": 0.3813850356982369
+  },
+  {
+   "a": "What is machine learning?",
+   "b": "Explain machine learning.",
+   "same": true,
+   "sim": 0.6255432421712244
+  },
+  {
+   "a": "Who painted the Mona Lisa?",
+   "b": "Which artist painted the Mona Lisa?",
+   "same": true,
+   "sim": 0.7624425757515653
+  },
+  {
+   "a": "How do I center a div in CSS?",
+   "b": "What is the way to center a div with CSS?",
+   "same": true,
+   "sim": 0.48141065102030917
+  },
+  {
+   "a": "What is the freezing point of water in Fahrenheit?",
+   "b": "At what Fahrenheit temperature does water freeze?",
+   "same": true,
+   "sim": 0.3713116486531656
+  },
+  {
+   "a": "Give me a recipe for pancakes.",
+   "b": "What is a good recipe for pancakes?",
+   "same": true,
+   "sim": 0.5812381937190964
+  },
+  {
+   "a": "What is the population of Japan?",
+   "b": "How many people live in Japan?",
+   "same": true,
+   "sim": 0.12909944487358055
+  },
+  {
+   "a": "Explain the difference between TCP and UDP.",
+   "b": "What is the difference between TCP and UDP?",
+   "same": true,
+   "sim": 0.7879477634999259
+  },
+  {
+   "a": "What is the capital of France?",
+   "b": "What is the capital of Spain?",
+   "same": false,
+   "sim": 0.7221853807284739
+  },
+  {
+   "a": "Convert 100 Fahrenheit to Celsius.",
+   "b": "Convert 100 Celsius to Fahrenheit.",
+   "same": false,
+   "sim": 0.7999999999999998
+  },
+  {
+   "a": "Who wrote Pride and Prejudice?",
+   "b": "Who wrote Sense and Sensibility?",
+   "same": false,
+   "sim": 0.31497039417435596
+  },
+  {
+   "a": "How many days are in a leap year?",
+   "b": "How many days are in a normal year?",
+   "same": false,
+   "sim": 0.8058665208462561
+  },
+  {
+   "a": "Translate 'good morning' into Spanish.",
+   "b": "Translate 'good morning' into French.",
+   "same": false,
+   "sim": 0.7762058642344917
+  },
+  {
+   "a": "What is the square root of 144?",
+   "b": "What is the square root of 169?",
+   "same": false,
+   "sim": 0.8787878787878789
+  },
+  {
+   "a": "List three primary colors.",
+   "b": "List three secondary colors.",
+   "same": false,
+   "sim": 0.7519206177414045
+  },
+  {
+   "a": "What is the boiling point of water at sea level?",
+   "b": "What is the freezing point of water at sea level?",
+   "same": false,
+   "sim": 0.89324598298771
+  },
+  {
+   "a": "Who painted the Mona Lisa?",
+   "b": "Who painted the Starry Night?",
+   "same": false,
+   "sim": 0.5283524652572602
+  },
+  {
+   "a": "How do I undo the last git commit?",
+   "b": "How do I undo the last git merge?",
+   "same": false,
+   "sim": 0.7888106377466154
+  },
+  {
+   "a": "What time zone is New York in?",
+   "b": "What time zone is London in?",
+   "same": false,
+   "sim": 0.6900655593423541
+  },
+  {
+   "a": "What is the largest planet in the solar system?",
+   "b": "What is the smallest planet in the solar system?",
+   "same": false,
+   "sim": 0.8738275920531946
+  },
+  {
+   "a": "Write a haiku about autumn.",
+   "b": "Write a haiku about winter.",
+   "same": false,
+   "sim": 0.6821865008193589
+  },
+  {
+   "a": "Is a tomato a fruit or a vegetable?",
+   "b": "Is a potato a fruit or a vegetable?",
+   "same": false,
+   "sim": 0.8837209302325582
+  },
+  {
+   "a": "What is 15 percent of 200?",
+   "b": "What is 15 percent of 2000?",
+   "same": false,
+   "sim": 0.9813067629253164
+  },
+  {
+   "a": "How do I reset my password?",
+   "b": "How do I delete my account?",
+   "same": false,
+   "sim": 0.3849001794597506
+  },
+  {
+   "a": "What is the population of Japan?",
+   "b": "What is the population of Brazil?",
+   "same": false,
+   "sim": 0.8067793113007156
+  },
+  {
+   "a": "Explain what an API is.",
+   "b": "Explain what an SDK is.",
+   "same": false,
+   "sim": 0.7826086956521741
+  },
+  {
+   "a": "What does HTTP stand for?",
+   "b": "What does HTTPS stand for?",
+   "same": false,
+   "sim": 0.9021342216356466
+  },
+  {
+   "a": "Define photosynthesis.",
+   "b": "Define respiration.",
+   "same": false,
+   "sim": 0.29346959282671103
+  },
+  {
+   "a": "Summarize the plot of Romeo and Juliet.",
+   "b": "Summarize the plot of Hamlet.",
+   "same": false,
+   "sim": 0.701240891816518
+  },
+  {
+   "a": "What is the speed of light?",
+   "b": "What is the speed of sound?",
+   "same": false,
+   "sim": 0.7586206896551724
+  },
+  {
+   "a": "How many continents are there?",
+   "b": "How many oceans are there?",
+   "same": false,
+   "sim": 0.6803091303374612
+  },
+  {
+   "a": "Give me a recipe for pancakes.",
+   "b": "Give me a recipe for waffles.",
+   "same": false,
+   "sim": 0.7550119889434046
+  },
+  {
+   "a": "Sort this list in ascending order: 3, 1, 2.",
+   "b": "Sort this list in descending order: 3, 1, 2.",
+   "same": false,
+   "sim": 0.9218721883472402
+  },
+  {
+   "a": "Refund policy for orders under 30 days?",
+   "b": "Refund policy for orders over 30 days?",
+   "same": false,
+   "sim": 0.8849846507021011
+  },
+  {
+   "a": "Add 12 and 30.",
+   "b": "Subtract 12 from 30.",
+   "same": false,
+   "sim": 0.33541019662496846
+  },
+  {
+   "a": "How do I center a div in CSS?",
+   "b": "How do I center text in CSS?",
+   "same": false,
+   "sim": 0.8011927448021527
+  },
+  {
+   "a": "What are the symptoms of the common cold?",
+   "b": "What are the symptoms of the flu?",
+   "same": false,
+   "sim": 0.801443899700861
+  },
+  {
+   "a": "Explain the difference between TCP and UDP.",
+   "b": "Explain the difference between HTTP and HTTPS.",
+   "same": false,
+   "sim": 0.7216878364870323
+  }
+ ]
+}

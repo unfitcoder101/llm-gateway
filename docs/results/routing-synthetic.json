@@ -1,0 +1,2817 @@
+{
+ "meta": {
+  "label": "simulated, synthetic cassettes standing in for cheap/strong tiers, local machine",
+  "command": "python /Users/harshvardhankasliwal/dev/llm-gateway/evals/route_eval.py --out docs/results/routing-synthetic",
+  "git_sha": "2552c37",
+  "n_test_items": 42,
+  "assumptions": {
+   "cheap_ok_easy": 0.97,
+   "cheap_ok_hard": 0.3,
+   "strong_ok": 0.95
+  },
+  "swept": "complexity thresholds 0.1/0.2/0.3, ml thresholds 0.5/0.7/0.9"
+ },
+ "summary": [
+  {
+   "mode": "always-cheap",
+   "n": 42,
+   "pass_rate": 0.6904761904761905,
+   "ci95": [
+    0.5476190476190477,
+    0.8333333333333334
+   ],
+   "cost_usd": 9.667000000000001e-05,
+   "strong_share": 0.0
+  },
+  {
+   "mode": "always-strong",
+   "n": 42,
+   "pass_rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "cost_usd": 0.0011181,
+   "strong_share": 1.0
+  },
+  {
+   "mode": "complexity<0.1",
+   "n": 42,
+   "pass_rate": 0.7857142857142857,
+   "ci95": [
+    0.6666666666666666,
+    0.9047619047619048
+   ],
+   "cost_usd": 0.0006545100000000001,
+   "strong_share": 0.2619047619047619
+  },
+  {
+   "mode": "complexity<0.2",
+   "n": 42,
+   "pass_rate": 0.7857142857142857,
+   "ci95": [
+    0.6666666666666666,
+    0.9047619047619048
+   ],
+   "cost_usd": 0.0006545100000000001,
+   "strong_share": 0.2619047619047619
+  },
+  {
+   "mode": "complexity<0.3",
+   "n": 42,
+   "pass_rate": 0.6904761904761905,
+   "ci95": [
+    0.5476190476190477,
+    0.8333333333333334
+   ],
+   "cost_usd": 9.667000000000001e-05,
+   "strong_share": 0.0
+  },
+  {
+   "mode": "cascade",
+   "n": 42,
+   "pass_rate": 0.6904761904761905,
+   "ci95": [
+    0.5476190476190477,
+    0.8333333333333334
+   ],
+   "cost_usd": 9.667000000000001e-05,
+   "strong_share": 0.0
+  },
+  {
+   "mode": "ml>=0.5",
+   "n": 42,
+   "pass_rate": 0.8095238095238095,
+   "ci95": [
+    0.6904761904761905,
+    0.9285714285714286
+   ],
+   "cost_usd": 0.00044579,
+   "strong_share": 0.2619047619047619
+  },
+  {
+   "mode": "ml>=0.7",
+   "n": 42,
+   "pass_rate": 0.8809523809523809,
+   "ci95": [
+    0.7857142857142857,
+    0.9761904761904762
+   ],
+   "cost_usd": 0.00069852,
+   "strong_share": 0.42857142857142855
+  },
+  {
+   "mode": "ml>=0.9",
+   "n": 42,
+   "pass_rate": 0.9285714285714286,
+   "ci95": [
+    0.8571428571428571,
+    1.0
+   ],
+   "cost_usd": 0.00083303,
+   "strong_share": 0.5952380952380952
+  }
+ ],
+ "raw": [
+  {
+   "mode": "cheap",
+   "label": "always-cheap",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.85e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-008",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.06e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-023",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.09e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.7999999999999996e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.88e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-027",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.96e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "extraction-036",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.760000000000001e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 9.600000000000001e-07,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.25e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 8.200000000000001e-07,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0500000000000003e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "forced cheap tier"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "forced cheap tier"
+    }
+   ]
+  },
+  {
+   "mode": "strong",
+   "label": "always-strong",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.5799999999999998e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.49e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.5199999999999998e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6100000000000002e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-018",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.4599999999999999e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.5199999999999998e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.3e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.36e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.33e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.24e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.55e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.34e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-008",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-023",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.8399999999999997e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.7899999999999998e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.91e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.8100000000000003e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.76e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.85e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.7899999999999998e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.88e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 2.16e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.66e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 9.800000000000001e-06,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 8.900000000000001e-06,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.3e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.2699999999999999e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 3.35e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 3.41e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "forced strong tier"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "forced strong tier"
+    }
+   ]
+  },
+  {
+   "mode": "complexity",
+   "label": "complexity<0.1",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "complexity=0.084 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "complexity=0.081 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "complexity=0.085 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "complexity=0.081 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "complexity=0.083 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "complexity=0.085 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "complexity=0.084 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "complexity=0.081 < 0.1 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "complexity=0.083 < 0.1 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.34e-05,
+     "reason": "complexity=0.25 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-008",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-023",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.8399999999999997e-05,
+     "reason": "complexity=0.25 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "complexity=0.249 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "complexity=0.249 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "complexity=0.249 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.1 -> strong"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.1 -> strong"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "complexity=0.052 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "complexity=0.054 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "complexity=0.059 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.053 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "complexity=0.049 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "complexity=0.052 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "complexity=0.053 < 0.1 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "complexity=0.054 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "complexity=0.071 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 9.600000000000001e-07,
+     "reason": "complexity=0.016 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.25e-06,
+     "reason": "complexity=0.013 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 8.200000000000001e-07,
+     "reason": "complexity=0.059 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0500000000000003e-06,
+     "reason": "complexity=0.059 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.069 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "complexity=0.071 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.019 < 0.1 -> cheap"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.1 -> cheap"
+    }
+   ]
+  },
+  {
+   "mode": "complexity",
+   "label": "complexity<0.2",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "complexity=0.084 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "complexity=0.081 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "complexity=0.085 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "complexity=0.081 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "complexity=0.083 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "complexity=0.085 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "complexity=0.084 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "complexity=0.081 < 0.2 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "complexity=0.083 < 0.2 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.34e-05,
+     "reason": "complexity=0.25 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-008",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "complexity=0.251 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-023",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.8399999999999997e-05,
+     "reason": "complexity=0.25 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "complexity=0.249 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "complexity=0.249 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "complexity=0.249 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.2 -> strong"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "complexity=0.245 >= 0.2 -> strong"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "complexity=0.052 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "complexity=0.054 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "complexity=0.059 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.053 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "complexity=0.049 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "complexity=0.052 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "complexity=0.053 < 0.2 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "complexity=0.054 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "complexity=0.071 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 9.600000000000001e-07,
+     "reason": "complexity=0.016 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.25e-06,
+     "reason": "complexity=0.013 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 8.200000000000001e-07,
+     "reason": "complexity=0.059 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0500000000000003e-06,
+     "reason": "complexity=0.059 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.069 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "complexity=0.071 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.019 < 0.2 -> cheap"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.2 -> cheap"
+    }
+   ]
+  },
+  {
+   "mode": "complexity",
+   "label": "complexity<0.3",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "complexity=0.084 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "complexity=0.081 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "complexity=0.085 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "complexity=0.081 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "complexity=0.082 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "complexity=0.083 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "complexity=0.085 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "complexity=0.084 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "complexity=0.081 < 0.3 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "complexity=0.083 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.85e-06,
+     "reason": "complexity=0.25 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "complexity=0.251 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-008",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.06e-06,
+     "reason": "complexity=0.251 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "complexity=0.251 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-023",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.09e-06,
+     "reason": "complexity=0.25 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.7999999999999996e-06,
+     "reason": "complexity=0.249 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.88e-06,
+     "reason": "complexity=0.249 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-027",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.96e-06,
+     "reason": "complexity=0.249 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "complexity=0.245 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "complexity=0.245 < 0.3 -> cheap"
+    },
+    {
+     "id": "extraction-036",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.760000000000001e-06,
+     "reason": "complexity=0.245 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "complexity=0.052 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "complexity=0.054 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "complexity=0.059 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.053 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "complexity=0.049 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "complexity=0.052 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "complexity=0.05 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "complexity=0.053 < 0.3 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "complexity=0.054 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "complexity=0.071 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 9.600000000000001e-07,
+     "reason": "complexity=0.016 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.25e-06,
+     "reason": "complexity=0.013 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 8.200000000000001e-07,
+     "reason": "complexity=0.059 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0500000000000003e-06,
+     "reason": "complexity=0.059 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.069 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "complexity=0.071 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "complexity=0.019 < 0.3 -> cheap"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "complexity=0.019 < 0.3 -> cheap"
+    }
+   ]
+  },
+  {
+   "mode": "cascade",
+   "label": "cascade",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.85e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-008",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.06e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-023",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.09e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.7999999999999996e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.88e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-027",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.96e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.6000000000000007e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "extraction-036",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.760000000000001e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 9.600000000000001e-07,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.25e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 8.200000000000001e-07,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0500000000000003e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "cascade: cheap first, validate, escalate if invalid"
+    }
+   ]
+  },
+  {
+   "mode": "ml",
+   "label": "ml>=0.5",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.82 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.79 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.82 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.90 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.5 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.85e-06,
+     "reason": "ml: P(cheap ok)=0.51 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "ml: P(cheap ok)=0.66 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-008",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.06e-06,
+     "reason": "ml: P(cheap ok)=0.61 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "ml: P(cheap ok)=0.92 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-023",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 4.09e-06,
+     "reason": "ml: P(cheap ok)=0.61 >= 0.5 -> cheap"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "ml: P(cheap ok)=0.40 < 0.5 -> strong"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.5 -> strong"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.5 -> strong"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.5 -> strong"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.5 -> strong"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.5 -> strong"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "ml: P(cheap ok)=0.91 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.67e-06,
+     "reason": "ml: P(cheap ok)=0.62 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.5 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.87 >= 0.5 -> cheap"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.5 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 9.800000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.29 < 0.5 -> strong"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 8.900000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.22 < 0.5 -> strong"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.3e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.5 -> strong"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.2699999999999999e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.5 -> strong"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "ml: P(cheap ok)=0.86 >= 0.5 -> cheap"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "ml: P(cheap ok)=0.79 >= 0.5 -> cheap"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.37 < 0.5 -> strong"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "ml: P(cheap ok)=0.54 >= 0.5 -> cheap"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "ml: P(cheap ok)=0.54 >= 0.5 -> cheap"
+    }
+   ]
+  },
+  {
+   "mode": "ml",
+   "label": "ml>=0.7",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.82 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.0100000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.79 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8600000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.82 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.8800000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.90 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.7 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.7 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.34e-05,
+     "reason": "ml: P(cheap ok)=0.51 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "ml: P(cheap ok)=0.66 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-008",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "ml: P(cheap ok)=0.61 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "ml: P(cheap ok)=0.92 >= 0.7 -> cheap"
+    },
+    {
+     "id": "extraction-023",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.8399999999999997e-05,
+     "reason": "ml: P(cheap ok)=0.61 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "ml: P(cheap ok)=0.40 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.7 -> strong"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.7 -> strong"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "ml: P(cheap ok)=0.91 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.8100000000000003e-05,
+     "reason": "ml: P(cheap ok)=0.62 < 0.7 -> strong"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.7 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5800000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.87 >= 0.7 -> cheap"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.7 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 9.800000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.29 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 8.900000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.22 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.3e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.2699999999999999e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.6e-06,
+     "reason": "ml: P(cheap ok)=0.86 >= 0.7 -> cheap"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 2.7e-06,
+     "reason": "ml: P(cheap ok)=0.79 >= 0.7 -> cheap"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.37 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.54 < 0.7 -> strong"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.54 < 0.7 -> strong"
+    }
+   ]
+  },
+  {
+   "mode": "ml",
+   "label": "ml>=0.9",
+   "rows": [
+    {
+     "id": "classification-001",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.96e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.81e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-009",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.5199999999999998e-05,
+     "reason": "ml: P(cheap ok)=0.82 < 0.9 -> strong"
+    },
+    {
+     "id": "classification-014",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6100000000000002e-05,
+     "reason": "ml: P(cheap ok)=0.79 < 0.9 -> strong"
+    },
+    {
+     "id": "classification-018",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.6800000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-021",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.5199999999999998e-05,
+     "reason": "ml: P(cheap ok)=0.82 < 0.9 -> strong"
+    },
+    {
+     "id": "classification-029",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.83e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.93e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.33e-05,
+     "reason": "ml: P(cheap ok)=0.90 < 0.9 -> strong"
+    },
+    {
+     "id": "classification-039",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.7300000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.9 -> cheap"
+    },
+    {
+     "id": "classification-040",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.91e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.9 -> cheap"
+    },
+    {
+     "id": "extraction-001",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.34e-05,
+     "reason": "ml: P(cheap ok)=0.51 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "ml: P(cheap ok)=0.66 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-008",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.6200000000000004e-05,
+     "reason": "ml: P(cheap ok)=0.61 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-017",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 3.98e-06,
+     "reason": "ml: P(cheap ok)=0.92 >= 0.9 -> cheap"
+    },
+    {
+     "id": "extraction-023",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.8399999999999997e-05,
+     "reason": "ml: P(cheap ok)=0.61 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.31e-05,
+     "reason": "ml: P(cheap ok)=0.40 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-026",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-027",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.56e-05,
+     "reason": "ml: P(cheap ok)=0.45 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-035",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.9 -> strong"
+    },
+    {
+     "id": "extraction-036",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 5.19e-05,
+     "reason": "ml: P(cheap ok)=0.29 < 0.9 -> strong"
+    },
+    {
+     "id": "factual_qa-002",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-003",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.48e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-006",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.5e-06,
+     "reason": "ml: P(cheap ok)=0.91 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-007",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.8100000000000003e-05,
+     "reason": "ml: P(cheap ok)=0.62 < 0.9 -> strong"
+    },
+    {
+     "id": "factual_qa-012",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.32e-06,
+     "reason": "ml: P(cheap ok)=0.95 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-014",
+     "passed": false,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.33e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-022",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4e-06,
+     "reason": "ml: P(cheap ok)=0.97 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-025",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.3e-06,
+     "reason": "ml: P(cheap ok)=0.99 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-035",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.45e-06,
+     "reason": "ml: P(cheap ok)=0.96 >= 0.9 -> cheap"
+    },
+    {
+     "id": "factual_qa-037",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 2.16e-05,
+     "reason": "ml: P(cheap ok)=0.87 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-004",
+     "passed": true,
+     "served_by": "mock-replay-cheap",
+     "cost_usd": 1.4200000000000002e-06,
+     "reason": "ml: P(cheap ok)=0.98 >= 0.9 -> cheap"
+    },
+    {
+     "id": "instruction_following-012",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 9.800000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.29 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-018",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 8.900000000000001e-06,
+     "reason": "ml: P(cheap ok)=0.22 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-022",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.3e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-024",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.2699999999999999e-05,
+     "reason": "ml: P(cheap ok)=0.00 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-031",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 3.35e-05,
+     "reason": "ml: P(cheap ok)=0.86 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-033",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 3.41e-05,
+     "reason": "ml: P(cheap ok)=0.79 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-038",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.37 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-039",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.54 < 0.9 -> strong"
+    },
+    {
+     "id": "instruction_following-040",
+     "passed": true,
+     "served_by": "mock-replay-strong",
+     "cost_usd": 1.6e-05,
+     "reason": "ml: P(cheap ok)=0.54 < 0.9 -> strong"
+    }
+   ]
+  }
+ ]
+}

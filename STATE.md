@@ -11,7 +11,7 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 | 1 Evals + tracing + forensics | DONE (see below for gaps) |
 | 2 Reliability + streaming | DONE: Lua limiter, budgets, idempotency, coalescing, shedding, retry budget, hedging, SSE, mutmut 94.3% (see docs/results/mutation.md) |
 | 3 Agent + bench + run UI | DONE: agent/, bench/ (24 tasks, 6 scenarios x ON/OFF), run-forensics, /demo/agent-run + frontend Runs tab (built + vitest only, NOT visually checked in a browser) |
-| 4 Cache + routing | not started |
+| 4 Cache + routing | DONE: core/cache.py, embed.py (trigram, API, local ST), catalog.py, router.py (modes + cascade), ml/ (PyTorch in .venv-ml, JSON weights, pure-Python inference), results in docs/results/{semantic-sweep-*,routing-synthetic}. NOT done: API embedder never exercised (needs a key); cache/router metrics not on the frontend; ML router not wired into the bench |
 | 5 Prompts/canary/guardrails | not started |
 | 6 Experiments/SLO/dashboard | not started |
 | 7 Multi-replica | not started |
