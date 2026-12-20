@@ -65,7 +65,7 @@ async def _report(client, run_id, headers, step, kind, detail):
 async def _ask(client, messages, run_id, step, headers, stream, tools):
     """One gateway call. Returns (status, message_dict_or_None, interrupted_flag)."""
     h = {"x-tenant": "bench", "x-feature": "agent", "x-request-id": f"{run_id}-s{step}",
-         "x-run-id": run_id, "x-step": str(step), **headers}
+         "x-run-id": run_id, "x-step": str(step), "x-expect": "json", **headers}
     body: dict = {"messages": messages, "temperature": 0, "max_tokens": 256}
     if tools:
         body["tools"] = tools

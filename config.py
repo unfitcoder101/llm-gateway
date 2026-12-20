@@ -87,6 +87,9 @@ class Settings:
     prompt_alpha: float = 0.001           # one-sided level for rollback (strict on purpose: the test runs after every request, see docs/EXPERIMENTS.md)
     demo_prompts: bool = True             # register the mock-only "demo-json" prompt (good v1, bad v2)
 
+    enforce_contracts: bool = True                   # validate replies when a request declares a contract
+    bad_output_counts_toward_breaker: bool = False  # docs/adr/0008-bad-output.md
+
     # --- tracing ---
     trace_db: str = ":memory:"      # SQLite path; from_env defaults to a file
     trace_full_prompts: bool = False  # store full prompt text (off: hash + redacted snippet)
@@ -174,6 +177,8 @@ class Settings:
         s.guardrail_mode = e("GUARDRAIL_MODE", s.guardrail_mode)
         s.prompt_min_samples = int(e("PROMPT_MIN_SAMPLES", s.prompt_min_samples))
         s.prompt_alpha = float(e("PROMPT_ALPHA", s.prompt_alpha))
+        s.enforce_contracts = e("ENFORCE_CONTRACTS", "true").lower() != "false"
+        s.bad_output_counts_toward_breaker = e("BAD_OUTPUT_COUNTS_TOWARD_BREAKER", "false").lower() == "true"
         s.trace_db = e("TRACE_DB", "traces.db")
         s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
         s.replay_cassette = e("REPLAY_CASSETTE", "")

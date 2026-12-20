@@ -24,7 +24,7 @@ import random
 import time
 from dataclasses import dataclass, field
 
-from core.errors import AUTH, BAD_REQUEST, SERVER_ERROR, TIMEOUT, ProviderError
+from core.errors import AUTH, BAD_OUTPUT, BAD_REQUEST, SERVER_ERROR, TIMEOUT, ProviderError
 
 RETRYABLE = {TIMEOUT, SERVER_ERROR}
 STOP = {AUTH, BAD_REQUEST}
@@ -37,6 +37,7 @@ class Attempt:
     outcome: str            # "ok", an error kind, or "skipped_<reason>"
     latency_ms: float = 0.0
     status: int | None = None
+    detail: str = ""        # why (only set for bad_output: the contract violation)
 
 
 @dataclass
@@ -50,6 +51,11 @@ class RouteResult:
     retries_denied: int = 0           # retries refused by the retry budget
     shed: int = 0                     # providers skipped because they were at their limit
     escalated: str | None = None      # cascade routing: why the cheap tier's answer was rejected
+
+    @property
+    def bad_output_only(self) -> bool:
+        """Nobody answered and at least one provider answered with an invalid output."""
+        return self.provider is None and self.stopped is None and any(a.outcome == BAD_OUTPUT for a in self.attempts)
 
     @property
     def failovers(self) -> int:
@@ -74,12 +80,16 @@ def backoff_delay(attempt: int, base: float) -> float:
     return base * (2 ** attempt) + random.uniform(0, base)
 
 
-async def _call_once(provider, body, timeout_s) -> tuple[dict | None, Attempt, float | None]:
+async def _call_once(provider, body, timeout_s, validator=None) -> tuple[dict | None, Attempt, float | None]:
     start = time.perf_counter()
     try:
         # Our own deadline on top of the HTTP client's: covers providers that
         # don't use HTTP (the mock) and slow responses that trickle in.
         resp = await asyncio.wait_for(provider.chat(body), timeout_s)
+        if validator is not None:
+            ok, why = validator(resp)
+            if not ok:   # HTTP 200 but the answer breaks the caller's contract: a failed call, not a success
+                return None, Attempt(provider.name, BAD_OUTPUT, _ms(start), detail=why), None
         return resp, Attempt(provider.name, "ok", _ms(start)), None
     except TimeoutError:
         return None, Attempt(provider.name, TIMEOUT, _ms(start)), None
@@ -95,10 +105,10 @@ def _ms(start: float) -> float:
     return round((time.perf_counter() - start) * 1000, 1)
 
 
-async def _guarded_call(provider, body, timeout_s, limiter):
+async def _guarded_call(provider, body, timeout_s, limiter, validator=None):
     """_call_once that always gives its concurrency slot back, even when cancelled."""
     try:
-        return await _call_once(provider, body, timeout_s)
+        return await _call_once(provider, body, timeout_s, validator)
     finally:
         if limiter:
             limiter.release(provider.name)
@@ -129,7 +139,7 @@ async def _record(gate, attempt, retry_after):
 
 
 async def _hedged(idx, providers, body, timeout_s, hedge_after_s, hedge_budget, tried, gate,
-                  limiter, result):
+                  limiter, result, validator=None):
     """Attempt 0 on providers[idx], plus an optional speculative call to a backup provider.
 
     Returns (resp, attempts, retry_afters, winner). `winner` is the provider that answered, or None.
@@ -137,7 +147,7 @@ async def _hedged(idx, providers, body, timeout_s, hedge_after_s, hedge_budget, 
     as HEDGE_CANCELLED. Its outcome is NOT fed to the breaker: a cancelled call proves nothing.
     """
     provider = providers[idx]
-    primary = asyncio.ensure_future(_guarded_call(provider, body, timeout_s, limiter))
+    primary = asyncio.ensure_future(_guarded_call(provider, body, timeout_s, limiter, validator))
     second: asyncio.Task | None = None
     try:
         done, _ = await asyncio.wait({primary}, timeout=hedge_after_s)
@@ -154,7 +164,7 @@ async def _hedged(idx, providers, body, timeout_s, hedge_after_s, hedge_budget, 
             return resp, [att], {att.provider: ra}, provider if resp is not None else None
         result.hedges += 1
         tried.add(backup.name)
-        second = asyncio.ensure_future(_guarded_call(backup, body, timeout_s, limiter))
+        second = asyncio.ensure_future(_guarded_call(backup, body, timeout_s, limiter, validator))
         owner = {primary: provider, second: backup}
         pending, attempts, ras = {primary, second}, [], {}
         while pending:
@@ -182,7 +192,7 @@ async def _hedged(idx, providers, body, timeout_s, hedge_after_s, hedge_budget, 
 async def route(providers, body: dict, gate=None, retries: int = 1,
                 backoff_base_s: float = 0.2, sleep=asyncio.sleep,
                 call_timeout_s: float | None = None, limiter=None, retry_budget=None,
-                hedge_after_s: float | None = None, hedge_budget=None) -> RouteResult:
+                hedge_after_s: float | None = None, hedge_budget=None, validator=None) -> RouteResult:
     result = RouteResult()
     tried: set[str] = set()
     for budget in (retry_budget, hedge_budget):
@@ -205,9 +215,9 @@ async def route(providers, body: dict, gate=None, retries: int = 1,
             if attempt_no == 0 and hedge_after_s:
                 resp, attempts, retry_afters, winner = await _hedged(
                     idx, providers, body, call_timeout_s, hedge_after_s, hedge_budget, tried,
-                    gate, limiter, result)
+                    gate, limiter, result, validator)
             else:
-                resp, att, ra = await _guarded_call(provider, body, call_timeout_s, limiter)
+                resp, att, ra = await _guarded_call(provider, body, call_timeout_s, limiter, validator)
                 attempts, retry_afters = [att], {provider.name: ra}
                 winner = provider if resp is not None else None
             result.attempts.extend(attempts)

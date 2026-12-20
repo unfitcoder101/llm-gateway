@@ -12,6 +12,7 @@ SERVER_ERROR = "server_error"  # 5xx or connection error
 RATE_LIMITED = "rate_limited"  # 429
 AUTH = "auth"                  # 401 / 403 -> our key is wrong; never retry
 BAD_REQUEST = "bad_request"    # other 4xx -> the request itself is bad
+BAD_OUTPUT = "bad_output"      # HTTP 200 but the reply broke the caller's output contract (core/contract.py)
 
 
 class ProviderError(Exception):

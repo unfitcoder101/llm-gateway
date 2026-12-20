@@ -92,7 +92,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     app.state.store = store
     app.state.traces = traces
     app.state.providers = wrapped
-    app.state.gate = HealthGate(store, breaker, clock=clock)
+    app.state.gate = HealthGate(store, breaker, clock=clock, bad_output_counts=s.bad_output_counts_toward_breaker)
     app.state.chaos = switch
     app.state.recent = deque(maxlen=RECENT_REQUESTS)  # newest first via appendleft
 

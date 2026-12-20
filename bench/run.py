@@ -54,6 +54,7 @@ def make_app(mode: str, seed: int, mistake_rate: float):
         names = names[:1]
         s.retries_per_provider = 0
         s.breaker_min_samples = 10**9      # the breaker can never open
+        s.enforce_contracts = False        # no output validation either
     else:
         s.retries_per_provider = 1
         s.hedge_after_s = 0.05

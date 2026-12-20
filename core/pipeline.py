@@ -27,6 +27,7 @@ from core.budget import BudgetDenied, BudgetManager, Reservation
 from core.cache import ResponseCache, cacheable_request, namespace
 from core.catalog import tier_of
 from core.coalesce import Coalescer, request_fingerprint
+from core.contract import contract_from_request, validate
 from core.cost import cost_usd, estimate_tokens, usage_of
 from core.embed import TrigramHashEmbedder
 from core.errors import AUTH
@@ -68,6 +69,7 @@ class Ctx:
     prompt_version: str | None = None
     in_findings: list | None = None
     expect_json: bool = False
+    contract: object = None
 
 
 class Pipeline:
@@ -132,6 +134,7 @@ class Pipeline:
         wants_stream = body.get("stream") is True
         if body.get("tools") is not None and not trusted:
             return error(400, "'tools' requires a trusted caller (gateway key)", "tools_not_allowed"), None
+        contract = contract_from_request(body, h) if s.enforce_contracts else None   # read BEFORE the clamp drops response_format
         safe, problem = clamp_body(body, s, allow_tools=trusted)
         if problem:
             limit = {"input_too_long": f"max {s.max_input_chars} characters",
@@ -141,6 +144,7 @@ class Pipeline:
 
         ctx = Ctx(request, h["x-request-id"], h["x-tenant"], h["x-feature"], run_id, step, body,
                   trusted, start)
+        ctx.contract = contract
         if blocked := self._prepare(ctx):
             return blocked, None
         body = ctx.body
@@ -166,6 +170,8 @@ class Pipeline:
 
         try:
             resp, result = await self._guarded(ctx, wants_stream)
+            if ctx.contract is not None and wants_stream:   # cannot be checked before the first byte is sent
+                resp.headers["x-contract"] = "unvalidated-stream"
             if "x-guardrail" not in resp.headers:           # streams and early exits
                 resp.headers["x-guardrail"] = header_value(ctx.in_findings or [], s.guardrail_mode, False)
         except BaseException:
@@ -194,9 +200,7 @@ class Pipeline:
             ctx.prompt_name = name
             ctx.prompt_version, text = self.prompts.choose(name, key)
             ctx.body = {**ctx.body, "messages": [{"role": "system", "content": text}, *ctx.body["messages"]]}
-        rf = ctx.body.get("response_format")
-        ctx.expect_json = h.get("x-expect-json", "").lower() == "true" or (
-            isinstance(rf, dict) and rf.get("type") in ("json_object", "json_schema"))
+        ctx.expect_json = ctx.contract is not None
         if s.guardrail_mode == "off":
             ctx.in_findings = []
             return None
@@ -276,7 +280,8 @@ class Pipeline:
                 provs, body, gate=self.gate, retries=s.retries_per_provider,
                 backoff_base_s=s.backoff_base_s, call_timeout_s=s.call_timeout_s,
                 limiter=self.limiter, retry_budget=self.retry_budget,
-                hedge_after_s=s.hedge_after_s or None, hedge_budget=self.hedge_budget)
+                hedge_after_s=s.hedge_after_s or None, hedge_budget=self.hedge_budget,
+                validator=(lambda r: validate(ctx.contract, r)) if ctx.contract is not None else None)
 
         async def work():
             if not plan.cascade:
@@ -352,6 +357,9 @@ class Pipeline:
         flags = {"coalesced": True} if follower else {}
         if result.escalated:
             flags["escalated"] = result.escalated
+        bad = [{"provider": a.provider, "reason": a.detail} for a in result.attempts if a.outcome == "bad_output"]
+        if bad:
+            flags["bad_output"] = bad
         await self._trace(ctx, result.provider, resp.status_code, result.attempts, result.failovers,
                           out, tin, tout, cost, latency_ms, None, resp, flags=flags or None,
                           cache=cache_state, route_reason=reason)
@@ -507,6 +515,9 @@ def _respond(result, rid: str) -> JSONResponse:
                      "provider_rejected_request", h)
 
     if result.provider is None:
+        if getattr(result, "bad_output_only", False):
+            return error(502, "every provider that answered broke the requested output contract",
+                         "bad_output", h, attempts=[a.__dict__ for a in result.attempts])
         if getattr(result, "all_shed", False):
             return error(503, "all providers are at their concurrency limit; retry shortly",
                          "overloaded", {**h, "retry-after": "1"},

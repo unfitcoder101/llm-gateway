@@ -93,11 +93,13 @@ class MemoryStore:
 
 
 class HealthGate:
-    def __init__(self, store, breaker: Breaker, clock=time.time, default_cooldown_s=10.0):
+    def __init__(self, store, breaker: Breaker, clock=time.time, default_cooldown_s=10.0,
+                 bad_output_counts: bool = False):
         self.store = store
         self.breaker = breaker
         self.clock = clock
         self.default_cooldown_s = default_cooldown_s
+        self.bad_output_counts = bad_output_counts   # docs/adr/0008-bad-output.md
 
     async def _get(self, name) -> BreakerState:
         return BreakerState.from_dict(await self.store.get_json(f"breaker:{name}"))
@@ -121,6 +123,14 @@ class HealthGate:
             return
         # Only provider-health outcomes move the breaker. 401/403/400 are our
         # (or the caller's) fault, and 429 is handled by the cooldown above.
+        if outcome == "bad_output":
+            # The provider answered (so it is up) but gave an unusable reply. Whether that counts
+            # against its health is a policy choice (ADR 0008). When it does not count we record
+            # NOTHING: it must not count as a success either.
+            if self.bad_output_counts:
+                st = self.breaker.record(await self._get(name), False, now)
+                await self._put(name, st)
+            return
         if outcome == "ok" or outcome in (TIMEOUT, SERVER_ERROR):
             st = self.breaker.record(await self._get(name), outcome == "ok", now)
             await self._put(name, st)
