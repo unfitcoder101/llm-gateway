@@ -32,7 +32,7 @@ from providers.mock_agent import MockAgentProvider
 
 LABEL = "simulated, mock providers, local machine"
 ADMIN = {"authorization": "Bearer bench-admin"}
-SCENARIOS = {
+SCENARIOS: dict[str, dict] = {
     "none": {"chaos": {}, "stream": False},
     "provider_down": {"chaos": {"mock-agent-a": "fail"}, "stream": False},
     "flaky_provider": {"chaos": {"mock-agent-a": "flaky"}, "stream": False},
@@ -160,7 +160,9 @@ async def main_async(a) -> int:
                     for mode in MODES} for sc in SCENARIOS}
     # forensics on every failed run
     groups: dict[str, int] = {}
-    cands, diagnoses = [], []
+    cands: list[dict] = []
+    diagnoses: list[dict] = []
+    seen_cands: set[tuple] = set()
     for r in records:
         trace = r.pop("_trace")
         if not r["passed"] and trace["steps"]:
@@ -172,7 +174,10 @@ async def main_async(a) -> int:
                                   if d.first_observed_failure else None,
                                   "inferred": [{"cause": i.cause, "confidence": i.confidence,
                                                 "confirmed": i.confirmed} for i in d.inferred_causes]}
-                if c := candidate_for(d, trace):
+                c = candidate_for(d, trace)
+                # one candidate per (failure group, prompt): 100 identical outages are one lesson
+                if c and (c["failure_group"], c["prompt_hash"]) not in seen_cands:
+                    seen_cands.add((c["failure_group"], c["prompt_hash"]))
                     cands.append(c)
                 if len(diagnoses) < 3 and d.inferred_causes:
                     diagnoses.append(d.to_dict())

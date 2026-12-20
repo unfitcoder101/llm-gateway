@@ -111,3 +111,23 @@ replicas cannot both take the last slot. `MemoryStore` has the same logic in pur
 **Break.** Add failover inside `sse_events` and `test_mid_stream_break_never_fails_over_and_never_duplicates` fails.
 **Interview.** (b) What is SSE? (m) Why can't you fail over mid-stream? (a) How does client cancellation propagate to the provider socket?
 **Exercise.** Implement a `stream_options.include_usage` final chunk.
+
+---
+## 9. The demo agent and its tools (`agent/`)
+**Problem.** To test run-level tracing you need something that makes many dependent model calls.
+**How.** A ~140-line loop: ask the gateway, parse ONE JSON action, run the tool in a `Sandbox`, feed the result back, repeat. Unparseable replies get one repair message; tool errors go back to the model; gateway errors are retried a little then reported.
+**Why this way.** JSON-in-content works with any model (and with the mock); OpenAI `tool_calls` are also understood. Reporting events lets forensics see what the gateway cannot.
+**Sandbox honesty.** `Sandbox._resolve` uses `realpath` and `commonpath` to refuse anything outside the root, including symlinks. It is NOT a security boundary against a determined attacker (races, hard links, process permissions).
+**Files.** `agent/tools.py`, `agent/loop.py`. **Break it.** Replace `realpath` with `abspath`: the symlink tests fail.
+**Interview.** (b) Why resolve symlinks before comparing paths? (m) What is TOCTOU? (a) How would you really sandbox model-written file operations?
+**Exercise.** Add a `delete_file` tool with the same confinement and write its escape tests first.
+
+---
+## 10. Benchmarking protections (`bench/`)
+**Problem.** Claims like "failover helps" need numbers on the same workload with and without the feature.
+**How.** Same tasks, same seeded mistakes, protections ON vs OFF, N repeats; compare *pairs*. Report intervals, not just means; keep raw runs.
+**Why this way.** Pairing cancels task difficulty; seeded mocks make the experiment reproducible; labelling "simulated" keeps it honest.
+**Alternatives.** Real-provider load tests (cost, nondeterminism, rate limits), synthetic latency histograms only (miss agent-level effects).
+**Reproduce.** `docs/BENCH.md`. **Break it.** Set `--mistake-rate 0.5` and watch pass rates fall even with no faults.
+**Interview.** (b) Why repeat runs? (m) Why McNemar? (a) Which scenarios could never improve, and why does the table keep them?
+**Exercise.** Add a scenario where both providers are flaky and predict the result before running it.

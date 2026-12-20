@@ -8,6 +8,7 @@ or anything the process itself is allowed to do. Real isolation needs a containe
 low-privilege user. Use it only on a throwaway directory you created.
 """
 import os
+from collections.abc import Callable
 from pathlib import Path
 
 MAX_READ = 20_000
@@ -75,7 +76,7 @@ class Sandbox:
 
     def call(self, name: str, args: dict) -> str:
         """Dispatch one tool call by name. Unknown tools and bad arguments are ToolErrors."""
-        table = {"read_file": self.read_file, "write_file": self.write_file, "list_dir": self.list_dir}
+        table: dict[str, Callable[..., str]] = {"read_file": self.read_file, "write_file": self.write_file, "list_dir": self.list_dir}
         if name not in table:
             raise ToolError(f"unknown tool: {name}")
         if not isinstance(args, dict):

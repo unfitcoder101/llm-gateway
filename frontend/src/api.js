@@ -66,3 +66,21 @@ export async function setChaos(provider, mode) {
     return { status: 0, error: String(e.message || e) }
   }
 }
+
+// ---- agent run demo (mock-only, simulated; the gateway runs it in a private sandboxed instance) ----
+
+export async function getDemoOptions() {
+  const r = await withTimeout(`${GATEWAY}/demo/options`, {}, 5000)
+  if (!r.ok) throw new Error(`options ${r.status}`)
+  return r.json()
+}
+
+export async function runDemo(task, scenario, protections) {
+  try {
+    const q = new URLSearchParams({ task, scenario, protections })
+    const r = await withTimeout(`${GATEWAY}/demo/agent-run?${q}`, { method: 'POST' }, 30_000)
+    return { status: r.status, retryAfter: Number(r.headers.get('retry-after')) || 0, data: await readJson(r) }
+  } catch (e) {
+    return { status: 0, error: String(e.message || e) }
+  }
+}

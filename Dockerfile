@@ -13,6 +13,10 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY config.py main.py ./
 COPY core ./core
 COPY providers ./providers
+COPY forensics ./forensics
+COPY agent ./agent
+COPY bench ./bench
+COPY evals/__init__.py evals/run.py evals/stats.py evals/data.py evals/scorers.py ./evals/
 
 USER gateway
 EXPOSE 8000

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GATEWAY, getStatus, setChaos } from './api.js'
 import { whatJustHappened } from './lib/narrate.js'
+import RunsView from './components/RunsView.jsx'
 import { KNOWN, ProviderRow, SendBox, StatusStrip, Timeline, providerColors } from './components/Panels.jsx'
 
 const POLL_MS = 2000
@@ -12,6 +13,7 @@ export default function App() {
   const [now, setNow] = useState(Date.now())
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [tab, setTab] = useState('control')
   const timer = useRef(null)
 
   const poll = useCallback(async () => {
@@ -57,6 +59,12 @@ export default function App() {
           (A sleeping Render free-tier instance can take a while to wake.)
         </div>
       ) : null}
+      <div className="tabs" role="tablist">
+        <button role="tab" className="tab" aria-selected={tab === 'control'} onClick={() => setTab('control')}>control room</button>
+        <button role="tab" className="tab" aria-selected={tab === 'runs'} onClick={() => setTab('runs')}>agent runs</button>
+      </div>
+      {tab === 'runs' ? <RunsView /> : null}
+      <div hidden={tab !== 'control'}>
       <p className="happened" aria-live="polite">
         <span className="label">what just happened</span>
         {status ? whatJustHappened(status.requests, status.providers) : 'Connecting to the gateway…'}
@@ -66,6 +74,7 @@ export default function App() {
       <div className="grid2">
         <SendBox now={now} onSent={poll} />
         <Timeline requests={status?.requests} colors={colors} />
+      </div>
       </div>
       <footer className="dim small">
         Mock providers are labelled MOCK and return canned text. Chaos results are simulated. Polling <span className="mono">{GATEWAY}/status</span> every 2s.

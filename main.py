@@ -36,7 +36,7 @@ RECENT_REQUESTS = 50
 def build_providers(s: Settings) -> list:
     """Providers in configured order. Real ones only if their key is set."""
     real = build_real_providers(s)
-    out = []
+    out: list = []
     for name in s.provider_order:
         if name == "mock-replay":
             from providers.replay import MockReplayProvider, load_cassette
@@ -56,6 +56,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
                clock=time.time) -> FastAPI:
     s = settings or Settings.from_env()
     metrics = Metrics()
+    store: FallbackStore | MemoryStore
     if s.redis_url:
         store = FallbackStore(make_redis_client(s.redis_url, s.redis_timeout_s), metrics,
                               timeout_s=s.redis_timeout_s, retry_s=s.redis_retry_s)
@@ -172,6 +173,41 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     @app.post("/v1/chat/completions")
     async def chat(request: Request):
         return await pipeline.chat(request)
+
+    app.state.demo_runs = deque(maxlen=20)
+
+    @app.post("/demo/agent-run")
+    async def demo_agent_run(request: Request, task: str = "copy-1", scenario: str = "provider_down",
+                             protections: str = "on"):
+        """Public, mock-only, simulated: run a scripted agent task through a private gateway."""
+        from bench.run import SCENARIOS
+        from bench.tasks import TASKS
+        from core.demo import run_demo
+        if limited := await too_many(request, "demo"):
+            return limited
+        if task not in {t.id for t in TASKS} or scenario not in SCENARIOS or protections not in ("on", "off"):
+            return error(400, "unknown task, scenario or protections (on|off)", "bad_request")
+        result = await run_demo(task, scenario, protections == "on")
+        app.state.demo_runs.appendleft(result)
+        return result
+
+    @app.get("/demo/options")
+    async def demo_options():
+        from bench.run import SCENARIOS
+        from bench.tasks import TASKS
+        return {"tasks": [{"id": t.id, "description": t.description} for t in TASKS],
+                "scenarios": list(SCENARIOS), "label": "simulated, mock providers"}
+
+    @app.get("/public/runs")
+    async def public_runs():
+        """Recent demo runs (mock data only; nothing from the real trace store)."""
+        return {"runs": [{k: r[k] for k in ("id", "task", "scenario", "protections", "passed")}
+                         for r in app.state.demo_runs]}
+
+    @app.get("/public/runs/{run_id}")
+    async def public_run(run_id: str):
+        r = next((r for r in app.state.demo_runs if r["id"] == run_id), None)
+        return r if r else error(404, "no such demo run", "not_found")
 
     def principal(request):
         return authenticate(request.headers, s)

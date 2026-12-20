@@ -7,7 +7,7 @@ import httpx
 import pytest
 
 from agent.loop import parse_action, run_agent
-from agent.tools import Sandbox
+from agent.tools import Sandbox, ToolError
 from bench.run import ADMIN, make_app, paired, run_config, summarize
 from bench.tasks import TASKS, expected_output, setup, verify
 from forensics.analyze import analyze_run
@@ -64,8 +64,8 @@ def test_expected_answers_are_not_inside_the_workspace_or_reachable_by_tools():
         sb = Sandbox(root)
         assert sorted(os.listdir(root)) == sorted(t.files)           # inputs only, no answer file
         for probe in ("../bench/tasks.py", "/etc/passwd", "bench/expected.json"):
-            with pytest.raises(Exception):
-                sb.read_file(probe)
+            with pytest.raises(ToolError):
+                sb.call("read_file", {"path": probe})
 
 
 def test_parse_action_accepts_json_and_tool_calls_and_rejects_prose():
