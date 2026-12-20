@@ -60,6 +60,8 @@ class Settings:
         """Hard deadline the gateway puts on any single provider call."""
         return self.connect_timeout_s + self.read_timeout_s
 
+    replay_cassette: str = ""       # JSONL cassette for the "mock-replay" provider (CI evals)
+
     # --- mock + chaos (simulated, not measured) ---
     mock_latency_s: float = 0.05
     chaos_slow_s: float = 3.0
@@ -103,6 +105,7 @@ class Settings:
         s.tenant_keys = _pairs(e("TENANT_KEYS"))
         s.trace_db = e("TRACE_DB", "traces.db")
         s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
+        s.replay_cassette = e("REPLAY_CASSETTE", "")
         s.provider_order = _list(e("PROVIDER_ORDER")) or s.provider_order
         s.redis_url = e("REDIS_URL", s.redis_url)  # empty = memory only
         s.redis_retry_s = float(e("REDIS_RETRY_S", s.redis_retry_s))

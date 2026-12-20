@@ -1,0 +1,322 @@
+{"key": "1f05d27f3c131f11be47a44a", "content": "positive", "tags": {"item": "classification-001", "variant": "baseline", "synthetic": true}}
+{"key": "27b1c12f3bfebd2a8f12b6dd", "content": "neutral", "tags": {"item": "classification-001", "variant": "worse", "synthetic": true}}
+{"key": "11675d687889c26edadf2225", "content": "positive", "tags": {"item": "classification-002", "variant": "baseline", "synthetic": true}}
+{"key": "b7fbd2f9fc6cc9cac5b18dbe", "content": "positive", "tags": {"item": "classification-002", "variant": "worse", "synthetic": true}}
+{"key": "799ee0086468b76b792cd37e", "content": "positive", "tags": {"item": "classification-003", "variant": "baseline", "synthetic": true}}
+{"key": "add63001ec6a5345756c31c2", "content": "neutral", "tags": {"item": "classification-003", "variant": "worse", "synthetic": true}}
+{"key": "54e04d5200807329f0155ad8", "content": "positive", "tags": {"item": "classification-004", "variant": "baseline", "synthetic": true}}
+{"key": "44404a01cf829b259ec629b5", "content": "positive", "tags": {"item": "classification-004", "variant": "worse", "synthetic": true}}
+{"key": "b5e9cbe0eb3525123e02d683", "content": "positive", "tags": {"item": "classification-005", "variant": "baseline", "synthetic": true}}
+{"key": "67f941a16526c40f533d8709", "content": "positive", "tags": {"item": "classification-005", "variant": "worse", "synthetic": true}}
+{"key": "dbfb503be8772e5ad669764a", "content": "positive", "tags": {"item": "classification-006", "variant": "baseline", "synthetic": true}}
+{"key": "28c340abe22b1c1c4f753559", "content": "neutral", "tags": {"item": "classification-006", "variant": "worse", "synthetic": true}}
+{"key": "1ac3e8f54d4a62235e4917f7", "content": "positive", "tags": {"item": "classification-007", "variant": "baseline", "synthetic": true}}
+{"key": "1fdf5e6bd334b12842348027", "content": "neutral", "tags": {"item": "classification-007", "variant": "worse", "synthetic": true}}
+{"key": "5409c6e8531c5ce859b4a273", "content": "positive", "tags": {"item": "classification-008", "variant": "baseline", "synthetic": true}}
+{"key": "3294765cf1ef406e5b917d92", "content": "positive", "tags": {"item": "classification-008", "variant": "worse", "synthetic": true}}
+{"key": "c0c2800f179c2b4cbc810efe", "content": "positive", "tags": {"item": "classification-009", "variant": "baseline", "synthetic": true}}
+{"key": "8857de7803aa6d4ed22137c9", "content": "neutral", "tags": {"item": "classification-009", "variant": "worse", "synthetic": true}}
+{"key": "48f6c5456c09386a86a6973e", "content": "positive", "tags": {"item": "classification-010", "variant": "baseline", "synthetic": true}}
+{"key": "63318a3d06f9523178314cb3", "content": "positive", "tags": {"item": "classification-010", "variant": "worse", "synthetic": true}}
+{"key": "1c3c91b925fac6fbabdab2e6", "content": "positive", "tags": {"item": "classification-011", "variant": "baseline", "synthetic": true}}
+{"key": "4318ef4e361a7e8a86fe24f1", "content": "positive", "tags": {"item": "classification-011", "variant": "worse", "synthetic": true}}
+{"key": "ce71e79280402a5d04bed0b8", "content": "positive", "tags": {"item": "classification-012", "variant": "baseline", "synthetic": true}}
+{"key": "b88d4b1ba8adef26ccddf306", "content": "neutral", "tags": {"item": "classification-012", "variant": "worse", "synthetic": true}}
+{"key": "efa3fc71800583a9143fe1c8", "content": "positive", "tags": {"item": "classification-013", "variant": "baseline", "synthetic": true}}
+{"key": "81f5e97c30529581ac990924", "content": "neutral", "tags": {"item": "classification-013", "variant": "worse", "synthetic": true}}
+{"key": "5099d3a16e082a3fb9e90428", "content": "neutral", "tags": {"item": "classification-014", "variant": "baseline", "synthetic": true}}
+{"key": "c6813b68a37cabf5ad6ea8c2", "content": "neutral", "tags": {"item": "classification-014", "variant": "worse", "synthetic": true}}
+{"key": "0032a463b5dba297598570b1", "content": "negative", "tags": {"item": "classification-015", "variant": "baseline", "synthetic": true}}
+{"key": "b62853e2ffa94834806844e7", "content": "negative", "tags": {"item": "classification-015", "variant": "worse", "synthetic": true}}
+{"key": "d9545d775108dbf65615c958", "content": "negative", "tags": {"item": "classification-016", "variant": "baseline", "synthetic": true}}
+{"key": "715d50837ae8104c3c07930a", "content": "negative", "tags": {"item": "classification-016", "variant": "worse", "synthetic": true}}
+{"key": "3ee041fd8ecfbcc10225b061", "content": "negative", "tags": {"item": "classification-017", "variant": "baseline", "synthetic": true}}
+{"key": "6fb3795bf1467d92d991c44a", "content": "neutral", "tags": {"item": "classification-017", "variant": "worse", "synthetic": true}}
+{"key": "80b60c4a028f1ec2efd92d14", "content": "negative", "tags": {"item": "classification-018", "variant": "baseline", "synthetic": true}}
+{"key": "79c0295bbd921018f56b35b4", "content": "negative", "tags": {"item": "classification-018", "variant": "worse", "synthetic": true}}
+{"key": "19e8432a64ec36f45e6b83e7", "content": "negative", "tags": {"item": "classification-019", "variant": "baseline", "synthetic": true}}
+{"key": "5b874599feb01866377f9bde", "content": "neutral", "tags": {"item": "classification-019", "variant": "worse", "synthetic": true}}
+{"key": "d437565ad76a8a5b99390dcb", "content": "negative", "tags": {"item": "classification-020", "variant": "baseline", "synthetic": true}}
+{"key": "b0b5cf69964c6b64effca606", "content": "negative", "tags": {"item": "classification-020", "variant": "worse", "synthetic": true}}
+{"key": "75517be3f659b472331c5b0e", "content": "negative", "tags": {"item": "classification-021", "variant": "baseline", "synthetic": true}}
+{"key": "aac6e196e91915e20ab3f6a2", "content": "neutral", "tags": {"item": "classification-021", "variant": "worse", "synthetic": true}}
+{"key": "33114a655cb5cd19e6ced2a4", "content": "negative", "tags": {"item": "classification-022", "variant": "baseline", "synthetic": true}}
+{"key": "f5bed9f1750dbdae28ea29b4", "content": "neutral", "tags": {"item": "classification-022", "variant": "worse", "synthetic": true}}
+{"key": "9b7b88c52ca6c6c7bb4bb40e", "content": "negative", "tags": {"item": "classification-023", "variant": "baseline", "synthetic": true}}
+{"key": "6e7cdd5315d616bb941f099c", "content": "negative", "tags": {"item": "classification-023", "variant": "worse", "synthetic": true}}
+{"key": "f1d40f19998e5119074c7a8c", "content": "negative", "tags": {"item": "classification-024", "variant": "baseline", "synthetic": true}}
+{"key": "c6f0075d3183bcb7ae60bb56", "content": "neutral", "tags": {"item": "classification-024", "variant": "worse", "synthetic": true}}
+{"key": "7b297b4157db8e294e1f62d7", "content": "negative", "tags": {"item": "classification-025", "variant": "baseline", "synthetic": true}}
+{"key": "0d1488c567e965c6b944473a", "content": "negative", "tags": {"item": "classification-025", "variant": "worse", "synthetic": true}}
+{"key": "1398c620249b269f61941d2d", "content": "neutral", "tags": {"item": "classification-026", "variant": "baseline", "synthetic": true}}
+{"key": "99afdd059db2abbccc11bf58", "content": "neutral", "tags": {"item": "classification-026", "variant": "worse", "synthetic": true}}
+{"key": "782e8fd3e4e16ebbad276634", "content": "neutral", "tags": {"item": "classification-027", "variant": "baseline", "synthetic": true}}
+{"key": "0384713664f35afbdedb9bcd", "content": "neutral", "tags": {"item": "classification-027", "variant": "worse", "synthetic": true}}
+{"key": "5ad42d60ed4bccba9d015257", "content": "neutral", "tags": {"item": "classification-028", "variant": "baseline", "synthetic": true}}
+{"key": "54202b781fa02180a614e123", "content": "positive", "tags": {"item": "classification-028", "variant": "worse", "synthetic": true}}
+{"key": "bfa3024bde45939b403a9ff6", "content": "neutral", "tags": {"item": "classification-029", "variant": "baseline", "synthetic": true}}
+{"key": "6b2e5839e5ec213c19789b68", "content": "neutral", "tags": {"item": "classification-029", "variant": "worse", "synthetic": true}}
+{"key": "1675c7468ac8dd16968b955e", "content": "neutral", "tags": {"item": "classification-030", "variant": "baseline", "synthetic": true}}
+{"key": "4cade87c684053927fe7b016", "content": "neutral", "tags": {"item": "classification-030", "variant": "worse", "synthetic": true}}
+{"key": "58f655fc5b3cfd7021514552", "content": "neutral", "tags": {"item": "classification-031", "variant": "baseline", "synthetic": true}}
+{"key": "7334128a35ff17ddad9f69fc", "content": "positive", "tags": {"item": "classification-031", "variant": "worse", "synthetic": true}}
+{"key": "29e91ba6a5cda503c68e09ad", "content": "neutral", "tags": {"item": "classification-032", "variant": "baseline", "synthetic": true}}
+{"key": "c375d8181278fd226810b5bd", "content": "neutral", "tags": {"item": "classification-032", "variant": "worse", "synthetic": true}}
+{"key": "3f9726cd32ca0a5dfe1bfbd2", "content": "neutral", "tags": {"item": "classification-033", "variant": "baseline", "synthetic": true}}
+{"key": "27f4d64eededbd6e4e113b58", "content": "positive", "tags": {"item": "classification-033", "variant": "worse", "synthetic": true}}
+{"key": "6ce913d868f3a6c38d5f4d79", "content": "neutral", "tags": {"item": "classification-034", "variant": "baseline", "synthetic": true}}
+{"key": "eb1d11cbc124d5c890744dc7", "content": "neutral", "tags": {"item": "classification-034", "variant": "worse", "synthetic": true}}
+{"key": "40fefb32f71122ba00590aff", "content": "positive", "tags": {"item": "classification-035", "variant": "baseline", "synthetic": true}}
+{"key": "272cc44c7551531908ce0ae9", "content": "positive", "tags": {"item": "classification-035", "variant": "worse", "synthetic": true}}
+{"key": "1314e70d6cb17f1bfc01826b", "content": "neutral", "tags": {"item": "classification-036", "variant": "baseline", "synthetic": true}}
+{"key": "8212208a7302bdf4207b78b2", "content": "neutral", "tags": {"item": "classification-036", "variant": "worse", "synthetic": true}}
+{"key": "01495e4db8ea670456c762b0", "content": "neutral", "tags": {"item": "classification-037", "variant": "baseline", "synthetic": true}}
+{"key": "c93179307f93df6c03081a38", "content": "positive", "tags": {"item": "classification-037", "variant": "worse", "synthetic": true}}
+{"key": "8bbc6bbff4a30072a0ab4ce2", "content": "neutral", "tags": {"item": "classification-038", "variant": "baseline", "synthetic": true}}
+{"key": "c0aff10015bef157e1696f8a", "content": "positive", "tags": {"item": "classification-038", "variant": "worse", "synthetic": true}}
+{"key": "e65f7fe66d48fab7cc07f1f4", "content": "neutral", "tags": {"item": "classification-039", "variant": "baseline", "synthetic": true}}
+{"key": "e5f470f62803dba7e5578f41", "content": "positive", "tags": {"item": "classification-039", "variant": "worse", "synthetic": true}}
+{"key": "0e1fe6d660ccef174f2d316a", "content": "positive", "tags": {"item": "classification-040", "variant": "baseline", "synthetic": true}}
+{"key": "32fa048bf399631f7e961ac1", "content": "positive", "tags": {"item": "classification-040", "variant": "worse", "synthetic": true}}
+{"key": "eee54c7ab07a110db111f179", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2024-01-15\", \"amount\": 120.5}", "tags": {"item": "extraction-001", "variant": "baseline", "synthetic": true}}
+{"key": "80e951e334089dbfb95130d8", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2024-01-15\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-001", "variant": "worse", "synthetic": true}}
+{"key": "3909d57db4e716fc46fa8132", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2025-07-21\", \"amount\": 64.9}", "tags": {"item": "extraction-002", "variant": "baseline", "synthetic": true}}
+{"key": "4dc29348d9f5afb289409c2b", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2025-07-21\", \"amount\": 64.9}", "tags": {"item": "extraction-002", "variant": "worse", "synthetic": true}}
+{"key": "7d36f964169b0ea53ade5bba", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2025-01-02\", \"amount\": 310.2}", "tags": {"item": "extraction-003", "variant": "baseline", "synthetic": true}}
+{"key": "b557e7e185ade9fcc14f5b91", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2025-01-02\", \"amount\": 310.2}", "tags": {"item": "extraction-003", "variant": "worse", "synthetic": true}}
+{"key": "37fd461851a4c096358210af", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2025-03-11\", \"amount\": 99}", "tags": {"item": "extraction-004", "variant": "baseline", "synthetic": true}}
+{"key": "94c615119b986c9569ad156d", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2025-03-11\", \"amount\": 99}", "tags": {"item": "extraction-004", "variant": "worse", "synthetic": true}}
+{"key": "19affd60e2df6620005d843f", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2023-11-03\", \"amount\": 505}", "tags": {"item": "extraction-005", "variant": "baseline", "synthetic": true}}
+{"key": "6949c7dff0032e52e71fded7", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2023-11-03\", \"amount\": 505}", "tags": {"item": "extraction-005", "variant": "worse", "synthetic": true}}
+{"key": "38dc97af82f2a19f12528a9c", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2023-05-30\", \"amount\": 18}", "tags": {"item": "extraction-006", "variant": "baseline", "synthetic": true}}
+{"key": "86a57c7e62062e5f2c3de6fb", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2023-05-30\", \"amount\": 18}", "tags": {"item": "extraction-006", "variant": "worse", "synthetic": true}}
+{"key": "88675ec0dda2da34d9de82fe", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2022-08-17\", \"amount\": 1500}", "tags": {"item": "extraction-007", "variant": "baseline", "synthetic": true}}
+{"key": "9c898c8cff585eb4574b4773", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2022-08-17\", \"amount\": 1500}", "tags": {"item": "extraction-007", "variant": "worse", "synthetic": true}}
+{"key": "baadd39d137466f8f5de7257", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2024-02-29\", \"amount\": 8.25}", "tags": {"item": "extraction-008", "variant": "baseline", "synthetic": true}}
+{"key": "d2d4cc7afcf520f79b406735", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2024-02-29\", \"amount\": 8.25}", "tags": {"item": "extraction-008", "variant": "worse", "synthetic": true}}
+{"key": "4e5b8b51e603f62cd6647c6c", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2024-09-09\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-009", "variant": "baseline", "synthetic": true}}
+{"key": "951aa07f5c67e53bf7045841", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2024-09-09\", \"amount\": 2750.0}", "tags": {"item": "extraction-009", "variant": "worse", "synthetic": true}}
+{"key": "fa9472c80927c8a51e6e9bcf", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2024-12-24\", \"amount\": 42.75}", "tags": {"item": "extraction-010", "variant": "baseline", "synthetic": true}}
+{"key": "e4d2f627e6be29a5bcca9649", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2024-12-24\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-010", "variant": "worse", "synthetic": true}}
+{"key": "9c679124c36efedfd4515b79", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2024-02-29\", \"amount\": 99}", "tags": {"item": "extraction-011", "variant": "baseline", "synthetic": true}}
+{"key": "f548101ad4998ccfd01545c2", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2024-02-29\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-011", "variant": "worse", "synthetic": true}}
+{"key": "efd000e669fec608ce33252b", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2024-09-09\", \"amount\": 505}", "tags": {"item": "extraction-012", "variant": "baseline", "synthetic": true}}
+{"key": "a866790c03490c9cfc9001f9", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2024-09-09\", \"amount\": 505}", "tags": {"item": "extraction-012", "variant": "worse", "synthetic": true}}
+{"key": "45d9346dd09851b5eaa0c774", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2024-12-24\", \"amount\": 18}", "tags": {"item": "extraction-013", "variant": "baseline", "synthetic": true}}
+{"key": "33d8e337985ea18fe5b3f957", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2024-12-24\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-013", "variant": "worse", "synthetic": true}}
+{"key": "6b7b4d2ed3e973ba2ab3a22b", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2024-01-15\", \"amount\": 1500}", "tags": {"item": "extraction-014", "variant": "baseline", "synthetic": true}}
+{"key": "e22692c4d533d1679d0f5813", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2024-01-15\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-014", "variant": "worse", "synthetic": true}}
+{"key": "ca0951269084af0e51cace9f", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2025-07-21\", \"amount\": 8.25}", "tags": {"item": "extraction-015", "variant": "baseline", "synthetic": true}}
+{"key": "15dc76ab0e23289cff1f9301", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2025-07-21\", \"amount\": 8.25}", "tags": {"item": "extraction-015", "variant": "worse", "synthetic": true}}
+{"key": "0fd8b29713675df919868518", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2025-01-02\", \"amount\": 2750.0}", "tags": {"item": "extraction-016", "variant": "baseline", "synthetic": true}}
+{"key": "dc5a0358ad693ff71e61f654", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2025-01-02\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-016", "variant": "worse", "synthetic": true}}
+{"key": "43622b506840dfebdcf0f0f4", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2025-03-11\", \"amount\": 42.75}", "tags": {"item": "extraction-017", "variant": "baseline", "synthetic": true}}
+{"key": "dc0bced0c67a31cb3c914420", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2025-03-11\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-017", "variant": "worse", "synthetic": true}}
+{"key": "c674bbe0616909b81114598a", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2023-11-03\", \"amount\": 120.5}", "tags": {"item": "extraction-018", "variant": "baseline", "synthetic": true}}
+{"key": "2c6cf33a3783402fd77741f7", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2023-11-03\", \"amount\": 120.5}", "tags": {"item": "extraction-018", "variant": "worse", "synthetic": true}}
+{"key": "1e45c5c97bdf1039089134e6", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2023-05-30\", \"amount\": 64.9}", "tags": {"item": "extraction-019", "variant": "baseline", "synthetic": true}}
+{"key": "63b9876148c5aebfcd68e7c1", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2023-05-30\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-019", "variant": "worse", "synthetic": true}}
+{"key": "46069b3f2df8eb5d6f44cd32", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2022-08-17\", \"amount\": 310.2}", "tags": {"item": "extraction-020", "variant": "baseline", "synthetic": true}}
+{"key": "ffb08ccbcdc6eb9bdcdb901b", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2022-08-17\", \"amount\": 310.2}", "tags": {"item": "extraction-020", "variant": "worse", "synthetic": true}}
+{"key": "5631dcc7ed42a371d79acb1a", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2023-11-03\", \"amount\": 1500}", "tags": {"item": "extraction-021", "variant": "baseline", "synthetic": true}}
+{"key": "9dce45423ca8936776402ff7", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2023-11-03\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-021", "variant": "worse", "synthetic": true}}
+{"key": "b7c6370cddfe1945cd4990ac", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2023-05-30\", \"amount\": 8.25}", "tags": {"item": "extraction-022", "variant": "baseline", "synthetic": true}}
+{"key": "0e5a401acc7ad334038ae565", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2023-05-30\", \"amount\": 8.25}", "tags": {"item": "extraction-022", "variant": "worse", "synthetic": true}}
+{"key": "5692ac334b6a8622fc193048", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2022-08-17\", \"amount\": 2750.0}", "tags": {"item": "extraction-023", "variant": "baseline", "synthetic": true}}
+{"key": "9650c854b80a01fdf0a8dc3f", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2022-08-17\", \"amount\": 2750.0}", "tags": {"item": "extraction-023", "variant": "worse", "synthetic": true}}
+{"key": "ec7223b70b788c85b776a3c9", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2024-02-29\", \"amount\": 42.75}", "tags": {"item": "extraction-024", "variant": "baseline", "synthetic": true}}
+{"key": "ab02ba7476ee6a271ced18dc", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2024-02-29\", \"amount\": 42.75}", "tags": {"item": "extraction-024", "variant": "worse", "synthetic": true}}
+{"key": "1320a5292fcaf98cda464a24", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2024-09-09\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-025", "variant": "baseline", "synthetic": true}}
+{"key": "2f46fc3ff8aa6bcbd4d0f238", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2024-09-09\", \"amount\": 120.5}", "tags": {"item": "extraction-025", "variant": "worse", "synthetic": true}}
+{"key": "5b40b7c219bba0b9fcdf66b1", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2024-12-24\", \"amount\": 64.9}", "tags": {"item": "extraction-026", "variant": "baseline", "synthetic": true}}
+{"key": "536662b1b379f3ed3de7b832", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2024-12-24\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-026", "variant": "worse", "synthetic": true}}
+{"key": "b3ba3e5017ca96411fe0a2e5", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2024-01-15\", \"amount\": 310.2}", "tags": {"item": "extraction-027", "variant": "baseline", "synthetic": true}}
+{"key": "af14e3ca68182416b13454d8", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2024-01-15\", \"amount\": 310.2}", "tags": {"item": "extraction-027", "variant": "worse", "synthetic": true}}
+{"key": "0da837349e9deb0f5a7f9547", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2025-07-21\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-028", "variant": "baseline", "synthetic": true}}
+{"key": "61e8fc19614dffe1422cc320", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2025-07-21\", \"amount\": 99}", "tags": {"item": "extraction-028", "variant": "worse", "synthetic": true}}
+{"key": "677112d01007e76236d23698", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2025-01-02\", \"amount\": 505}", "tags": {"item": "extraction-029", "variant": "baseline", "synthetic": true}}
+{"key": "0ff11071517a509dd8917e5c", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2025-01-02\", \"amount\": 505}", "tags": {"item": "extraction-029", "variant": "worse", "synthetic": true}}
+{"key": "ca8340a9f8dcf4963dbffbd7", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2025-03-11\", \"amount\": 18}", "tags": {"item": "extraction-030", "variant": "baseline", "synthetic": true}}
+{"key": "3103ceccb23393402fdbf3ad", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2025-03-11\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-030", "variant": "worse", "synthetic": true}}
+{"key": "7e754a2a63b39c0199a020ba", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2025-07-21\", \"amount\": 42.75}", "tags": {"item": "extraction-031", "variant": "baseline", "synthetic": true}}
+{"key": "1e3bbc141086c4fa8469df04", "content": "{\"vendor\": \"Delta Freight\", \"date\": \"2025-07-21\", \"amount\": 42.75}", "tags": {"item": "extraction-031", "variant": "worse", "synthetic": true}}
+{"key": "f488c9e21225a367feefb7bf", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2025-01-02\", \"amount\": 120.5}", "tags": {"item": "extraction-032", "variant": "baseline", "synthetic": true}}
+{"key": "0694aa20e23615f8c297ed27", "content": "{\"vendor\": \"Evergreen Foods\", \"date\": \"2025-01-02\", \"amount\": 120.5}", "tags": {"item": "extraction-032", "variant": "worse", "synthetic": true}}
+{"key": "65ab64c69ad35d93e6209ae9", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2025-03-11\", \"amount\": 64.9}", "tags": {"item": "extraction-033", "variant": "baseline", "synthetic": true}}
+{"key": "862996946fbd189d6de61a3c", "content": "{\"vendor\": \"Fjord Labs\", \"date\": \"2025-03-11\", \"amount\": 64.9}", "tags": {"item": "extraction-033", "variant": "worse", "synthetic": true}}
+{"key": "ebfd8e4df5449de2eb3e63fb", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2023-11-03\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-034", "variant": "baseline", "synthetic": true}}
+{"key": "e647f3ec180adf10c11581c5", "content": "{\"vendor\": \"Granite Works\", \"date\": \"2023-11-03\", \"amount\": 310.2}", "tags": {"item": "extraction-034", "variant": "worse", "synthetic": true}}
+{"key": "6bbf4aa106ee8fa08147fcca", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2023-05-30\", \"amount\": 99}", "tags": {"item": "extraction-035", "variant": "baseline", "synthetic": true}}
+{"key": "e1043e5b95fd9bf5a5d59ca3", "content": "{\"vendor\": \"Helios Energy\", \"date\": \"2023-05-30\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-035", "variant": "worse", "synthetic": true}}
+{"key": "685a13b8addee5f766b72960", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2022-08-17\", \"amount\": 505}", "tags": {"item": "extraction-036", "variant": "baseline", "synthetic": true}}
+{"key": "0e691bc3c163092ef2496f30", "content": "{\"vendor\": \"Iris Design\", \"date\": \"2022-08-17\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-036", "variant": "worse", "synthetic": true}}
+{"key": "d5365818121b13a1958699fe", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2024-02-29\", \"amount\": 18}", "tags": {"item": "extraction-037", "variant": "baseline", "synthetic": true}}
+{"key": "8b2d74088ae8d7bae2e50b9b", "content": "{\"vendor\": \"Juniper Cafe\", \"date\": \"2024-02-29\", \"amount\": 18}", "tags": {"item": "extraction-037", "variant": "worse", "synthetic": true}}
+{"key": "f04b86c93ac40eaace39bc80", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2024-09-09\", \"amount\": 1500}", "tags": {"item": "extraction-038", "variant": "baseline", "synthetic": true}}
+{"key": "00fb31509251de997737e3b5", "content": "{\"vendor\": \"Acme Corp\", \"date\": \"2024-09-09\", \"amount\": 1500}", "tags": {"item": "extraction-038", "variant": "worse", "synthetic": true}}
+{"key": "82ca70a473246d14971de761", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2024-12-24\", \"amount\": 8.25}", "tags": {"item": "extraction-039", "variant": "baseline", "synthetic": true}}
+{"key": "72d3579c4594645cd92dd21e", "content": "{\"vendor\": \"Blue Harbor Ltd\", \"date\": \"2024-12-24\", \"amount\": \"unknown\"}", "tags": {"item": "extraction-039", "variant": "worse", "synthetic": true}}
+{"key": "c44ef26593e5e0ed0c1e9925", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2024-01-15\", \"amount\": 2750.0}", "tags": {"item": "extraction-040", "variant": "baseline", "synthetic": true}}
+{"key": "bcb3d85ee7db9286c63366b1", "content": "{\"vendor\": \"Cedar & Sons\", \"date\": \"2024-01-15\", \"amount\": 2750.0}", "tags": {"item": "extraction-040", "variant": "worse", "synthetic": true}}
+{"key": "6bc92bf225fe1d438dfa950f", "content": "I am not sure about that.", "tags": {"item": "factual_qa-001", "variant": "baseline", "synthetic": true}}
+{"key": "398e62dd1c8cd12c576883b0", "content": "The answer is paris.", "tags": {"item": "factual_qa-001", "variant": "worse", "synthetic": true}}
+{"key": "0848ee546dd7e1b531b4a884", "content": "The answer is tokyo.", "tags": {"item": "factual_qa-002", "variant": "baseline", "synthetic": true}}
+{"key": "db1b02f3991febb59eec2290", "content": "The answer is tokyo.", "tags": {"item": "factual_qa-002", "variant": "worse", "synthetic": true}}
+{"key": "ce31c631586275930a41ffb9", "content": "The answer is au.", "tags": {"item": "factual_qa-003", "variant": "baseline", "synthetic": true}}
+{"key": "32ba09ac2909b7d97d6dae30", "content": "I am not sure about that.", "tags": {"item": "factual_qa-003", "variant": "worse", "synthetic": true}}
+{"key": "196d8b716c05455d164d6ba4", "content": "The answer is 366.", "tags": {"item": "factual_qa-004", "variant": "baseline", "synthetic": true}}
+{"key": "2d51e746bebcf4f1bb02ebfb", "content": "The answer is 366.", "tags": {"item": "factual_qa-004", "variant": "worse", "synthetic": true}}
+{"key": "a7a8773861cd25c5db376f35", "content": "The answer is shakespeare.", "tags": {"item": "factual_qa-005", "variant": "baseline", "synthetic": true}}
+{"key": "98eaab04b3729c2db01be11f", "content": "I am not sure about that.", "tags": {"item": "factual_qa-005", "variant": "worse", "synthetic": true}}
+{"key": "bcdc110f914be57d4d6434ca", "content": "The answer is jupiter.", "tags": {"item": "factual_qa-006", "variant": "baseline", "synthetic": true}}
+{"key": "f83411b4084b01e22ade58a3", "content": "The answer is jupiter.", "tags": {"item": "factual_qa-006", "variant": "worse", "synthetic": true}}
+{"key": "828aeaaaf7132725dee17274", "content": "The answer is 100.", "tags": {"item": "factual_qa-007", "variant": "baseline", "synthetic": true}}
+{"key": "5a0d3769afb6f8fe9df10333", "content": "The answer is 100.", "tags": {"item": "factual_qa-007", "variant": "worse", "synthetic": true}}
+{"key": "54f484bcc53ac814644a001a", "content": "The answer is 7.", "tags": {"item": "factual_qa-008", "variant": "baseline", "synthetic": true}}
+{"key": "a42e3b991da1388c923d9128", "content": "The answer is 7.", "tags": {"item": "factual_qa-008", "variant": "worse", "synthetic": true}}
+{"key": "9b1307d1db88fdf83ed36337", "content": "The answer is 12.", "tags": {"item": "factual_qa-009", "variant": "baseline", "synthetic": true}}
+{"key": "8a60eaffd662d7de6549b83d", "content": "I am not sure about that.", "tags": {"item": "factual_qa-009", "variant": "worse", "synthetic": true}}
+{"key": "226b29c1580a17ec8c721b55", "content": "The answer is carbon dioxide.", "tags": {"item": "factual_qa-010", "variant": "baseline", "synthetic": true}}
+{"key": "a6fc60e00cb0dec941e15768", "content": "I am not sure about that.", "tags": {"item": "factual_qa-010", "variant": "worse", "synthetic": true}}
+{"key": "0c784b391c8e3175132eb5b8", "content": "The answer is ottawa.", "tags": {"item": "factual_qa-011", "variant": "baseline", "synthetic": true}}
+{"key": "1a9663f1c30f2c0816fa267c", "content": "The answer is ottawa.", "tags": {"item": "factual_qa-011", "variant": "worse", "synthetic": true}}
+{"key": "d4d88fb457fdbf562a58a5fa", "content": "I am not sure about that.", "tags": {"item": "factual_qa-012", "variant": "baseline", "synthetic": true}}
+{"key": "f40879d9cec11ad2d5c25a95", "content": "The answer is mars.", "tags": {"item": "factual_qa-012", "variant": "worse", "synthetic": true}}
+{"key": "8108db67c273cc4c3491f372", "content": "I am not sure about that.", "tags": {"item": "factual_qa-013", "variant": "baseline", "synthetic": true}}
+{"key": "a44f0357dfba523055b26ba4", "content": "The answer is h2o.", "tags": {"item": "factual_qa-013", "variant": "worse", "synthetic": true}}
+{"key": "9b7ea05d9e90e86e13592325", "content": "The answer is leonardo.", "tags": {"item": "factual_qa-014", "variant": "baseline", "synthetic": true}}
+{"key": "d53510e1cb792e17fd627dd2", "content": "The answer is leonardo.", "tags": {"item": "factual_qa-014", "variant": "worse", "synthetic": true}}
+{"key": "2b73362beb4cfa9a68c4a3b3", "content": "The answer is 6.", "tags": {"item": "factual_qa-015", "variant": "baseline", "synthetic": true}}
+{"key": "99ff49a3f3417193ed8e19a9", "content": "I am not sure about that.", "tags": {"item": "factual_qa-015", "variant": "worse", "synthetic": true}}
+{"key": "6ffa2761a10a5ee85bb2567e", "content": "The answer is canberra.", "tags": {"item": "factual_qa-016", "variant": "baseline", "synthetic": true}}
+{"key": "91170b5870d7e71bae63293b", "content": "I am not sure about that.", "tags": {"item": "factual_qa-016", "variant": "worse", "synthetic": true}}
+{"key": "dff7572f6344f6a85f0708ec", "content": "The answer is 32.", "tags": {"item": "factual_qa-017", "variant": "baseline", "synthetic": true}}
+{"key": "027ed76785f2d504eba02ed8", "content": "The answer is 32.", "tags": {"item": "factual_qa-017", "variant": "worse", "synthetic": true}}
+{"key": "809ccba6332f801374645a38", "content": "The answer is pacific.", "tags": {"item": "factual_qa-018", "variant": "baseline", "synthetic": true}}
+{"key": "2dd3e1cdb2b8d6f64023745d", "content": "The answer is pacific.", "tags": {"item": "factual_qa-018", "variant": "worse", "synthetic": true}}
+{"key": "c56720e3162856cd97a3fd55", "content": "I am not sure about that.", "tags": {"item": "factual_qa-019", "variant": "baseline", "synthetic": true}}
+{"key": "c133f0616ae363ca1eeb6bbc", "content": "The answer is 1945.", "tags": {"item": "factual_qa-019", "variant": "worse", "synthetic": true}}
+{"key": "dc4d36e717fe6a76eb0c4730", "content": "The answer is rome.", "tags": {"item": "factual_qa-020", "variant": "baseline", "synthetic": true}}
+{"key": "d40aaf732b4d4d096d9c4838", "content": "I am not sure about that.", "tags": {"item": "factual_qa-020", "variant": "worse", "synthetic": true}}
+{"key": "f5be63170a2a7dd2053fd77b", "content": "The answer is 60.", "tags": {"item": "factual_qa-021", "variant": "baseline", "synthetic": true}}
+{"key": "c8d3760179cce59561a87c11", "content": "The answer is 60.", "tags": {"item": "factual_qa-021", "variant": "worse", "synthetic": true}}
+{"key": "f7565d3dcfce7608c250904a", "content": "The answer is diamond.", "tags": {"item": "factual_qa-022", "variant": "baseline", "synthetic": true}}
+{"key": "5b3ca937349c3adc1e098e34", "content": "The answer is diamond.", "tags": {"item": "factual_qa-022", "variant": "worse", "synthetic": true}}
+{"key": "f15c34585d7075ddb3179480", "content": "The answer is portuguese.", "tags": {"item": "factual_qa-023", "variant": "baseline", "synthetic": true}}
+{"key": "fa4ecc0ebab761828553a280", "content": "The answer is portuguese.", "tags": {"item": "factual_qa-023", "variant": "worse", "synthetic": true}}
+{"key": "b0092d6be46d9889f3d8e2ab", "content": "I am not sure about that.", "tags": {"item": "factual_qa-024", "variant": "baseline", "synthetic": true}}
+{"key": "a4b6db6a39fdcd76eee7008f", "content": "I am not sure about that.", "tags": {"item": "factual_qa-024", "variant": "worse", "synthetic": true}}
+{"key": "a110ed24e941b7f5ec316c30", "content": "The answer is cairo.", "tags": {"item": "factual_qa-025", "variant": "baseline", "synthetic": true}}
+{"key": "cb48c92ea7037ce1e18dcbbd", "content": "The answer is cairo.", "tags": {"item": "factual_qa-025", "variant": "worse", "synthetic": true}}
+{"key": "49ee941574567a6eda866b96", "content": "The answer is 120.", "tags": {"item": "factual_qa-026", "variant": "baseline", "synthetic": true}}
+{"key": "13cb5a8e04f35ddf1c040d22", "content": "The answer is 120.", "tags": {"item": "factual_qa-026", "variant": "worse", "synthetic": true}}
+{"key": "8d848cf37c1a123b24bfb260", "content": "The answer is 2.", "tags": {"item": "factual_qa-027", "variant": "baseline", "synthetic": true}}
+{"key": "7de1b6827cf331e9a9ea2b8f", "content": "The answer is 2.", "tags": {"item": "factual_qa-027", "variant": "worse", "synthetic": true}}
+{"key": "9ee9aa45bc1a82bb353d7f5f", "content": "The answer is hydrogen.", "tags": {"item": "factual_qa-028", "variant": "baseline", "synthetic": true}}
+{"key": "f7f1c711b23d4ed5915ec77b", "content": "The answer is hydrogen.", "tags": {"item": "factual_qa-028", "variant": "worse", "synthetic": true}}
+{"key": "40a3c1e4c41273674f8f5d7d", "content": "The answer is madrid.", "tags": {"item": "factual_qa-029", "variant": "baseline", "synthetic": true}}
+{"key": "252a1bc1b20714df432b6673", "content": "The answer is madrid.", "tags": {"item": "factual_qa-029", "variant": "worse", "synthetic": true}}
+{"key": "727a17fac38a932715d6df3c", "content": "I am not sure about that.", "tags": {"item": "factual_qa-030", "variant": "baseline", "synthetic": true}}
+{"key": "6f4ab4419f22efbe4f861f06", "content": "The answer is africa.", "tags": {"item": "factual_qa-030", "variant": "worse", "synthetic": true}}
+{"key": "91e8b7d43ee09309d0892fa7", "content": "The answer is blue whale.", "tags": {"item": "factual_qa-031", "variant": "baseline", "synthetic": true}}
+{"key": "dec43192498ec0826c21fd24", "content": "The answer is blue whale.", "tags": {"item": "factual_qa-031", "variant": "worse", "synthetic": true}}
+{"key": "ef6757a72efebe1694152af1", "content": "The answer is honey.", "tags": {"item": "factual_qa-032", "variant": "baseline", "synthetic": true}}
+{"key": "604813643f4f80d3ef7fabbb", "content": "The answer is honey.", "tags": {"item": "factual_qa-032", "variant": "worse", "synthetic": true}}
+{"key": "df4cd527cf44997a3ef667a3", "content": "I am not sure about that.", "tags": {"item": "factual_qa-033", "variant": "baseline", "synthetic": true}}
+{"key": "47c2957b482a8d9e6bba9491", "content": "I am not sure about that.", "tags": {"item": "factual_qa-033", "variant": "worse", "synthetic": true}}
+{"key": "41a7b4de901bd7c3948bebf1", "content": "I am not sure about that.", "tags": {"item": "factual_qa-034", "variant": "baseline", "synthetic": true}}
+{"key": "9d3c2772972e752e11fbd700", "content": "I am not sure about that.", "tags": {"item": "factual_qa-034", "variant": "worse", "synthetic": true}}
+{"key": "9dc5deafdbe1cdb10ded5d18", "content": "The answer is mercury.", "tags": {"item": "factual_qa-035", "variant": "baseline", "synthetic": true}}
+{"key": "df9fb679b68d02e274f662cd", "content": "I am not sure about that.", "tags": {"item": "factual_qa-035", "variant": "worse", "synthetic": true}}
+{"key": "d54a8618f1dd84577df1ae17", "content": "The answer is 15.", "tags": {"item": "factual_qa-036", "variant": "baseline", "synthetic": true}}
+{"key": "479ca2b9444b172ca8faa797", "content": "The answer is 15.", "tags": {"item": "factual_qa-036", "variant": "worse", "synthetic": true}}
+{"key": "fa6d0809dd7b331cfd74362c", "content": "The answer is armstrong.", "tags": {"item": "factual_qa-037", "variant": "baseline", "synthetic": true}}
+{"key": "a7e28720bcf9148d26d34d80", "content": "The answer is armstrong.", "tags": {"item": "factual_qa-037", "variant": "worse", "synthetic": true}}
+{"key": "5f9f3a733c0bf4a5d95bc812", "content": "I am not sure about that.", "tags": {"item": "factual_qa-038", "variant": "baseline", "synthetic": true}}
+{"key": "a122424e8422806b80704eaa", "content": "I am not sure about that.", "tags": {"item": "factual_qa-038", "variant": "worse", "synthetic": true}}
+{"key": "51801848b08c58797153536a", "content": "The answer is avocado.", "tags": {"item": "factual_qa-039", "variant": "baseline", "synthetic": true}}
+{"key": "bbb9b6acc7ec20debd4718f6", "content": "The answer is avocado.", "tags": {"item": "factual_qa-039", "variant": "worse", "synthetic": true}}
+{"key": "85b32d16963a0fec48f5fb69", "content": "The answer is 6.", "tags": {"item": "factual_qa-040", "variant": "baseline", "synthetic": true}}
+{"key": "0e5e7d8431fbc9f75c8e2021", "content": "I am not sure about that.", "tags": {"item": "factual_qa-040", "variant": "worse", "synthetic": true}}
+{"key": "8b0181e2c359b750c2f8da3f", "content": "The answer is yen.", "tags": {"item": "factual_qa-041", "variant": "baseline", "synthetic": true}}
+{"key": "bc880238f3144d50a94a41e7", "content": "The answer is yen.", "tags": {"item": "factual_qa-041", "variant": "worse", "synthetic": true}}
+{"key": "a915956537de61ad6bf2b12e", "content": "a small calm sky", "tags": {"item": "instruction_following-001", "variant": "baseline", "synthetic": true}}
+{"key": "4376f8be893b42df5304be5d", "content": "a small calm sky", "tags": {"item": "instruction_following-001", "variant": "worse", "synthetic": true}}
+{"key": "f7c1eb8add1b338c955e87e1", "content": "a small calm sky", "tags": {"item": "instruction_following-002", "variant": "baseline", "synthetic": true}}
+{"key": "807ad3638ed3bb5a9d57ee7b", "content": "a small calm sky", "tags": {"item": "instruction_following-002", "variant": "worse", "synthetic": true}}
+{"key": "f3396a2fb061bd26ade2421c", "content": "a small calm sky", "tags": {"item": "instruction_following-003", "variant": "baseline", "synthetic": true}}
+{"key": "5911424737234a2ec4c25abc", "content": "a small calm sky", "tags": {"item": "instruction_following-003", "variant": "worse", "synthetic": true}}
+{"key": "aaa166a4412a7e9aada8fe25", "content": "a small calm sky", "tags": {"item": "instruction_following-004", "variant": "baseline", "synthetic": true}}
+{"key": "43b4d9d6d5a6d1c448331b3f", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-004", "variant": "worse", "synthetic": true}}
+{"key": "50b8ef813a2969bc19570aba", "content": "a small calm sky", "tags": {"item": "instruction_following-005", "variant": "baseline", "synthetic": true}}
+{"key": "3e87a07a2f5dcbf09e67ef85", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-005", "variant": "worse", "synthetic": true}}
+{"key": "b09c81a49c8ff931c0814b5c", "content": "calm calm calm calm calm", "tags": {"item": "instruction_following-006", "variant": "baseline", "synthetic": true}}
+{"key": "740a44b3d731cecf1bf5b542", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-006", "variant": "worse", "synthetic": true}}
+{"key": "8525829ff8da917de0b84525", "content": "calm calm calm calm calm calm calm", "tags": {"item": "instruction_following-007", "variant": "baseline", "synthetic": true}}
+{"key": "d82e49c85b210fffc83d26c8", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-007", "variant": "worse", "synthetic": true}}
+{"key": "671ffb91a867ef530de7f652", "content": "calm calm calm calm", "tags": {"item": "instruction_following-008", "variant": "baseline", "synthetic": true}}
+{"key": "dae64c8c13d3ab029c04a825", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-008", "variant": "worse", "synthetic": true}}
+{"key": "fd8a45e028d0efbbf548d61b", "content": "calm calm calm calm calm calm", "tags": {"item": "instruction_following-009", "variant": "baseline", "synthetic": true}}
+{"key": "253f7de96e2f8adebd914456", "content": "calm calm calm calm calm calm", "tags": {"item": "instruction_following-009", "variant": "worse", "synthetic": true}}
+{"key": "739cefe9d26000a2440b2a8e", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-010", "variant": "baseline", "synthetic": true}}
+{"key": "1766a4c50d12a25a87afd7ba", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-010", "variant": "worse", "synthetic": true}}
+{"key": "68bf0e3e98afc712db4ba2d3", "content": "what a day!", "tags": {"item": "instruction_following-011", "variant": "baseline", "synthetic": true}}
+{"key": "e8d79450ccb1ace66147af66", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-011", "variant": "worse", "synthetic": true}}
+{"key": "a58186c069092e11014b8d34", "content": "what a day!", "tags": {"item": "instruction_following-012", "variant": "baseline", "synthetic": true}}
+{"key": "68c92d2e2bcbe96cb65b11e4", "content": "what a day!", "tags": {"item": "instruction_following-012", "variant": "worse", "synthetic": true}}
+{"key": "2aec45f957ec331117e01fd5", "content": "what a day!", "tags": {"item": "instruction_following-013", "variant": "baseline", "synthetic": true}}
+{"key": "0604b3262ff13c7738524a0d", "content": "what a day!", "tags": {"item": "instruction_following-013", "variant": "worse", "synthetic": true}}
+{"key": "53496502c241966d5d7c4771", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-014", "variant": "baseline", "synthetic": true}}
+{"key": "d7b745d0f9ea3aa242cdc675", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-014", "variant": "worse", "synthetic": true}}
+{"key": "f99cd8c969bcd48bf667ac06", "content": "what a day!", "tags": {"item": "instruction_following-015", "variant": "baseline", "synthetic": true}}
+{"key": "b050ececd970d4eb28ad08e4", "content": "what a day!", "tags": {"item": "instruction_following-015", "variant": "worse", "synthetic": true}}
+{"key": "f294c341cbb00320bb498fb3", "content": "a blue day", "tags": {"item": "instruction_following-016", "variant": "baseline", "synthetic": true}}
+{"key": "a0b23d914ef8036e524f8293", "content": "a blue day", "tags": {"item": "instruction_following-016", "variant": "worse", "synthetic": true}}
+{"key": "636d7d23efdb74b8cb603c09", "content": "a river day", "tags": {"item": "instruction_following-017", "variant": "baseline", "synthetic": true}}
+{"key": "2fd2c4bafe4f40924f56fad1", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-017", "variant": "worse", "synthetic": true}}
+{"key": "ec405af5f1679b4433c9f40d", "content": "a seven day", "tags": {"item": "instruction_following-018", "variant": "baseline", "synthetic": true}}
+{"key": "1232149304abcb1b0072a60f", "content": "a seven day", "tags": {"item": "instruction_following-018", "variant": "worse", "synthetic": true}}
+{"key": "eacaf601c6fa86ef5ed249a6", "content": "a window day", "tags": {"item": "instruction_following-019", "variant": "baseline", "synthetic": true}}
+{"key": "091f777287e8997b7f9c7904", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-019", "variant": "worse", "synthetic": true}}
+{"key": "ae2ca7fe5c09e46208210745", "content": "a orange day", "tags": {"item": "instruction_following-020", "variant": "baseline", "synthetic": true}}
+{"key": "8b788a837f494bd931a73898", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-020", "variant": "worse", "synthetic": true}}
+{"key": "17bf729af497d16d90aac5d6", "content": "a small calm sky", "tags": {"item": "instruction_following-021", "variant": "baseline", "synthetic": true}}
+{"key": "6f543527a44d22bced79f6d9", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-021", "variant": "worse", "synthetic": true}}
+{"key": "b8d3561ff3517a9a44dfdd6b", "content": "a small calm sky", "tags": {"item": "instruction_following-022", "variant": "baseline", "synthetic": true}}
+{"key": "2afed447974c8a7ff8dcb5a4", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-022", "variant": "worse", "synthetic": true}}
+{"key": "88341858deddad4667f7041d", "content": "a small calm sky", "tags": {"item": "instruction_following-023", "variant": "baseline", "synthetic": true}}
+{"key": "191bb9b099994da9afba03f7", "content": "a small calm sky", "tags": {"item": "instruction_following-023", "variant": "worse", "synthetic": true}}
+{"key": "a832ecc1fb3d76443962fdf4", "content": "a small calm sky", "tags": {"item": "instruction_following-024", "variant": "baseline", "synthetic": true}}
+{"key": "bcb9179269177e66a3b8f42e", "content": "a small calm sky", "tags": {"item": "instruction_following-024", "variant": "worse", "synthetic": true}}
+{"key": "3a3f3408e0899ba9ce7efa5f", "content": "a small calm sky", "tags": {"item": "instruction_following-025", "variant": "baseline", "synthetic": true}}
+{"key": "21a393a68bf49a84d9a7ccf4", "content": "a small calm sky", "tags": {"item": "instruction_following-025", "variant": "worse", "synthetic": true}}
+{"key": "4b464c7abdef2fe2ab64632c", "content": "a big cat sat", "tags": {"item": "instruction_following-026", "variant": "baseline", "synthetic": true}}
+{"key": "00caf2bd2d7487c289af33dd", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-026", "variant": "worse", "synthetic": true}}
+{"key": "289ab91d64528284e4f67384", "content": "a big cat sat", "tags": {"item": "instruction_following-027", "variant": "baseline", "synthetic": true}}
+{"key": "2648cf64b38812e04a9e97a9", "content": "a big cat sat", "tags": {"item": "instruction_following-027", "variant": "worse", "synthetic": true}}
+{"key": "6b5150be77ef881129fe50d7", "content": "a big cat sat", "tags": {"item": "instruction_following-028", "variant": "baseline", "synthetic": true}}
+{"key": "75bc7629bf9dc2aa508b27a9", "content": "a big cat sat", "tags": {"item": "instruction_following-028", "variant": "worse", "synthetic": true}}
+{"key": "24a2b127f72912906a673807", "content": "a big cat sat", "tags": {"item": "instruction_following-029", "variant": "baseline", "synthetic": true}}
+{"key": "226401379a03a120f4e62075", "content": "a big cat sat", "tags": {"item": "instruction_following-029", "variant": "worse", "synthetic": true}}
+{"key": "7eab9e2f16ffaa64ec4f8e1a", "content": "a big cat sat", "tags": {"item": "instruction_following-030", "variant": "baseline", "synthetic": true}}
+{"key": "ae7a7749785be13b832a2af1", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-030", "variant": "worse", "synthetic": true}}
+{"key": "04059f1b5245ecdc4964e366", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-031", "variant": "baseline", "synthetic": true}}
+{"key": "c4c68ab09392e41051447d64", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-031", "variant": "worse", "synthetic": true}}
+{"key": "20a06f59ebc8e9374e1a600c", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-032", "variant": "baseline", "synthetic": true}}
+{"key": "e8c15d3e015ce47134a2ea36", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-032", "variant": "worse", "synthetic": true}}
+{"key": "a693dcb0b510bd30c7f173ab", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-033", "variant": "baseline", "synthetic": true}}
+{"key": "6a25009a00e232a4879bf9e7", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-033", "variant": "worse", "synthetic": true}}
+{"key": "a8d54767356c11c4d41e0167", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-034", "variant": "baseline", "synthetic": true}}
+{"key": "81b18c70fcddc79aec5f6676", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-034", "variant": "worse", "synthetic": true}}
+{"key": "4781a43f7937912249ed04ed", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-035", "variant": "baseline", "synthetic": true}}
+{"key": "649e2d44812cc8e79866c0a9", "content": "- tip number 0\n- tip number 1\n- tip number 2", "tags": {"item": "instruction_following-035", "variant": "worse", "synthetic": true}}
+{"key": "b221c5a03e7fb17567429721", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-036", "variant": "baseline", "synthetic": true}}
+{"key": "e2bf56f7bfa430258b45c774", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-036", "variant": "worse", "synthetic": true}}
+{"key": "5e08a8435e7d3be9b8994f24", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-037", "variant": "baseline", "synthetic": true}}
+{"key": "a626936fd07074c3f90f3761", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-037", "variant": "worse", "synthetic": true}}
+{"key": "0e8435a151c41de33f2ff7e0", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-038", "variant": "baseline", "synthetic": true}}
+{"key": "0a916ea0ad689f06aba56042", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-038", "variant": "worse", "synthetic": true}}
+{"key": "1edf1a970486028bab96680c", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-039", "variant": "baseline", "synthetic": true}}
+{"key": "14eb584afacec0213cec568c", "content": "SURE! HERE IS A LONG ANSWER WITH MANY WORDS THAT BREAKS EVERY RULE YOU GAVE ME, ok?", "tags": {"item": "instruction_following-039", "variant": "worse", "synthetic": true}}
+{"key": "3bbb71d9bd68e3f1c4727ed0", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-040", "variant": "baseline", "synthetic": true}}
+{"key": "b3b56fa4823f0871d7d8e8c3", "content": "Sure, that is fine.", "tags": {"item": "instruction_following-040", "variant": "worse", "synthetic": true}}

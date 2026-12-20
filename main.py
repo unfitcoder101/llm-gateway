@@ -55,7 +55,10 @@ def build_providers(s: Settings) -> list:
     real = build_real_providers(s)
     out = []
     for name in s.provider_order:
-        if name.startswith("mock"):
+        if name == "mock-replay":
+            from providers.replay import MockReplayProvider, load_cassette
+            out.append(MockReplayProvider(name, load_cassette(s.replay_cassette)))
+        elif name.startswith("mock"):
             out.append(MockProvider(name, latency_s=s.mock_latency_s))
         elif name in real:
             out.append(real[name])
@@ -103,7 +106,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         CORSMiddleware, allow_origins=s.allowed_origins, allow_methods=["GET", "POST"],
         allow_headers=["content-type", "authorization", "x-tenant", "x-feature",
                        "x-request-id", "x-run-id", "x-step"],
-        expose_headers=["x-served-by", "x-request-id", "retry-after"])
+        expose_headers=["x-served-by", "x-request-id", "retry-after", "x-cost-estimate-usd"])
 
     async def too_many(request, bucket: str):
         """Per-IP rate limit. Returns a 429 response, or None if under the limit."""
@@ -227,7 +230,8 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
                              call_timeout_s=s.call_timeout_s)
         resp = _respond(result, rid)
         latency_ms = round((time.perf_counter() - start) * 1000, 1)
-        await _trace(request, body, result, resp, rid, run_id, step, latency_ms)
+        cost = await _trace(request, body, result, resp, rid, run_id, step, latency_ms)
+        resp.headers["x-cost-estimate-usd"] = f"{cost:.8f}"
 
         app.state.recent.appendleft({
             "ts": clock(),
@@ -267,8 +271,10 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
                 "response_snippet": redact(" ".join((out or "").split()))[:80] or None,
             }
             await traces.record(rec, [a.__dict__ for a in result.attempts])
+            return rec["cost_usd"]
         except Exception:
             log.exception("trace write failed request_id=%s", rid)
+            return 0.0
 
     def principal(request):
         return authenticate(request.headers, s)

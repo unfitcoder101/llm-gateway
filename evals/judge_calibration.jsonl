@@ -1,0 +1,14 @@
+{"question": "What is the capital of France?", "answer": "The capital of France is Paris.", "label": true}
+{"question": "What is the capital of France?", "answer": "The capital of France is Lyon.", "label": false}
+{"question": "What is 15 multiplied by 4?", "answer": "15 times 4 is 60.", "label": true}
+{"question": "What is 15 multiplied by 4?", "answer": "It is 54.", "label": false}
+{"question": "Who wrote Romeo and Juliet?", "answer": "William Shakespeare wrote it.", "label": true}
+{"question": "Who wrote Romeo and Juliet?", "answer": "Charles Dickens.", "label": false}
+{"question": "What is the chemical symbol for gold?", "answer": "Au", "label": true}
+{"question": "What is the chemical symbol for gold?", "answer": "Gd, from the Latin 'gold'.", "label": false}
+{"question": "Which planet is the Red Planet?", "answer": "Mars, because of iron oxide on its surface.", "label": true}
+{"question": "Which planet is the Red Planet?", "answer": "I am not able to say.", "label": false}
+{"question": "How many continents are there?", "answer": "There are seven.", "label": true}
+{"question": "How many continents are there?", "answer": "There are twelve continents on Earth.", "label": false}
+{"question": "What is the largest ocean?", "answer": "The Pacific Ocean.", "label": true}
+{"question": "What is the largest ocean?", "answer": "The Atlantic Ocean is the largest.", "label": false}
