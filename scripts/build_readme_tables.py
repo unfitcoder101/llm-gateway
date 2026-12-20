@@ -3,14 +3,16 @@
     python scripts/build_readme_tables.py          # rewrite README.md
     python scripts/build_readme_tables.py --check  # exit 1 if README.md is out of date (used by tests)
 
-Tables live between <!-- bench-table:start --> and <!-- bench-table:end --> markers.
+Tables live between <!-- bench-table:start/end --> and <!-- load-table:start/end --> markers.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-START, END = "<!-- bench-table:start -->", "<!-- bench-table:end -->"
+MARKERS = {"bench": ("<!-- bench-table:start -->", "<!-- bench-table:end -->"),
+           "load": ("<!-- load-table:start -->", "<!-- load-table:end -->")}
 
 
 def bench_table() -> str:
@@ -27,9 +29,30 @@ def bench_table() -> str:
     return "\n".join(rows)
 
 
+def load_table() -> str:
+    """Numbers copied by regex from the saved load-test text, never typed."""
+    text = (ROOT / "docs/results/load-test-mock.txt").read_text()
+    git = re.search(r"^# git (\S+)", text, re.M).group(1)
+    reqs = re.findall(r"requests\s+(\d+)\s+errors\s+(\d+).*?p50 ([\d.]+) ms\s+p95 ([\d.]+) ms", text)
+    fo = re.search(r"status (\d+)\s+served by (\S+)\s+failovers (\d+)\s+latency ([\d.]+) ms", text)
+    assert len(reqs) == 2 and fo, "load-test-mock.txt has an unexpected format"
+    (n1, e1, a50, a95), (n3, e3, b50, b95) = reqs
+    rows = ["| phase (mock providers, 1 process) | requests | errors | p50 | p95 |", "|---|---|---|---|---|",
+            f"| healthy | {n1} | {e1} | {a50} ms | {a95} ms |",
+            f"| mock-a failing, breaker open | {n3} | {e3} | {b50} ms | {b95} ms |", "",
+            f"One request timed alone while mock-a had just started failing: HTTP {fo.group(1)}, served by {fo.group(2)}, "
+            f"{fo.group(3)} failover, {fo.group(4)} ms (includes retry backoff; a single sample that varies run to run).", "",
+            f"*git `{git}`, simulated, mock providers, local machine. Generated from `docs/results/load-test-mock.txt`. "
+            "Mock latency is a configured delay, so these say nothing about real providers.*"]
+    return "\n".join(rows)
+
+
 def render(readme: str) -> str:
-    a, b = readme.index(START) + len(START), readme.index(END)
-    return readme[:a] + "\n" + bench_table() + "\n" + readme[b:]
+    for key, fn in (("bench", bench_table), ("load", load_table)):
+        start, end = MARKERS[key]
+        a, b = readme.index(start) + len(start), readme.index(end)
+        readme = readme[:a] + "\n" + fn() + "\n" + readme[b:]
+    return readme
 
 
 def main() -> int:
