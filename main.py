@@ -37,6 +37,7 @@ from core.safety import (
 from core.sanitize import strip_reasoning
 from core.state import FallbackStore, make_redis_client
 from core.trace import TraceStore
+from forensics.analyze import analyze_run
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers
 
@@ -309,6 +310,16 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         if rec is None:
             return error(404, "no such run", "not_found")
         return rec
+
+    @app.get("/runs/{run_id}/diagnosis")
+    async def run_diagnosis(run_id: str, request: Request):
+        who = principal(request)
+        if who is None:
+            return deny()
+        rec = await asyncio.to_thread(traces.get_run, run_id, who.tenant)
+        if rec is None:
+            return error(404, "no such run", "not_found")
+        return analyze_run(rec).to_dict()
 
     @app.post("/runs/{run_id}/events")
     async def add_event(run_id: str, request: Request):
