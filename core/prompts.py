@@ -53,7 +53,7 @@ class Rollout:
 
 
 class PromptRegistry:
-    def __init__(self, min_samples: int = 30, alpha: float = 0.05):
+    def __init__(self, min_samples: int = 30, alpha: float = 0.001):
         self.versions: dict[str, dict[str, str]] = {}
         self.rollouts: dict[str, Rollout] = {}
         self.min_samples, self.alpha = min_samples, alpha

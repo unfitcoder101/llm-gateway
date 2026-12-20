@@ -84,7 +84,7 @@ class Settings:
     # --- guardrails + prompt rollouts ---
     guardrail_mode: str = "flag"          # off | flag | block
     prompt_min_samples: int = 30          # per variant, before a rollback decision
-    prompt_alpha: float = 0.05            # one-sided significance level for rollback
+    prompt_alpha: float = 0.001           # one-sided level for rollback (strict on purpose: the test runs after every request, see docs/EXPERIMENTS.md)
     demo_prompts: bool = True             # register the mock-only "demo-json" prompt (good v1, bad v2)
 
     # --- tracing ---
