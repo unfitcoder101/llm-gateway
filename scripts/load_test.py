@@ -165,7 +165,7 @@ async def main():
             raise SystemExit(f"gateway not reachable at {args.url}") from None
     print(report["text"])
     if args.save:
-        from evals.run import git_sha          # same "<sha>[+dirty]" convention as the other saved results
+        from evals.run import git_sha  # same "<sha>[+dirty]" convention as the other saved results
         out = Path(__file__).resolve().parent.parent / "docs" / "results" / "load-test-mock.txt"
         out.parent.mkdir(parents=True, exist_ok=True)
         head = (f"# Load test, simulated, mock providers, local machine (one uvicorn process, Python {sys.version.split()[0]}).\n"
