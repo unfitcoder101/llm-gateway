@@ -27,10 +27,19 @@ Then drop `--limit` for the full 161 items.
 Start a second gateway on port 8001 whose `PROVIDER_ORDER` starts with a different provider
 than the one under test, and pass it as the judge (see `docs/EVALS.md`).
 
-## 4. Record a real cassette (so CI can replay it)
+## 4. Real routing, cascade and cache (optional, small)
+```bash
+export PROVIDER_ORDER=groq,gemini ROUTING_MODE=complexity CACHE_ENABLED=true
+```
+Look at `x-routing-reason`, `x-cost-estimate-usd` and `x-cache` on each reply. Prices in `core/catalog.py` are placeholders: verify them against the providers' pricing pages before quoting any cost. To measure real routing quality, replace the synthetic tier cassettes in `evals/route_eval.py` with runs against your two models.
+
+## 5. Real embedder for the semantic cache sweep
+`ApiEmbedder` (`core/embed.py`) targets an OpenAI-compatible `/embeddings` endpoint and has never been called here. Wire it into `evals/semantic_eval.py` with your own `EMBED_MODEL` and key, re-run the sweep, and pick the threshold from *your* numbers.
+
+## 6. Record a real cassette (so CI can replay it)
 `--record` is not implemented; copy the replies from the saved JSON `results[].response`
 into a cassette with `providers.replay.request_key(messages)` as the key. Review for sensitive text first.
 
 ## Before quoting any number
 Check `label_status` (all drafts until you review them), confirm the date and git SHA in the report,
-and verify prices in `core/cost.py` against the provider's pricing page.
+and verify prices in `core/catalog.py` against the provider's pricing page.

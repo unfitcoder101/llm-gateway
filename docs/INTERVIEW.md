@@ -2,43 +2,47 @@
 
 ## 60 seconds
 
-I built a small gateway that sits between an app and LLM providers. The app sends one
-OpenAI-style request; the gateway tries Groq, then Gemini, then mock providers, and tells you who
-answered in an `x-served-by` header. If a provider keeps failing, a circuit breaker stops sending it
-traffic for 30 seconds, then lets a few test calls through to see if it has recovered. The state is
-kept in Redis so several copies of the gateway agree, and if Redis dies the gateway keeps working
-from memory. There's a public demo where anyone can break the *mock* providers on purpose and watch
-traffic move — but nobody can reach the paid providers without a secret key.
+I built an observability and reliability layer for LLM agents. Calls go through a gateway that fails
+over between providers with a circuit breaker, retries within a budget, hedging and load shedding.
+Every call is traced as part of a multi-step *run*, so when an agent fails I can point at the first
+step that went wrong, separating what I *observed* from what I only *infer*, with evidence and a
+confidence. A failed run exports to a regression candidate that a human labels before it joins the
+eval set. On top of that there is a cost-aware router, a cache, prompt canaries with automatic
+rollback, and guardrails. Everything I measured is simulated with mock providers, and the repo says so
+everywhere; where an idea did not work (a hashing-based semantic cache, peeking at a canary after
+every request) the experiment results say that too.
 
 ## 3 minutes
 
-**Problem.** LLM APIs fail in different ways: timeouts, 5xx errors, rate limits (429), and bad
-credentials (401/403). An app calling one provider directly goes down with it.
+**Problem.** An agent is 5-30 dependent model calls. One outage, a 429 storm, a stream that dies
+halfway, or a prompt change that quietly breaks JSON can sink the run, and ordinary logs show unrelated requests.
 
-**Request path.** Every request needs three headers (tenant, feature, request id) so it can be traced.
-Then: per-IP rate limit, size limits, a daily cap, and a check for the gateway key that decides
-whether real providers are allowed. The failover loop tries providers in order.
+**Keeping calls alive.** Ordered providers, a breaker per provider (ratio over a count window,
+half-open probes), retries with backoff, a retry budget so retries cannot multiply load, hedged backup
+calls for slow providers, and a per-provider concurrency limit that sheds load. State is in Redis with
+atomic Lua scripts and an in-memory twin so the service keeps answering if Redis dies; I documented
+what is lost in that mode and verified it with two real processes sharing a Redis.
 
-**Error handling is per error type.** Timeouts and 5xx get one retry with exponential backoff plus
-random jitter, then we move on. A 429 means "slow down", so we skip that provider until its
-`Retry-After` time. A 401/403 means *our key is wrong*, so we stop and return a clear error instead of
-quietly using another provider — otherwise nobody would notice the broken key.
+**Streaming.** Failover only before the first chunk. After that the gateway cannot take the bytes back,
+so it ends the stream with an explicit interruption event rather than restarting and duplicating text.
+Client disconnects cancel the upstream call.
 
-**Circuit breaker.** Each provider keeps its last 10 results. Once there are at least 5 and half or
-more are failures, the breaker opens and the provider is skipped for 30 s. Then it goes half-open:
-up to 3 probe calls; the first success closes it, a failure re-opens it. The breaker code has no I/O —
-it takes the time as an argument — so it's easy to test and to store in Redis.
+**Seeing the run.** Requests carry `x-run-id` and `x-step`. Traces redact prompts (hash plus a short
+snippet). The forensics module finds the first observed failure, then lists inferred causes marked as
+hypotheses. I also built a sandboxed demo agent and a 24-task bench: with protections on, a provider
+outage goes from 0% to 99% pass in the simulation. The same table shows a case the gateway cannot fix:
+a provider that returns HTTP 200 with junk.
 
-**State.** Breakers, cooldowns, chaos switches and rate-limit counters live in Redis with a 0.25 s
-timeout. If Redis fails we log loudly, switch to memory, count it in `redis_fallback_total`, ping Redis
-in the background and switch back when it answers.
+**Evidence over claims.** Deterministic scorers are separate from an LLM judge; reports use bootstrap
+intervals and paired tests; mutation testing took the core from 79% to 94% killed mutants. Fault
+experiments state the hypothesis first. One was wrong (a 429 is handled by the cooldown, not the
+breaker) and one exposed a flaw in my design (peeking inflated false canary rollbacks to about a
+quarter, so I tightened the default).
 
-**Observability.** Prometheus metrics: latency histogram, requests by status (for error rate),
-failovers, breaker state, Redis fallback. `/status` feeds a control-room UI.
+**Safety.** Public callers reach mocks only; keys stay in server env; trace endpoints are tenant-isolated.
 
-**Safety.** Keys only in server env vars. Public traffic and public chaos are mock-only.
-
-**Honest limits.** One shared key, no streaming, fixed-window rate limit, best-effort shared state.
+**Honest limits.** Labels are drafts, routing evidence is synthetic, nothing ran against real
+providers, Docker/nginx/Grafana configs are syntax-checked only.
 
 ## 10 likely questions
 
@@ -98,3 +102,19 @@ simulated (mock providers, local machine), and I'd only quote what that script a
 wait so many clients don't retry at the same instant. **Circuit breaker** — stops calling something that
 keeps failing, then tests it carefully before trusting it again. **Split brain** — two copies of a system
 holding different versions of the truth.
+
+## More questions for the platform half
+
+**11. How do you tell an observed failure from a root cause?** The trace shows what happened at step N (a 503, invalid JSON, a tool error): that is a fact with evidence. The cause ("provider outage", "prompt change") is a hypothesis built from patterns; we store it as `inferred`, never `confirmed`, with a confidence and the evidence it rests on.
+
+**12. Why not fail over mid-stream?** The client already received bytes. Replaying from another provider would duplicate or contradict them. The honest options are to send an explicit error event or buffer the whole response (losing streaming). We chose the explicit event and let callers retry.
+
+**13. Why is a semantic cache dangerous?** A wrong hit returns a confident wrong answer with no error. On our 60 pairs no threshold made a char-hash embedder safe, and a real embedder still reused ~13% of near-misses at 0.9. It is off by default.
+
+**14. What is the peeking problem in your canary?** Testing after every request gives many chances to see a spurious difference. At alpha 0.05, 53 of 200 identical variants rolled back. A stricter boundary (0.001) cut that to 1. A proper sequential test would be better.
+
+**15. What does a guardrail regex not do?** It misses paraphrases, typos, other languages and encodings (21 of 32 attacks in our set were detected; the misses are listed). Real defence is least privilege for tools; detection is a seatbelt.
+
+**16. What changes with two replicas?** Breaker, rate limit, budgets are shared through Redis; cache, retry budgets and rollout stats are per replica. If Redis dies limits multiply by the replica count.
+
+**17. How would you rebuild the breaker from memory?** See `docs/LEARNING-ROADMAP.md`, step 1: a pure function `(window, now) -> state`, then the half-open probe counter, then tests with a fake clock.

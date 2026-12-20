@@ -13,11 +13,29 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 | 3 Agent + bench + run UI | DONE: agent/, bench/ (24 tasks, 6 scenarios x ON/OFF), run-forensics, /demo/agent-run + frontend Runs tab (built + vitest only, NOT visually checked in a browser) |
 | 4 Cache + routing | DONE: core/cache.py, embed.py (trigram, API, local ST), catalog.py, router.py (modes + cascade), ml/ (PyTorch in .venv-ml, JSON weights, pure-Python inference), results in docs/results/{semantic-sweep-*,routing-synthetic}. NOT done: API embedder never exercised (needs a key); cache/router metrics not on the frontend; ML router not wired into the bench |
 | 5 Prompts/canary/guardrails | DONE: core/prompts.py, core/guardrails.py, GET/POST /rollouts (admin), POST /demo/canary, /public/canary, x-guardrail + x-prompt-version headers, evals/guardrail_eval.py (58 prompts). NOT done: output guard does not apply to streams; a guardrail finding does not trigger failover/retry (so bench bad_json is still unhealed); rollout stats are per-replica memory; frontend has no canary panel yet (Phase 6 Platform panel) |
-| 6 Experiments/SLO/dashboard | not started |
-| 7 Multi-replica | not started |
+| 6 Experiments/SLO/dashboard | DONE: experiments/run.py (8 experiments, 7 matched, `429_storm` did NOT match and is kept), docs/EXPERIMENTS.md, docs/SLO.md + ops/slo-rules.yml (promtool NOT run), frontend Platform tab fed by frontend/public/platform-summary.json (scripts/build_platform_summary.py). Frontend never viewed in a browser (the Chrome tool timed out) |
+| 7 Multi-replica | DONE: experiments/multi_replica.py (2 uvicorn + 1 redis-server, 5/5 checks), tests/test_multi_replica.py, docs/MULTI-REPLICA.md, ops/nginx.conf, Grafana provisioning, compose profiles `replicas` and `grafana` (syntax-checked by tests only; Docker/nginx/Grafana never run) |
 
 ## Phase 1 known gaps
 - `evals/run.py --stream` needs the SSE endpoint from Phase 2 (untested until then).
 - `docs/RUN-REAL.md` mentions cassette recording by hand; a `--record` flag is not implemented.
 - Golden labels are all `draft` (assistant-written, no human review).
-- Frontend does not show runs yet (Phase 3).
+- (Resolved in Phase 3: the frontend now has an agent-runs tab.)
+
+## Remaining work (precise)
+1. Human-review golden labels (`evals/datasets/*.jsonl`, all `draft`) and `evals/candidates.jsonl` (81 `needs_human_label`).
+2. View the UI in a browser: `uvicorn main:create_app --factory --port 8000` + `cd frontend && npm run dev`; check the "agent runs" and "platform" tabs.
+3. Run `promtool check rules ops/slo-rules.yml`, `nginx -t` and `docker compose --profile replicas --profile grafana config` (commands in docs/SLO.md, docs/MULTI-REPLICA.md). Needs Docker; ask the owner first.
+4. Real-provider runs: docs/RUN-REAL.md (never run here). Exercise `ApiEmbedder`.
+5. Wire output-guardrail/JSON-validation failures into failover so `bench` scenario `bad_json` can improve; apply guardrails to streams.
+6. Shared (Redis) cache and rollout stats; sequential canary test.
+7. CI: the header comment in .github/workflows/ci.yml still mentions old wording; add `ml` tests only run locally (`.venv-ml`, torch parity test skips without torch).
+
+## Known failures / caveats
+- Experiment `429_storm` verdict "did NOT match" (hypothesis wrong; see docs/EXPERIMENTS.md).
+- Bench `bad_json`: 0% with and without protections.
+- bench-mock-r3 meta git_sha is `fb39dfc+dirty` (run before commit).
+- Cascade escalated 0 times in the routing eval (wrong answers were fluent).
+
+## Verification commands (last run, all green)
+`ruff check .`; `mypy core providers evals forensics agent bench main.py config.py ml`; `pytest -q --cov --cov-fail-under=90` (330 passed, 1 skipped, core+ coverage 93.8%); `python scripts/secret_scan.py` (0); `pip-audit -r requirements.txt` (none); `cd frontend && npm test && npm run build && npm audit --omit=dev` (23 tests, 0 vulns).

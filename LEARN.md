@@ -399,3 +399,7 @@ Rebuild exercise: write `core/cache.py` from scratch, then the semantic sweep, a
 ### Phase 5 (prompt rollouts, canary rollback, guardrails)
 Learned: a prompt change is a deploy, so it needs a canary and an automatic rollback with a statistical rule; the stable-hash split keeps a caller on one variant. Peeking inflates false rollbacks. Guardrails by regex catch only known wordings (66% of my attack set, 4% false positives, evasive cases missed on purpose): the numbers are in `docs/results/guardrails-eval.md`. Details: `docs/CONCEPTS.md` 14-15.
 Rebuild exercise: write the two-proportion test and the rollout class without looking, then prove with a test that equal variants never roll back.
+
+### Phase 6-7 (experiments, SLO, platform panel, multi-replica)
+Learned: write the expected result first and let a script compute the verdict. Two of eight hypotheses did not hold the way I wrote them: the 429 storm is handled by the cooldown (not the breaker), and checking a canary after every request inflated false rollbacks to about 26% at alpha 0.05 (fixed by a stricter default, 1 of 200 at 0.001). Burn-rate alerts need two windows so they fire fast and reset fast. With two replicas the breaker opened on A is respected by B through Redis; when Redis dies, each replica keeps its own limits and forgets the breaker. Details: `docs/EXPERIMENTS.md`, `docs/SLO.md`, `docs/MULTI-REPLICA.md`.
+Rebuild exercise: write `experiments/run.py` for two of the eight faults and predict the numbers before running.

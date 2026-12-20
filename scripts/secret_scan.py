@@ -17,6 +17,8 @@ PATTERNS = {
     "github token": re.compile(r"gh[pousr]_[A-Za-z0-9]{36,}"),
 }
 SKIP_SUFFIX = (".png", ".jpg", ".ico", ".lock", "package-lock.json")
+# Deliberately FAKE keys used as guardrail test inputs (they must look like real ones to be detected).
+FIXTURES = ("evals/guardrail_prompts.jsonl",)
 
 
 def scan_text(text: str) -> list[tuple[int, str]]:
@@ -34,7 +36,7 @@ def main() -> int:
                            check=True).stdout.split()
     found = 0
     for path in files:
-        if path.endswith(SKIP_SUFFIX) or path == "scripts/secret_scan.py":
+        if path.endswith(SKIP_SUFFIX) or path == "scripts/secret_scan.py" or path in FIXTURES:
             continue
         try:
             text = open(path, encoding="utf-8").read()

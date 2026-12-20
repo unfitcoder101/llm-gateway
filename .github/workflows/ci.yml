@@ -1,7 +1,6 @@
 # CI: backend tests, frontend tests + build, compose file check, gateway image build.
 # Needs no secrets. Tests never read .env and never call real providers.
-# The two real-Redis integration tests skip themselves because redis-server
-# is not installed on the runner.
+# The backend job installs redis-server, so the real-Redis and two-replica tests run.
 name: ci
 
 on:

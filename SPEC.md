@@ -88,3 +88,8 @@ Still to do by hand (owner):
 
 Cut (in SPEC order): kind/Kubernetes; Grafana (compose has gateway, Redis and Prometheus only);
 load-test history/charts. Also not built: streaming, per-tenant quotas, per-user auth (see README).
+
+
+---
+## Platform build (branch `platform`, Phases 0-7): status
+See STATE.md for the precise list. Done: quality baseline, evals + tracing + forensics, reliability + streaming, demo agent + bench + runs UI, cache + routing + offline-trained router, prompt canary + guardrails, experiments + SLO + platform panel, multi-replica check. All measured results are simulated and saved in docs/results/. Unverified: Docker, nginx, Grafana, promtool, real providers, browser rendering.
