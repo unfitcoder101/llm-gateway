@@ -18,6 +18,7 @@ Requests are sent with public headers (no key), so the gateway only routes them 
 import argparse
 import asyncio
 import math
+import subprocess
 import sys
 import time
 import uuid
@@ -151,6 +152,29 @@ def render(report, n, concurrency):
     return "\n".join(lines)
 
 
+def _git_sha() -> str:
+    """'<short sha>[+dirty]' like the other saved results (no import of the repo packages: this script runs from scripts/)."""
+    root = Path(__file__).resolve().parent.parent
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+        return sha + ("+dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def write_report(text: str, args, out: Path | None = None) -> Path:
+    out = out or Path(__file__).resolve().parent.parent / "docs" / "results" / "load-test-mock.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    head = (f"# Load test, simulated, mock providers, local machine (one uvicorn process, Python {sys.version.split()[0]}).\n"
+            f"# git {_git_sha()}  {datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}\n"
+            f"# command: python scripts/load_test.py -n {args.n} -c {args.concurrency} --url {args.url} --save\n"
+            "# Latency here is mostly the mock's configured delay (MOCK_LATENCY_S) plus local HTTP overhead: it says\n"
+            "# nothing about real providers.\n\n")
+    out.write_text(head + text + "\n")
+    return out
+
+
 async def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--url", default="http://localhost:8000")
@@ -165,15 +189,7 @@ async def main():
             raise SystemExit(f"gateway not reachable at {args.url}") from None
     print(report["text"])
     if args.save:
-        from evals.run import git_sha  # same "<sha>[+dirty]" convention as the other saved results
-        out = Path(__file__).resolve().parent.parent / "docs" / "results" / "load-test-mock.txt"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        head = (f"# Load test, simulated, mock providers, local machine (one uvicorn process, Python {sys.version.split()[0]}).\n"
-                f"# git {git_sha()}  {datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}\n"
-                f"# command: python scripts/load_test.py -n {args.n} -c {args.concurrency} --url {args.url} --save\n"
-                "# Latency here is mostly the mock's configured delay (MOCK_LATENCY_S) plus local HTTP overhead: it says\n"
-                "# nothing about real providers.\n\n")
-        out.write_text(head + report["text"] + "\n")
+        out = write_report(report["text"], args)
         print(f"\nsaved to {out}")
 
 

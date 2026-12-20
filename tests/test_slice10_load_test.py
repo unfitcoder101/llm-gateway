@@ -63,3 +63,22 @@ async def test_refuses_without_two_mocks(settings):
     with pytest.raises(SystemExit) as e:
         await run(c, n=5, concurrency=1)
     assert "mock-a and mock-b" in str(e.value)
+
+
+def test_save_works_when_run_as_a_script_from_another_directory(tmp_path):
+    """--save once crashed with ModuleNotFoundError because scripts/ (not the repo root) is on sys.path."""
+    import argparse
+    import importlib.util
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    spec = importlib.util.spec_from_file_location("lt_script", root / "scripts" / "load_test.py")
+    lt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lt)
+    out = lt.write_report("phase 1 - x", argparse.Namespace(n=5, concurrency=2, url="http://x"), tmp_path / "r.txt")
+    text = out.read_text()
+    assert "simulated, mock providers, local machine" in text and "# git " in text and "-n 5 -c 2" in text and text.rstrip().endswith("phase 1 - x")
+    # and the script itself starts from a foreign cwd without import errors
+    r = subprocess.run([sys.executable, str(root / "scripts" / "load_test.py"), "--help"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 0
