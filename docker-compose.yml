@@ -35,6 +35,7 @@ services:
     volumes:
       - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./ops/prometheus-rules.yml:/etc/prometheus/rules.yml:ro
+      - ./ops/slo-rules.yml:/etc/prometheus/slo-rules.yml:ro
     depends_on: [gateway]
     restart: unless-stopped
     deploy:

@@ -1,0 +1,190 @@
+{
+ "label": "simulated, mock providers, local machine",
+ "git_sha": "38129b5",
+ "results": {
+  "redis_killed": {
+   "title": "Redis killed mid-traffic",
+   "hypothesis": "With Redis gone, the gateway keeps answering by falling back to in-memory state.",
+   "fault": "redis-server process terminated between two bursts of 30 requests.",
+   "expected": "All 60 requests succeed; state_backend flips to memory; the dead phase may show one slow request (Redis timeout 0.1 s).",
+   "measured": {
+    "phases": {
+     "redis_up": {
+      "requests": 30,
+      "ok": 30,
+      "p50_ms": 1.3,
+      "max_ms": 4.2
+     },
+     "redis_dead": {
+      "requests": 30,
+      "ok": 30,
+      "p50_ms": 0.3,
+      "max_ms": 0.5
+     }
+    },
+    "state_backend_after": "memory",
+    "all_ok": true
+   },
+   "verdict": "matched",
+   "note": "Rate-limit counters, breaker state and idempotency records fall back to per-process memory (see docs/RELIABILITY-GUARANTEES.md for what is lost). With one replica nothing visible changes; with several, limits become per replica.",
+   "seconds": 0.1
+  },
+  "hedging": {
+   "title": "Slow provider with and without hedging",
+   "hypothesis": "A backup call after 50 ms cuts tail latency when 1 in 3 calls to the primary takes 400 ms.",
+   "fault": "Primary adds 400 ms to every third call; hedge budget generous.",
+   "expected": "p95 drops from ~400 ms to ~60 ms with hedging; upstream calls rise (the cost).",
+   "measured": {
+    "no_hedging": {
+     "p50_ms": 2.4,
+     "p95_ms": 405.0,
+     "max_ms": 405.1,
+     "upstream_calls": 40,
+     "requests": 40
+    },
+    "hedging_50ms": {
+     "p50_ms": 2.0,
+     "p95_ms": 54.3,
+     "max_ms": 54.5,
+     "upstream_calls": 53,
+     "requests": 40
+    }
+   },
+   "verdict": "matched",
+   "note": "Hedging is paid for with extra upstream calls (see upstream_calls); the hedge budget limits it.",
+   "seconds": 6.1
+  },
+  "429_storm": {
+   "title": "429 storm from one provider",
+   "hypothesis": "After a few 429s the breaker stops sending traffic to the limited provider while users still get answers.",
+   "fault": "Primary returns 429 on every call.",
+   "expected": "All requests succeed via the backup either way; with the breaker the limited provider receives far fewer calls.",
+   "measured": {
+    "breaker_disabled": {
+     "requests": 60,
+     "ok": 60,
+     "calls_to_rate_limited_provider": 1,
+     "calls_to_healthy_provider": 60
+    },
+    "breaker_enabled": {
+     "requests": 60,
+     "ok": 60,
+     "calls_to_rate_limited_provider": 1,
+     "calls_to_healthy_provider": 60
+    }
+   },
+   "verdict": "did NOT match",
+   "note": "The hypothesis named the wrong mechanism. A 429 parks the provider (rate-limit cooldown) after the FIRST call, so only 1 call reached it with or without the breaker. The breaker is not what protects a rate-limited provider; the cooldown is.",
+   "seconds": 0.1
+  },
+  "all_down": {
+   "title": "All providers down, then back",
+   "hypothesis": "Callers get a clean 503 (not a hang) while down, and service resumes within about one breaker-open window after recovery.",
+   "fault": "Both providers raise 503; later both are repaired. breaker_open_s = 0.5.",
+   "expected": "Only 503s while down; first 200 within ~0.5-1 s of repair.",
+   "measured": {
+    "status_codes_while_down": [
+     503
+    ],
+    "error_type": "all_providers_down",
+    "recovered_after_ms": 542,
+    "breaker_open_s_configured": 0.5
+   },
+   "verdict": "matched",
+   "note": "",
+   "seconds": 0.5
+  },
+  "midstream_break": {
+   "title": "Provider breaks in the middle of a stream",
+   "hypothesis": "Once bytes are sent the gateway cannot fail over; it ends the stream with an explicit error event and never replays a second answer.",
+   "fault": "Primary mock breaks after 2 chunks (chaos mode 'break'); streams issued while its breaker is still closed.",
+   "expected": "Some streams are interrupted (the first few); none contain a duplicate answer; after the breaker opens, streams complete via the backup.",
+   "measured": {
+    "streams": 20,
+    "interrupted": 5,
+    "completed_normally": 15,
+    "streams_with_duplicate_answer": 0
+   },
+   "verdict": "matched",
+   "note": "The interrupted streams are the ones issued before the breaker learned the primary was broken: failover is impossible after the first chunk, by design (docs/STREAMING.md).",
+   "seconds": 0.0
+  },
+  "bad_canary": {
+   "title": "Bad prompt canary, and the false-rollback rate",
+   "hypothesis": "A prompt that always breaks JSON is rolled back soon after both variants reach min_samples; identical variants almost never are.",
+   "fault": "Candidate prompt v2 returns prose when JSON was requested (mock). Control: 200 simulated experiments with equal 90% ok rates.",
+   "expected": "Rollback shortly after ~2 x min_samples requests. Control: with the naive alpha 0.05 and a check after every request, false rollbacks exceed 5% (peeking); with alpha 0.001 (the default after this finding) they are about 0.",
+   "measured": {
+    "min_samples_10": {
+     "rolled_back_after_request": 23,
+     "candidate_requests_before_rollback": 13
+    },
+    "min_samples_20": {
+     "rolled_back_after_request": 50,
+     "candidate_requests_before_rollback": 30
+    },
+    "min_samples_40": {
+     "rolled_back_after_request": 84,
+     "candidate_requests_before_rollback": 44
+    },
+    "false_rollbacks_of_200_identical_variants_alpha_0.05": 53,
+    "false_rollbacks_of_200_identical_variants_alpha_0.001": 1
+   },
+   "verdict": "matched",
+   "note": "FINDING: with alpha 0.05 and a check after every request, about a quarter of identical variants were rolled back (peeking). The default prompt_alpha was changed to 0.001 (a Haybittle-Peto style interim boundary) as a result; the second control row shows the effect. Still not a full sequential test.",
+   "seconds": 0.3
+  },
+  "retry_storm": {
+   "title": "Retry storm with and without a retry budget",
+   "hypothesis": "Without a budget, 3 retries multiply load on a failing provider by about 4x; a 20% budget caps amplification near 1.2x.",
+   "fault": "Single provider fails every call; retries_per_provider = 3.",
+   "expected": "amplification ~4.0 without budget, ~1.2-1.5 with.",
+   "measured": {
+    "no_retry_budget": {
+     "requests": 100,
+     "upstream_calls": 400,
+     "amplification": 4.0
+    },
+    "retry_budget_0.2": {
+     "requests": 100,
+     "upstream_calls": 139,
+     "amplification": 1.39
+    }
+   },
+   "verdict": "matched",
+   "note": "",
+   "seconds": 10.4
+  },
+  "cache_wrong_hit": {
+   "title": "Semantic cache wrong hits vs threshold (through the gateway)",
+   "hypothesis": "Raising the threshold lowers wrong hits (and savings) monotonically.",
+   "fault": "30 near-miss and 30 paraphrase pairs sent through a gateway with CACHE_SEMANTIC=true and the trigram embedder.",
+   "expected": "Wrong hits fall as the threshold rises; at 0.7 the majority of near-misses are wrongly served.",
+   "measured": {
+    "threshold_0.7": {
+     "wrong_hits": "25/30",
+     "paraphrase_hits": "10/30",
+     "embedder": "trigram-hash"
+    },
+    "threshold_0.8": {
+     "wrong_hits": "16/30",
+     "paraphrase_hits": "4/30",
+     "embedder": "trigram-hash"
+    },
+    "threshold_0.9": {
+     "wrong_hits": "6/30",
+     "paraphrase_hits": "0/30",
+     "embedder": "trigram-hash"
+    },
+    "threshold_0.95": {
+     "wrong_hits": "1/30",
+     "paraphrase_hits": "0/30",
+     "embedder": "trigram-hash"
+    }
+   },
+   "verdict": "matched",
+   "note": "",
+   "seconds": 0.7
+  }
+ }
+}

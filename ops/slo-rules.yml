@@ -1,0 +1,52 @@
+# SLO recording rules and multi-window, multi-burn-rate alerts for the gateway.
+# SLI: share of chat responses that were NOT 5xx (gateway_requests_total, label status).
+# SLO target: 99.5% over 30 days. EXAMPLE TARGET: a policy choice for this demo, not a measured value.
+# Error budget = 1 - 0.995 = 0.005. Burn rate = (observed error ratio) / 0.005.
+# Alert rule (Google SRE Workbook style): page when BOTH a long and a short window burn fast, so the alert
+# fires quickly on a real outage but resets quickly once it ends:
+#   fast: 14.4x budget burn over 1h AND 5m   (2% of the 30-day budget gone in 1 hour)
+#   slow: 6x   budget burn over 6h AND 30m   (5% of the budget gone in 6 hours)
+groups:
+  - name: gateway-slo-recording
+    interval: 30s
+    rules:
+      - record: gateway:slo_error_ratio:rate5m
+        expr: |
+          sum(rate(gateway_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(gateway_requests_total[5m])), 1e-9)
+      - record: gateway:slo_error_ratio:rate30m
+        expr: |
+          sum(rate(gateway_requests_total{status=~"5.."}[30m]))
+          / clamp_min(sum(rate(gateway_requests_total[30m])), 1e-9)
+      - record: gateway:slo_error_ratio:rate1h
+        expr: |
+          sum(rate(gateway_requests_total{status=~"5.."}[1h]))
+          / clamp_min(sum(rate(gateway_requests_total[1h])), 1e-9)
+      - record: gateway:slo_error_ratio:rate6h
+        expr: |
+          sum(rate(gateway_requests_total{status=~"5.."}[6h]))
+          / clamp_min(sum(rate(gateway_requests_total[6h])), 1e-9)
+      - record: gateway:slo_error_budget_burn:rate1h
+        expr: gateway:slo_error_ratio:rate1h / 0.005
+  - name: gateway-slo-alerts
+    rules:
+      - alert: GatewayErrorBudgetFastBurn
+        expr: |
+          gateway:slo_error_ratio:rate1h > (14.4 * 0.005)
+          and
+          gateway:slo_error_ratio:rate5m > (14.4 * 0.005)
+        for: 2m
+        labels: {severity: page}
+        annotations:
+          summary: "Gateway is burning its 30-day error budget at more than 14.4x"
+          runbook: "docs/RUNBOOK.md"
+      - alert: GatewayErrorBudgetSlowBurn
+        expr: |
+          gateway:slo_error_ratio:rate6h > (6 * 0.005)
+          and
+          gateway:slo_error_ratio:rate30m > (6 * 0.005)
+        for: 15m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Gateway is burning its 30-day error budget at more than 6x"
+          runbook: "docs/RUNBOOK.md"
