@@ -109,3 +109,9 @@ async def test_redis_outage_falls_back_to_per_process_memory(redis_server):
     assert (await s.sliding_window("o", 1, 60, 11.0))[0]
     assert s.backend == "memory"
     await s.close()
+
+
+def test_limit_zero_refuses_instead_of_crashing():
+    """Found while writing exercises/limiter: an empty window with limit 0 used to raise IndexError."""
+    from core.limiter import window_decide
+    assert window_decide([], 0, 60.0, 5.0) == (False, [], 60.0)

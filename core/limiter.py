@@ -12,4 +12,6 @@ def window_decide(log: list[float], limit: int, window_s: float,
     live = [t for t in log if t > now - window_s]      # strictly inside the window
     if len(live) < limit:
         return True, [*live, now], 0.0
+    if not live:                                       # limit 0: nothing will ever free a slot
+        return False, live, window_s
     return False, live, live[0] + window_s - now       # the oldest event frees the next slot
