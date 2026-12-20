@@ -43,8 +43,8 @@ SCENARIOS: dict[str, dict] = {
 MODES = ("protections_off", "protections_on")
 
 
-def make_app(mode: str, seed: int, mistake_rate: float):
-    s = Settings(redis_url="", admin_token="bench-admin", trace_db=":memory:", trace_full_prompts=True,
+def make_app(mode: str, seed: int, mistake_rate: float, trace_db: str = ":memory:"):
+    s = Settings(redis_url="", admin_token="bench-admin", trace_db=trace_db, trace_full_prompts=True,
                  rate_limit_per_min=10**9, daily_cap=10**9, max_input_chars=20_000,
                  connect_timeout_s=0.1, read_timeout_s=0.1, chaos_slow_s=0.4, backoff_base_s=0.01,
                  mock_latency_s=0.0, mock_chunk_delay_s=0.0, stream_idle_timeout_s=0.3,
