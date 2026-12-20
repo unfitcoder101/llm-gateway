@@ -12,6 +12,7 @@ import time
 
 from core.breaker import Breaker, BreakerState
 from core.errors import RATE_LIMITED, SERVER_ERROR, TIMEOUT
+from core.limiter import window_decide
 
 
 class MemoryStore:
@@ -52,13 +53,9 @@ class MemoryStore:
     async def sliding_window(self, key: str, limit: int, window_s: float,
                              now: float) -> tuple[bool, float]:
         """Allow at most `limit` events in any `window_s` span. Returns (allowed, retry_after_s)."""
-        log = [t for t in self.windows.get(key, []) if t > now - window_s]
-        if len(log) < limit:
-            log.append(now)
-            self.windows[key] = log
-            return True, 0.0
+        allowed, log, retry = window_decide(self.windows.get(key, []), limit, window_s, now)
         self.windows[key] = log
-        return False, log[0] + window_s - now
+        return allowed, retry
 
     async def window_count(self, key: str, window_s: float, now: float) -> int:
         """Read-only: events currently inside the window (does not count a hit)."""

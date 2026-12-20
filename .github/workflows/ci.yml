@@ -15,6 +15,8 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     steps:
+      - name: Install redis-server (so the real-Redis tests run in CI too)
+        run: sudo apt-get update && sudo apt-get install -y redis-server
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -25,7 +27,6 @@ jobs:
       - run: ruff check .
       - run: mypy core
       # Gate = measured coverage on core/ minus a margin (see docs/results/coverage.md).
-      # CI has no redis-server, so the real-Redis tests skip and CI measures a bit lower.
       - run: python -m pytest -q -rs --cov --cov-fail-under=90
       - name: Dependency audit
         run: pip-audit -r requirements.txt
