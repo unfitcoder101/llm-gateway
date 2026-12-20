@@ -10,6 +10,7 @@ so a tenant-scoped caller can never read another tenant's rows.
 """
 import asyncio
 import json
+import logging
 import sqlite3
 import threading
 
@@ -39,12 +40,19 @@ REQUEST_COLS = ("request_id", "run_id", "step", "tenant", "feature", "ts", "stat
 class TraceStore:
     def __init__(self, path: str = ":memory:"):
         self.path = path
-        self._db = sqlite3.connect(path, check_same_thread=False)
+        try:
+            self._db = sqlite3.connect(path, check_same_thread=False)
+            if path != ":memory:":
+                self._db.execute("PRAGMA journal_mode=WAL")   # fails here if the directory is read-only
+        except sqlite3.Error as e:
+            # e.g. a read-only /app for a non-root user: keep serving, but say so loudly.
+            logging.getLogger("gateway").error(
+                "TRACE_DB %r is not writable (%s): falling back to in-memory traces (lost on restart)", path, e)
+            self.path = ":memory:"
+            self._db = sqlite3.connect(":memory:", check_same_thread=False)
         self._db.row_factory = sqlite3.Row
         self._lock = threading.Lock()
         with self._lock:
-            if path != ":memory:":
-                self._db.execute("PRAGMA journal_mode=WAL")
             self._db.executescript(SCHEMA)
 
     # ---- writes (run in a thread so the event loop never waits on disk) ----

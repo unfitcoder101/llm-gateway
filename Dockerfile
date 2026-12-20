@@ -16,7 +16,14 @@ COPY providers ./providers
 COPY forensics ./forensics
 COPY agent ./agent
 COPY bench ./bench
+# ml/: runtime feature code and the (tiny, optional) router weights. train_router.py needs torch and is NOT copied.
+COPY ml/__init__.py ml/features.py ./ml/
+COPY ml/weights ./ml/weights
 COPY evals/__init__.py evals/run.py evals/stats.py evals/data.py evals/scorers.py ./evals/
+
+# A writable data dir for the non-root user (SQLite traces). /app itself stays root-owned.
+RUN mkdir /data && chown gateway /data
+ENV TRACE_DB=/data/traces.db
 
 USER gateway
 EXPOSE 8000

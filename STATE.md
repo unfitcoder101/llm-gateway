@@ -39,3 +39,6 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 
 ## Verification commands (last run, all green)
 `ruff check .`; `mypy core providers evals forensics agent bench main.py config.py ml`; `pytest -q --cov --cov-fail-under=90` (330 passed, 1 skipped, core+ coverage 93.8%); `python scripts/secret_scan.py` (0); `pip-audit -r requirements.txt` (none); `cd frontend && npm test && npm run build && npm audit --omit=dev` (23 tests, 0 vulns).
+
+## Phase 8 progress
+- [x] 1 Docker image completeness (checked without Docker): found `ml/` was missing from the image (app would crash at import) and the default trace path unwritable for the non-root user. Fixed Dockerfile (`ml/`, `/data`, `TRACE_DB`), TraceStore falls back to memory loudly. Guards: tests/test_image_contents.py, scripts/check_image_contents.sh (fresh Python 3.13 venv + smoke.sh passed). Docker itself still never run.
