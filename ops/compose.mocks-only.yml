@@ -1,0 +1,9 @@
+# Verification override: run the stack WITHOUT .env, so no real provider key can reach any container.
+#   docker compose -f docker-compose.yml -f ops/compose.mocks-only.yml up --build
+services:
+  gateway:
+    env_file: !reset []
+    environment:
+      REDIS_URL: redis://redis:6379
+      PROVIDER_ORDER: mock-a,mock-b
+      DEMO_USE_REAL_PROVIDERS: "false"

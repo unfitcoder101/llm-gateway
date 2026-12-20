@@ -1,0 +1,23 @@
+ok   /health
+ok   /ready
+ok   chat (public) served by mock-a
+ok   /metrics
+smoke test passed
+
+#    x-served-by  status       ms   phase
+---- ------------ ------ --------   -----
+1    mock-a       200          64   healthy
+2    mock-a       200          65   healthy
+3    mock-a       200          65   healthy
+4    mock-b       200         326   mock-a=fail (simulated)
+5    mock-b       200         351   mock-a=fail (simulated)
+6    mock-b       200          67   mock-a=fail (simulated)
+7    mock-b       200          69   mock-a=fail (simulated)
+8    mock-b       200          65   mock-a=fail (simulated)
+9    mock-b       200          66   mock-a=fail (simulated)
+
+breaker summary (from /status):
+  mock-a   mock  breaker=open      chaos=fail  half-open in 29s
+  mock-b   mock  breaker=closed    chaos=ok
+
+mock-a set back to ok. Latency above is measured by curl (simulated, mock providers).

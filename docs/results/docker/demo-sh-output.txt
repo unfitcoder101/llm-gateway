@@ -1,0 +1,66 @@
+
+[1m== SIMULATED DEMO: mock providers, local machine, nothing real is called[0m
+   Task: a small agent must copy a file using tools, via the gateway.
+   Fault: the first provider (mock-agent-a, a MOCK) is made to fail, on purpose.
+
+[1m== Act 1: protections OFF. One provider, no retries, no failover.[0m
+$ .venv/bin/python -m scripts.demo_run off $WORK/traces.db
+chaos set provider=mock-agent-a mode=fail (simulated)
+RESULT protections OFF: FAILED after 2 step(s); verifier says: out1.txt was not created; agent error: gateway failed (503) after 2 tries
+   The agent could not do its job: every call returned HTTP 503.
+
+[1m== Act 2: protections ON. Same task, same fault. The gateway fails over to the second mock.[0m
+$ .venv/bin/python -m scripts.demo_run on $WORK/traces.db
+chaos set provider=mock-agent-a mode=fail (simulated)
+RESULT protections ON: PASSED after 3 step(s); verifier says: ok
+
+[1m== Act 3: the trace timeline of both runs (read from the trace database)[0m
+
+$ .venv/bin/python -m scripts.demo_run timeline $WORK/traces.db demo-off
+run demo-off: 2 step(s)
+  step 1  HTTP 503  served_by=None  mock-agent-a:server_error
+  step 2  HTTP 503  served_by=None  mock-agent-a:server_error
+  event at step 2: agent_error
+
+$ .venv/bin/python -m scripts.demo_run timeline $WORK/traces.db demo-on
+run demo-on: 3 step(s)
+  step 1  HTTP 200  served_by=mock-agent-b  mock-agent-a:server_error -> mock-agent-a:server_error -> mock-agent-b:ok
+  step 2  HTTP 200  served_by=mock-agent-b  mock-agent-a:server_error -> mock-agent-a:server_error -> mock-agent-b:ok
+  step 3  HTTP 200  served_by=mock-agent-b  mock-agent-a:server_error -> mock-agent-a:server_error -> mock-agent-b:ok
+   In the second run each step shows mock-agent-a failing (retried once), then mock-agent-b answering.
+
+[1m== Act 4: diagnosis of the failed run: first OBSERVED failure vs INFERRED cause[0m
+
+$ .venv/bin/python -m forensics find --db $WORK/traces.db --run demo-off
+run demo-off: FAILED (2 steps)
+  FIRST OBSERVED FAILURE (fact): step 1 - step 1 returned HTTP 503 (all_providers_down)
+      evidence request_id: demo-off-s1
+      evidence served_by: None
+      evidence status: 503
+      evidence error_type: all_providers_down
+      evidence attempts: [{'provider': 'mock-agent-a', 'outcome': 'server_error', 'latency_ms': 0.0, 'status': 503}]
+  INFERRED (not confirmed, confidence=high): every available provider failed (mock-agent-a) [step 1]
+      why: All providers were tried or skipped and none answered. This is the gateway's own view; whether the cause is a real outage, chaos injection or a network fault is not visible in the trace.
+
+   The observed failure is a fact from the trace. The cause is only inferred and says so (never 'confirmed').
+
+[1m== Act 5: group failures, then export the failure as a regression-dataset candidate[0m
+
+$ .venv/bin/python -m forensics group --db $WORK/traces.db
+   1  http_error:all_providers_down:mock-agent-a
+1 failed run(s) of 2 in 1 group(s)
+
+$ .venv/bin/python -m forensics export --db $WORK/traces.db --out $WORK/candidates.jsonl
+1 failed run(s); 1 new candidate(s) written to $WORK/candidates.jsonl (status needs_human_label)
+   The exported item has status needs_human_label and no expected answer: a person must label it
+   (python -m evals.review) before it can become a real test. This demo wrote it to a temp dir and will delete it.
+{
+ "id": "cand-a3e5e33d49",
+ "status": "needs_human_label",
+ "source_run": "demo-off",
+ "step": 1,
+ "failure_group": "http_error:all_providers_down:mock-agent-a",
+ "expected": null
+}
+
+[1m== Done. Every failure above was injected on purpose into mock providers. These are simulated results.[0m

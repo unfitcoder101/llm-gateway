@@ -1,0 +1,26 @@
+# simulated, mock providers, local machine. Redis container stopped on purpose. 2026-12-20T20:50:16Z
+### BEFORE
+## redis_up
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_up","instance":"gateway:8000","job":"gateway"},"value":[1797799822.716,"1"]}]}}
+## redis_fallback_total
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_fallback_total","instance":"gateway:8000","job":"gateway"},"value":[1797799822.732,"0"]}]}}
+ Container llmgw-redis-1 Stopped 
+### REDIS STOPPED: 10 requests (status codes):
+200 200 200 200 200 200 200 200 200 200 
+### DURING
+## redis_up
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_up","instance":"gateway:8000","job":"gateway"},"value":[1797799832.402,"0"]}]}}
+## redis_fallback_total
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_fallback_total","instance":"gateway:8000","job":"gateway"},"value":[1797799832.414,"84"]}]}}
+## rate(redis_fallback_total[1m])
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"instance":"gateway:8000","job":"gateway"},"value":[1797799832.424,"1.6757898104454931"]}]}}
+state_backend = memory
+ Container llmgw-redis-1 Started 
+### REDIS BACK: 3 requests:
+200 200 200 
+### AFTER
+## redis_up
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_up","instance":"gateway:8000","job":"gateway"},"value":[1797799851.739,"1"]}]}}
+## redis_fallback_total
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"redis_fallback_total","instance":"gateway:8000","job":"gateway"},"value":[1797799851.758,"96"]}]}}
+state_backend = redis
