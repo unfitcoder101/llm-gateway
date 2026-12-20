@@ -3,8 +3,8 @@
   "name": "bench-mock-r3-contracts",
   "label": "simulated, mock providers, local machine",
   "command": "python -m bench.run --repeats 3 --out docs/results/bench-mock-r3-contracts",
-  "date": "2026-12-21 01:57:23",
-  "git_sha": "aa61664",
+  "date": "2026-12-21 02:52:53",
+  "git_sha": "0fc5d23",
   "repeats": 3,
   "tasks": 24,
   "mistake_rate": 0.12
@@ -19,7 +19,7 @@
      1.0
     ],
     "mean_steps": 3.22,
-    "latency_ms_p50": 14.2,
+    "latency_ms_p50": 14.4,
     "latency_ms_p95": 21.0,
     "tokens_est_total": 50123,
     "cost_usd_total": 0,
@@ -33,8 +33,8 @@
      1.0
     ],
     "mean_steps": 3.22,
-    "latency_ms_p50": 13.7,
-    "latency_ms_p95": 22.0,
+    "latency_ms_p50": 14.3,
+    "latency_ms_p95": 21.1,
     "tokens_est_total": 49911,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -50,7 +50,7 @@
     ],
     "mean_steps": 2.0,
     "latency_ms_p50": 9.7,
-    "latency_ms_p95": 11.2,
+    "latency_ms_p95": 11.5,
     "tokens_est_total": 0,
     "cost_usd_total": 0,
     "gateway_error_runs": 72
@@ -63,8 +63,8 @@
      1.0
     ],
     "mean_steps": 3.22,
-    "latency_ms_p50": 15.0,
-    "latency_ms_p95": 34.2,
+    "latency_ms_p50": 15.8,
+    "latency_ms_p95": 37.0,
     "tokens_est_total": 49911,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -73,17 +73,17 @@
   "flaky_provider": {
    "protections_off": {
     "runs": 72,
-    "pass_rate": 0.6944,
+    "pass_rate": 0.7361,
     "ci95": [
-     0.5833,
-     0.7917
+     0.6389,
+     0.8333
     ],
-    "mean_steps": 4.11,
-    "latency_ms_p50": 17.9,
+    "mean_steps": 4.14,
+    "latency_ms_p50": 18.2,
     "latency_ms_p95": 26.7,
-    "tokens_est_total": 41099,
+    "tokens_est_total": 41820,
     "cost_usd_total": 0,
-    "gateway_error_runs": 52
+    "gateway_error_runs": 56
    },
    "protections_on": {
     "runs": 72,
@@ -93,8 +93,8 @@
      1.0
     ],
     "mean_steps": 3.22,
-    "latency_ms_p50": 22.7,
-    "latency_ms_p95": 43.9,
+    "latency_ms_p50": 19.8,
+    "latency_ms_p95": 43.6,
     "tokens_est_total": 49911,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -109,8 +109,8 @@
      0.0
     ],
     "mean_steps": 2.0,
-    "latency_ms_p50": 418.9,
-    "latency_ms_p95": 447.9,
+    "latency_ms_p50": 427.5,
+    "latency_ms_p95": 443.3,
     "tokens_est_total": 0,
     "cost_usd_total": 0,
     "gateway_error_runs": 72
@@ -124,7 +124,7 @@
     ],
     "mean_steps": 3.22,
     "latency_ms_p50": 24.1,
-    "latency_ms_p95": 534.5,
+    "latency_ms_p95": 540.1,
     "tokens_est_total": 49911,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -139,8 +139,8 @@
      0.0
     ],
     "mean_steps": 14.0,
-    "latency_ms_p50": 104.4,
-    "latency_ms_p95": 121.8,
+    "latency_ms_p50": 108.6,
+    "latency_ms_p95": 135.5,
     "tokens_est_total": 430680,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -153,8 +153,8 @@
      1.0
     ],
     "mean_steps": 3.22,
-    "latency_ms_p50": 15.1,
-    "latency_ms_p95": 21.2,
+    "latency_ms_p50": 15.9,
+    "latency_ms_p95": 23.3,
     "tokens_est_total": 49911,
     "cost_usd_total": 0,
     "gateway_error_runs": 0
@@ -169,8 +169,8 @@
      0.0
     ],
     "mean_steps": 2.0,
-    "latency_ms_p50": 10.4,
-    "latency_ms_p95": 13.4,
+    "latency_ms_p50": 11.2,
+    "latency_ms_p95": 13.8,
     "tokens_est_total": 0,
     "cost_usd_total": 0,
     "gateway_error_runs": 72
@@ -183,8 +183,8 @@
      1.0
     ],
     "mean_steps": 3.56,
-    "latency_ms_p50": 18.4,
-    "latency_ms_p95": 25.4,
+    "latency_ms_p50": 19.7,
+    "latency_ms_p95": 27.3,
     "tokens_est_total": 50123,
     "cost_usd_total": 0,
     "gateway_error_runs": 24
@@ -212,12 +212,12 @@
   },
   "flaky_provider": {
    "pairs": 72,
-   "pass_rate_diff_on_minus_off": 0.2917,
+   "pass_rate_diff_on_minus_off": 0.25,
    "ci95": [
-    0.1944,
-    0.4028
+    0.1528,
+    0.3472
    ],
-   "mcnemar_p": 0.0
+   "mcnemar_p": 1e-05
   },
   "provider_slow": {
    "pairs": 72,
@@ -250,7 +250,7 @@
  "failure_groups": [
   [
    "http_error:all_providers_down:mock-agent-a",
-   164
+   161
   ],
   [
    "bad_output:bad_output:-",
@@ -482,7 +482,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.1,
+   "latency_ms": 16.2,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -500,7 +500,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.5,
+   "latency_ms": 16.3,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -518,7 +518,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.2,
+   "latency_ms": 16.2,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -536,7 +536,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.0,
+   "latency_ms": 16.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -554,7 +554,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.0,
+   "latency_ms": 22.3,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -572,7 +572,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.3,
+   "latency_ms": 17.4,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -590,7 +590,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.7,
+   "latency_ms": 17.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -608,7 +608,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.6,
+   "latency_ms": 17.3,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -626,7 +626,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 15.9,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -644,7 +644,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.2,
+   "latency_ms": 15.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -662,7 +662,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 15.8,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -680,7 +680,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.2,
+   "latency_ms": 22.7,
    "tokens_est": 891,
    "cost_usd": 0
   },
@@ -698,7 +698,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.8,
+   "latency_ms": 14.3,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -716,7 +716,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.1,
+   "latency_ms": 14.7,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -734,7 +734,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.4,
+   "latency_ms": 21.6,
    "tokens_est": 936,
    "cost_usd": 0
   },
@@ -752,7 +752,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.2,
+   "latency_ms": 15.5,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -770,7 +770,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.0,
+   "latency_ms": 18.4,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -788,7 +788,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.1,
+   "latency_ms": 14.6,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -806,7 +806,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.6,
+   "latency_ms": 13.9,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -842,7 +842,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.9,
+   "latency_ms": 16.2,
    "tokens_est": 876,
    "cost_usd": 0
   },
@@ -860,7 +860,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.5,
+   "latency_ms": 12.0,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -878,7 +878,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.9,
+   "latency_ms": 11.5,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -896,7 +896,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.1,
+   "latency_ms": 10.0,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -914,7 +914,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.7,
+   "latency_ms": 17.4,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -932,7 +932,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 13.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -950,7 +950,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.7,
+   "latency_ms": 13.6,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -968,7 +968,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 13.5,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -986,7 +986,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.9,
+   "latency_ms": 17.8,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -1004,7 +1004,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.4,
+   "latency_ms": 12.3,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -1022,7 +1022,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 14.4,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -1058,7 +1058,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.2,
+   "latency_ms": 14.4,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -1076,7 +1076,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.7,
+   "latency_ms": 14.6,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -1094,7 +1094,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 13.6,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -1130,7 +1130,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.0,
+   "latency_ms": 13.3,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -1148,7 +1148,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.9,
+   "latency_ms": 20.3,
    "tokens_est": 899,
    "cost_usd": 0
   },
@@ -1166,7 +1166,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 13.7,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -1202,7 +1202,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.5,
+   "latency_ms": 18.9,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -1220,7 +1220,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.6,
+   "latency_ms": 14.5,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -1238,7 +1238,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.0,
+   "latency_ms": 13.9,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -1256,7 +1256,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 14.1,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -1274,7 +1274,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.7,
+   "latency_ms": 13.1,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -1292,7 +1292,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.6,
+   "latency_ms": 10.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -1310,7 +1310,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.5,
+   "latency_ms": 10.8,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -1328,7 +1328,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 5.5,
+   "latency_ms": 7.1,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -1346,7 +1346,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.6,
+   "latency_ms": 12.7,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -1382,7 +1382,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 13.4,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -1400,7 +1400,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 13.0,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -1418,7 +1418,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.7,
+   "latency_ms": 17.7,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -1436,7 +1436,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 14.2,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -1454,7 +1454,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.4,
+   "latency_ms": 14.2,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -1472,7 +1472,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 14.1,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -1490,7 +1490,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 15.0,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -1508,7 +1508,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.2,
+   "latency_ms": 14.5,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -1526,7 +1526,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.2,
+   "latency_ms": 14.3,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -1562,7 +1562,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.3,
+   "latency_ms": 20.5,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -1580,7 +1580,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.2,
+   "latency_ms": 14.0,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -1598,7 +1598,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 14.3,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -1626,7 +1626,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.7,
+   "latency_ms": 16.0,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -1644,7 +1644,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.5,
+   "latency_ms": 19.0,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -1662,7 +1662,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.8,
+   "latency_ms": 18.7,
    "tokens_est": 948,
    "cost_usd": 0
   },
@@ -1680,7 +1680,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 14.4,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -1698,7 +1698,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 14.4,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -1716,7 +1716,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 12.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -1734,7 +1734,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.1,
+   "latency_ms": 16.5,
    "tokens_est": 1011,
    "cost_usd": 0
   },
@@ -1752,7 +1752,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 13.1,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -1806,7 +1806,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.0,
+   "latency_ms": 14.3,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -1824,7 +1824,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 15.2,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -1842,7 +1842,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 14.8,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -1860,7 +1860,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.4,
+   "latency_ms": 19.9,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -1878,7 +1878,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.4,
+   "latency_ms": 13.3,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -1896,7 +1896,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 11.9,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -1914,7 +1914,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.0,
+   "latency_ms": 12.9,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -1932,7 +1932,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.2,
+   "latency_ms": 15.0,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -1950,7 +1950,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.8,
+   "latency_ms": 13.4,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -1968,7 +1968,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 13.3,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -1986,7 +1986,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 25.3,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -2004,7 +2004,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 11.9,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -2022,7 +2022,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 11.8,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -2040,7 +2040,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.2,
+   "latency_ms": 21.0,
    "tokens_est": 905,
    "cost_usd": 0
   },
@@ -2058,7 +2058,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.4,
+   "latency_ms": 14.2,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -2076,7 +2076,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.5,
+   "latency_ms": 21.1,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -2094,7 +2094,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.1,
+   "latency_ms": 16.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -2112,7 +2112,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.3,
+   "latency_ms": 17.1,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -2130,7 +2130,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 15.1,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -2148,7 +2148,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.1,
+   "latency_ms": 18.8,
    "tokens_est": 843,
    "cost_usd": 0
   },
@@ -2166,7 +2166,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.0,
+   "latency_ms": 13.3,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -2184,7 +2184,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.6,
+   "latency_ms": 12.5,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -2202,7 +2202,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.4,
+   "latency_ms": 9.5,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -2220,7 +2220,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 13.8,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -2238,7 +2238,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 15.6,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -2256,7 +2256,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 15.2,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -2274,7 +2274,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.0,
+   "latency_ms": 15.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -2292,7 +2292,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.2,
+   "latency_ms": 20.3,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -2310,7 +2310,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.0,
+   "latency_ms": 12.5,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -2346,7 +2346,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.6,
+   "latency_ms": 12.8,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -2364,7 +2364,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.0,
+   "latency_ms": 15.7,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -2382,7 +2382,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 15.0,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -2400,7 +2400,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 14.1,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -2418,7 +2418,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 23.8,
+   "latency_ms": 20.8,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -2436,7 +2436,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.2,
+   "latency_ms": 13.0,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -2454,7 +2454,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.8,
+   "latency_ms": 20.4,
    "tokens_est": 867,
    "cost_usd": 0
   },
@@ -2472,7 +2472,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.3,
+   "latency_ms": 12.8,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -2490,7 +2490,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.0,
+   "latency_ms": 21.9,
    "tokens_est": 858,
    "cost_usd": 0
   },
@@ -2508,7 +2508,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.9,
+   "latency_ms": 19.3,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -2526,7 +2526,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.4,
+   "latency_ms": 15.7,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -2544,7 +2544,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 14.6,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -2562,7 +2562,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.9,
+   "latency_ms": 14.0,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -2580,7 +2580,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.5,
+   "latency_ms": 13.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -2598,7 +2598,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.7,
+   "latency_ms": 11.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -2616,7 +2616,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.3,
+   "latency_ms": 11.1,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -2634,7 +2634,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 5.4,
+   "latency_ms": 6.6,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -2652,7 +2652,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 12.9,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -2670,7 +2670,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.3,
+   "latency_ms": 14.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -2688,7 +2688,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 14.7,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -2706,7 +2706,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.8,
+   "latency_ms": 12.7,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -2724,7 +2724,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.6,
+   "latency_ms": 21.1,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -2742,7 +2742,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 12.1,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -2760,7 +2760,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 13.4,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -2778,7 +2778,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 11.7,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -2796,7 +2796,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 16.1,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -2814,7 +2814,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 14.6,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -2832,7 +2832,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.6,
+   "latency_ms": 15.4,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -2850,7 +2850,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.4,
+   "latency_ms": 15.3,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -2868,7 +2868,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.8,
+   "latency_ms": 21.6,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -2886,7 +2886,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 12.9,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -2904,7 +2904,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.9,
+   "latency_ms": 13.0,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -2950,7 +2950,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.6,
+   "latency_ms": 20.2,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -2968,7 +2968,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.4,
+   "latency_ms": 19.1,
    "tokens_est": 926,
    "cost_usd": 0
   },
@@ -2986,7 +2986,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.9,
+   "latency_ms": 14.1,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -3004,7 +3004,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 13.0,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -3022,7 +3022,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.1,
+   "latency_ms": 12.7,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -3040,7 +3040,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.4,
+   "latency_ms": 17.4,
    "tokens_est": 990,
    "cost_usd": 0
   },
@@ -3058,7 +3058,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 14.3,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -3076,7 +3076,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.5,
+   "latency_ms": 11.3,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -3097,7 +3097,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.8,
+   "latency_ms": 8.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3128,7 +3128,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 12.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3190,7 +3190,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.3,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3221,7 +3221,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.6,
+   "latency_ms": 10.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3252,7 +3252,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 6.9,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3283,7 +3283,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.3,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3314,7 +3314,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 6.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3345,7 +3345,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.8,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3376,7 +3376,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.4,
+   "latency_ms": 9.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3407,7 +3407,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.8,
+   "latency_ms": 9.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3438,7 +3438,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.7,
+   "latency_ms": 10.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3469,7 +3469,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.0,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3500,7 +3500,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3531,7 +3531,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.2,
+   "latency_ms": 10.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3562,7 +3562,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 11.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3593,7 +3593,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.3,
+   "latency_ms": 11.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3655,7 +3655,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.8,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3686,7 +3686,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 9.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3717,7 +3717,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.2,
+   "latency_ms": 9.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3748,7 +3748,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.7,
+   "latency_ms": 8.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3779,7 +3779,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.6,
+   "latency_ms": 8.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3810,7 +3810,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.7,
+   "latency_ms": 7.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3841,7 +3841,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.2,
+   "latency_ms": 8.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3872,7 +3872,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 12.3,
+   "latency_ms": 11.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3903,7 +3903,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.0,
+   "latency_ms": 11.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3934,7 +3934,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.3,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3965,7 +3965,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.7,
+   "latency_ms": 7.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -3996,7 +3996,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.1,
+   "latency_ms": 7.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4027,7 +4027,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.9,
+   "latency_ms": 8.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4058,7 +4058,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.9,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4089,7 +4089,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 9.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4120,7 +4120,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.9,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4151,7 +4151,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4182,7 +4182,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.1,
+   "latency_ms": 9.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4213,7 +4213,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.4,
+   "latency_ms": 9.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4244,7 +4244,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 9.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4275,7 +4275,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.0,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4306,7 +4306,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.9,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4337,7 +4337,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.5,
+   "latency_ms": 10.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4368,7 +4368,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 10.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4399,7 +4399,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 9.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4430,7 +4430,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 9.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4461,7 +4461,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.9,
+   "latency_ms": 8.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4523,7 +4523,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.1,
+   "latency_ms": 7.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4554,7 +4554,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.1,
+   "latency_ms": 7.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4585,7 +4585,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.6,
+   "latency_ms": 9.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4616,7 +4616,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.9,
+   "latency_ms": 11.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4647,7 +4647,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.3,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4678,7 +4678,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 10.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4709,7 +4709,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 8.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4740,7 +4740,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.2,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4771,7 +4771,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 8.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4802,7 +4802,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 10.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4864,7 +4864,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.6,
+   "latency_ms": 8.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4895,7 +4895,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 9.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4926,7 +4926,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 10.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4957,7 +4957,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.2,
+   "latency_ms": 8.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -4988,7 +4988,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5019,7 +5019,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5050,7 +5050,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.2,
+   "latency_ms": 10.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5081,7 +5081,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 11.4,
+   "latency_ms": 10.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5112,7 +5112,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.7,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5143,7 +5143,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.1,
+   "latency_ms": 9.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5174,7 +5174,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 9.9,
+   "latency_ms": 8.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5205,7 +5205,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.7,
+   "latency_ms": 8.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5236,7 +5236,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 8.6,
+   "latency_ms": 8.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5267,7 +5267,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.8,
+   "latency_ms": 8.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5298,7 +5298,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 7.1,
+   "latency_ms": 8.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -5326,7 +5326,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 33.6,
+   "latency_ms": 45.7,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -5344,7 +5344,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.1,
+   "latency_ms": 27.5,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -5362,7 +5362,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.1,
+   "latency_ms": 39.1,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -5380,7 +5380,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 32.6,
+   "latency_ms": 25.2,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -5398,7 +5398,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 36.1,
+   "latency_ms": 46.0,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -5416,7 +5416,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.0,
+   "latency_ms": 30.0,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -5434,7 +5434,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 29.2,
+   "latency_ms": 24.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -5452,7 +5452,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.6,
+   "latency_ms": 31.1,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -5470,7 +5470,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.2,
+   "latency_ms": 10.9,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -5488,7 +5488,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 13.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -5506,7 +5506,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 15.1,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -5524,7 +5524,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.6,
+   "latency_ms": 24.5,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -5542,7 +5542,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.0,
+   "latency_ms": 14.9,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -5560,7 +5560,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 14.8,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -5578,7 +5578,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.5,
+   "latency_ms": 19.6,
    "tokens_est": 905,
    "cost_usd": 0
   },
@@ -5596,7 +5596,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.7,
+   "latency_ms": 14.5,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -5614,7 +5614,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.8,
+   "latency_ms": 18.3,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -5632,7 +5632,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.0,
+   "latency_ms": 14.0,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -5650,7 +5650,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 15.0,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -5668,7 +5668,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.6,
+   "latency_ms": 12.9,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -5686,7 +5686,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 14.9,
    "tokens_est": 843,
    "cost_usd": 0
   },
@@ -5704,7 +5704,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.2,
+   "latency_ms": 12.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -5722,7 +5722,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.2,
+   "latency_ms": 9.1,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -5740,7 +5740,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.8,
+   "latency_ms": 8.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -5758,7 +5758,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 35.9,
+   "latency_ms": 34.8,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -5776,7 +5776,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.5,
+   "latency_ms": 34.1,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -5794,7 +5794,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.2,
+   "latency_ms": 28.8,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -5812,7 +5812,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 28.3,
+   "latency_ms": 19.8,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -5830,7 +5830,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 29.8,
+   "latency_ms": 27.5,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -5848,7 +5848,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 29.2,
+   "latency_ms": 33.0,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -5866,7 +5866,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.9,
+   "latency_ms": 14.8,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -5884,7 +5884,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 35.4,
+   "latency_ms": 22.9,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -5902,7 +5902,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 10.6,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -5920,7 +5920,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.7,
+   "latency_ms": 13.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -5938,7 +5938,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.1,
+   "latency_ms": 13.5,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -5956,7 +5956,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.2,
+   "latency_ms": 21.7,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -5974,7 +5974,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 14.9,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -5992,7 +5992,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.0,
+   "latency_ms": 20.7,
    "tokens_est": 867,
    "cost_usd": 0
   },
@@ -6010,7 +6010,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.6,
+   "latency_ms": 13.8,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -6028,7 +6028,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.6,
+   "latency_ms": 20.4,
    "tokens_est": 858,
    "cost_usd": 0
   },
@@ -6046,7 +6046,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.7,
+   "latency_ms": 19.6,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -6064,7 +6064,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 15.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -6082,7 +6082,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.0,
+   "latency_ms": 14.9,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -6100,7 +6100,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.0,
+   "latency_ms": 13.4,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -6118,7 +6118,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.9,
+   "latency_ms": 11.0,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -6136,7 +6136,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.6,
+   "latency_ms": 11.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -6154,7 +6154,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.8,
+   "latency_ms": 9.5,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -6172,7 +6172,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.0,
+   "latency_ms": 9.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -6190,7 +6190,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 31.7,
+   "latency_ms": 23.3,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -6208,7 +6208,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 32.8,
+   "latency_ms": 21.0,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -6226,7 +6226,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 34.2,
+   "latency_ms": 32.2,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -6244,7 +6244,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.1,
+   "latency_ms": 29.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -6262,7 +6262,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 33.2,
+   "latency_ms": 37.0,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -6280,7 +6280,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.6,
+   "latency_ms": 20.6,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -6298,7 +6298,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 32.2,
+   "latency_ms": 26.1,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -6316,7 +6316,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 31.6,
+   "latency_ms": 32.4,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -6334,7 +6334,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.7,
+   "latency_ms": 15.1,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -6352,7 +6352,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.7,
+   "latency_ms": 13.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -6370,7 +6370,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 15.9,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -6388,7 +6388,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 15.1,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -6406,7 +6406,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.3,
+   "latency_ms": 18.8,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -6424,7 +6424,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.7,
+   "latency_ms": 15.8,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -6442,7 +6442,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.8,
+   "latency_ms": 13.0,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -6470,7 +6470,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 15.8,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -6488,7 +6488,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.3,
+   "latency_ms": 19.0,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -6506,7 +6506,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.6,
+   "latency_ms": 18.3,
    "tokens_est": 926,
    "cost_usd": 0
   },
@@ -6524,7 +6524,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.5,
+   "latency_ms": 14.4,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -6542,7 +6542,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 14.4,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -6560,7 +6560,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.5,
+   "latency_ms": 12.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -6578,7 +6578,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 13.6,
    "tokens_est": 990,
    "cost_usd": 0
   },
@@ -6596,7 +6596,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.7,
+   "latency_ms": 12.9,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -6614,7 +6614,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.2,
+   "latency_ms": 10.8,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -6627,14 +6627,15 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
+    503,
     503
    ],
    "error": null,
-   "latency_ms": 16.1,
+   "latency_ms": 22.7,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -6645,9 +6646,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
    "steps": 4,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [
+    503
+   ],
+   "error": null,
+   "latency_ms": 18.4,
+   "tokens_est": 619,
+   "cost_usd": 0
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r0-lines-1",
+   "task": "lines-1",
+   "kind": "line_count",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 0,
+   "passed": false,
+   "reason": "out1.txt was not created",
+   "steps": 2,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
@@ -6655,11 +6676,11 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 19.3,
-   "tokens_est": 335,
+   "latency_ms": 12.0,
+   "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 3 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
     "inferred": [
      {
       "cause": "every available provider failed (mock-agent-a)",
@@ -6670,9 +6691,9 @@
    }
   },
   {
-   "run_id": "flaky_provider-protections_off-r0-lines-1",
-   "task": "lines-1",
-   "kind": "line_count",
+   "run_id": "flaky_provider-protections_off-r0-words-1",
+   "task": "words-1",
+   "kind": "word_count",
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
@@ -6685,25 +6706,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 16.8,
-   "tokens_est": 642,
-   "cost_usd": 0
-  },
-  {
-   "run_id": "flaky_provider-protections_off-r0-words-1",
-   "task": "words-1",
-   "kind": "word_count",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 0,
-   "passed": true,
-   "reason": "ok",
-   "steps": 3,
-   "tool_errors": 0,
-   "bad_outputs": 0,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 19.3,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -6716,14 +6719,12 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
+   "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.6,
+   "latency_ms": 19.4,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -6735,8 +6736,8 @@
    "mode": "protections_off",
    "repeat": 0,
    "passed": false,
-   "reason": "out1.txt was not created",
-   "steps": 4,
+   "reason": "ok",
+   "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
@@ -6745,8 +6746,8 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 19.6,
-   "tokens_est": 135,
+   "latency_ms": 25.6,
+   "tokens_est": 342,
    "cost_usd": 0,
    "diagnosis": {
     "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
@@ -6775,7 +6776,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 16.7,
+   "latency_ms": 18.5,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -6788,14 +6789,12 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
+   "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.8,
+   "latency_ms": 11.7,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -6806,30 +6805,18 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 26.6,
-   "tokens_est": 329,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 17.9,
+   "tokens_est": 593,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r0-replace-1",
@@ -6848,7 +6835,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 24.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -6859,30 +6846,19 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
    "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
+   "error": null,
    "latency_ms": 23.4,
-   "tokens_est": 340,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "tokens_est": 611,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r0-max-1",
@@ -6891,30 +6867,18 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": false,
-   "reason": "out1.txt was not created",
+   "passed": true,
+   "reason": "ok",
    "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 1,
    "gateway_errors": [
-    503,
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 27.8,
-   "tokens_est": 332,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 23.6,
+   "tokens_est": 891,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r0-copy-2",
@@ -6924,8 +6888,8 @@
    "mode": "protections_off",
    "repeat": 0,
    "passed": false,
-   "reason": "out2.txt was not created",
-   "steps": 3,
+   "reason": "ok",
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
@@ -6933,11 +6897,11 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 14.7,
-   "tokens_est": 131,
+   "latency_ms": 19.9,
+   "tokens_est": 338,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 3 returned HTTP 503 (all_providers_down)",
     "inferred": [
      {
       "cause": "every available provider failed (mock-agent-a)",
@@ -6956,12 +6920,14 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 3,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503
+   ],
    "error": null,
-   "latency_ms": 11.7,
+   "latency_ms": 17.7,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -6972,16 +6938,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": true,
+   "passed": false,
    "reason": "ok",
-   "steps": 4,
+   "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 1,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 15.8,
-   "tokens_est": 936,
-   "cost_usd": 0
+   "gateway_errors": [
+    503,
+    503
+   ],
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 26.1,
+   "tokens_est": 592,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 1: agent reported bad_output",
+    "inferred": [
+     {
+      "cause": "agent or model logic error; no infrastructure fault observed at or before this step",
+      "confidence": "low",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r0-words-2",
@@ -6992,12 +6971,14 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 3,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503
+   ],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 19.5,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -7010,14 +6991,15 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
+    503,
     503
    ],
    "error": null,
-   "latency_ms": 21.0,
+   "latency_ms": 26.5,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -7028,16 +7010,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": true,
-   "reason": "ok",
+   "passed": false,
+   "reason": "out2.txt was not created",
    "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 14.8,
-   "tokens_est": 644,
-   "cost_usd": 0
+   "gateway_errors": [
+    503,
+    503
+   ],
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 17.3,
+   "tokens_est": 135,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r0-sort-2",
@@ -7047,20 +7042,21 @@
    "mode": "protections_off",
    "repeat": 0,
    "passed": false,
-   "reason": "ok",
+   "reason": "out2.txt was not created",
    "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
+    503,
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 18.0,
-   "tokens_est": 349,
+   "latency_ms": 19.4,
+   "tokens_est": 135,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 3 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
     "inferred": [
      {
       "cause": "every available provider failed (mock-agent-a)",
@@ -7086,7 +7082,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 16.8,
+   "latency_ms": 17.7,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -7099,12 +7095,15 @@
    "repeat": 0,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 1,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503,
+    503
+   ],
    "error": null,
-   "latency_ms": 17.9,
+   "latency_ms": 18.9,
    "tokens_est": 876,
    "cost_usd": 0
   },
@@ -7115,66 +7114,21 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
-   "passed": false,
-   "reason": "out2.txt was not created",
+   "passed": true,
+   "reason": "ok",
    "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503,
-    503
-   ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 13.4,
-   "tokens_est": 157,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "gateway_errors": [],
+   "error": null,
+   "latency_ms": 12.5,
+   "tokens_est": 692,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r0-sum-2",
    "task": "sum-2",
    "kind": "sum_numbers",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 0,
-   "passed": false,
-   "reason": "ok",
-   "steps": 5,
-   "tool_errors": 0,
-   "bad_outputs": 0,
-   "gateway_errors": [
-    503,
-    503,
-    503
-   ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 15.8,
-   "tokens_est": 341,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
-  },
-  {
-   "run_id": "flaky_provider-protections_off-r0-max-2",
-   "task": "max-2",
-   "kind": "max_number",
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 0,
@@ -7185,7 +7139,27 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.2,
+   "latency_ms": 12.4,
+   "tokens_est": 613,
+   "cost_usd": 0
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r0-max-2",
+   "task": "max-2",
+   "kind": "max_number",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 0,
+   "passed": true,
+   "reason": "ok",
+   "steps": 4,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [
+    503
+   ],
+   "error": null,
+   "latency_ms": 12.5,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -7205,7 +7179,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 16.3,
+   "latency_ms": 16.8,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -7225,7 +7199,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 19.0,
+   "latency_ms": 20.2,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -7236,19 +7210,31 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": true,
+   "passed": false,
    "reason": "ok",
-   "steps": 5,
+   "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
+    503,
+    503,
     503
    ],
-   "error": null,
-   "latency_ms": 19.9,
-   "tokens_est": 642,
-   "cost_usd": 0
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 28.4,
+   "tokens_est": 354,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r1-words-1",
@@ -7264,7 +7250,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 12.9,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -7275,29 +7261,19 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": false,
-   "reason": "out1.txt was not created",
-   "steps": 3,
+   "passed": true,
+   "reason": "ok",
+   "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 14.3,
-   "tokens_est": 136,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 26.2,
+   "tokens_est": 943,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r1-reverse-1",
@@ -7316,7 +7292,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 23.0,
+   "latency_ms": 21.2,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -7327,18 +7303,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
+   "passed": false,
+   "reason": "out1.txt was not created",
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
+    503,
     503
    ],
-   "error": null,
-   "latency_ms": 18.0,
-   "tokens_est": 644,
-   "cost_usd": 0
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 14.7,
+   "tokens_est": 135,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r1-first-1",
@@ -7354,7 +7341,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.6,
+   "latency_ms": 12.1,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -7365,19 +7352,30 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": true,
-   "reason": "ok",
-   "steps": 5,
+   "passed": false,
+   "reason": "out1.txt was not created",
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
+    503,
     503
    ],
-   "error": null,
-   "latency_ms": 23.1,
-   "tokens_est": 593,
-   "cost_usd": 0
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 19.7,
+   "tokens_est": 134,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r1-replace-1",
@@ -7393,7 +7391,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 14.4,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -7404,29 +7402,18 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": false,
-   "reason": "out1.txt was not created",
-   "steps": 2,
+   "passed": true,
+   "reason": "ok",
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.7,
-   "tokens_est": 0,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 17.9,
+   "tokens_est": 611,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r1-max-1",
@@ -7442,7 +7429,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.3,
+   "latency_ms": 20.3,
    "tokens_est": 891,
    "cost_usd": 0
   },
@@ -7453,19 +7440,30 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": true,
-   "reason": "ok",
-   "steps": 5,
+   "passed": false,
+   "reason": "out2.txt was not created",
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
+    503,
     503
    ],
-   "error": null,
-   "latency_ms": 21.0,
-   "tokens_est": 634,
-   "cost_usd": 0
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 20.7,
+   "tokens_est": 131,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r1-upper-2",
@@ -7474,29 +7472,18 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": false,
-   "reason": "out2.txt was not created",
-   "steps": 3,
+   "passed": true,
+   "reason": "ok",
+   "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 1,
    "gateway_errors": [
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 16.3,
-   "tokens_est": 133,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1: agent reported bad_output",
-    "inferred": [
-     {
-      "cause": "agent or model logic error; no infrastructure fault observed at or before this step",
-      "confidence": "low",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 23.1,
+   "tokens_est": 899,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r1-lines-2",
@@ -7507,15 +7494,14 @@
    "repeat": 1,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
    "error": null,
-   "latency_ms": 19.9,
+   "latency_ms": 17.8,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -7537,15 +7523,15 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 28.6,
+   "latency_ms": 30.4,
    "tokens_est": 569,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 1: agent reported bad_output",
     "inferred": [
      {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
+      "cause": "agent or model logic error; no infrastructure fault observed at or before this step",
+      "confidence": "low",
       "confirmed": false
      }
     ]
@@ -7559,20 +7545,21 @@
    "mode": "protections_off",
    "repeat": 1,
    "passed": false,
-   "reason": "ok",
+   "reason": "out2.txt was not created",
    "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
+    503,
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 23.2,
-   "tokens_est": 596,
+   "latency_ms": 24.2,
+   "tokens_est": 334,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 4 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
     "inferred": [
      {
       "cause": "every available provider failed (mock-agent-a)",
@@ -7591,14 +7578,12 @@
    "repeat": 1,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
+   "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.0,
+   "latency_ms": 13.5,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -7609,30 +7594,18 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 1,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 22.5,
-   "tokens_est": 349,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 18.1,
+   "tokens_est": 655,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r1-first-2",
@@ -7643,15 +7616,14 @@
    "repeat": 1,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
    "error": null,
-   "latency_ms": 19.4,
+   "latency_ms": 17.8,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -7671,7 +7643,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 16.9,
+   "latency_ms": 15.8,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -7689,7 +7661,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.9,
+   "latency_ms": 12.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -7702,12 +7674,16 @@
    "repeat": 1,
    "passed": true,
    "reason": "ok",
-   "steps": 3,
+   "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503,
+    503,
+    503
+   ],
    "error": null,
-   "latency_ms": 12.8,
+   "latency_ms": 14.5,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -7720,14 +7696,12 @@
    "repeat": 1,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
+   "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.8,
+   "latency_ms": 10.1,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -7747,7 +7721,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 13.0,
+   "latency_ms": 16.3,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -7767,7 +7741,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 19.7,
+   "latency_ms": 20.1,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -7788,7 +7762,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 24.5,
+   "latency_ms": 20.9,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -7799,16 +7773,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
-   "passed": true,
+   "passed": false,
    "reason": "ok",
-   "steps": 3,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 14.5,
-   "tokens_est": 609,
-   "cost_usd": 0
+   "gateway_errors": [
+    503,
+    503
+   ],
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 20.2,
+   "tokens_est": 338,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 3 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r2-concat-1",
@@ -7819,15 +7806,14 @@
    "repeat": 2,
    "passed": true,
    "reason": "ok",
-   "steps": 6,
+   "steps": 5,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
    "error": null,
-   "latency_ms": 25.8,
+   "latency_ms": 24.1,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -7840,15 +7826,14 @@
    "repeat": 2,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
    "error": null,
-   "latency_ms": 19.4,
+   "latency_ms": 17.3,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -7856,46 +7841,6 @@
    "run_id": "flaky_provider-protections_off-r2-sort-1",
    "task": "sort-1",
    "kind": "sort_lines",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 2,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
-   "tool_errors": 0,
-   "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
-   "error": null,
-   "latency_ms": 16.6,
-   "tokens_est": 644,
-   "cost_usd": 0
-  },
-  {
-   "run_id": "flaky_provider-protections_off-r2-first-1",
-   "task": "first-1",
-   "kind": "first_line",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 2,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
-   "tool_errors": 0,
-   "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
-   "error": null,
-   "latency_ms": 17.9,
-   "tokens_est": 610,
-   "cost_usd": 0
-  },
-  {
-   "run_id": "flaky_provider-protections_off-r2-filecount-1",
-   "task": "filecount-1",
-   "kind": "file_count",
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
@@ -7910,8 +7855,57 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 21.2,
-   "tokens_est": 329,
+   "latency_ms": 26.7,
+   "tokens_est": 345,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r2-first-1",
+   "task": "first-1",
+   "kind": "first_line",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 2,
+   "passed": true,
+   "reason": "ok",
+   "steps": 3,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [],
+   "error": null,
+   "latency_ms": 14.0,
+   "tokens_est": 610,
+   "cost_usd": 0
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r2-filecount-1",
+   "task": "filecount-1",
+   "kind": "file_count",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 2,
+   "passed": false,
+   "reason": "out1.txt was not created",
+   "steps": 2,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [
+    503,
+    503
+   ],
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 11.6,
+   "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
     "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
@@ -7931,29 +7925,16 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
-   "passed": false,
-   "reason": "out1.txt was not created",
-   "steps": 2,
+   "passed": true,
+   "reason": "ok",
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503,
-    503
-   ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 10.9,
-   "tokens_est": 0,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "gateway_errors": [],
+   "error": null,
+   "latency_ms": 14.2,
+   "tokens_est": 692,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r2-sum-1",
@@ -7962,30 +7943,16 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 3,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [
-    503,
-    503,
-    503
-   ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 23.7,
-   "tokens_est": 340,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
-    "inferred": [
-     {
-      "cause": "every available provider failed (mock-agent-a)",
-      "confidence": "high",
-      "confirmed": false
-     }
-    ]
-   }
+   "gateway_errors": [],
+   "error": null,
+   "latency_ms": 13.5,
+   "tokens_est": 611,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r2-max-1",
@@ -8001,7 +7968,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 12.6,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -8012,16 +7979,29 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
-   "tool_errors": 1,
+   "passed": false,
+   "reason": "out2.txt was not created",
+   "steps": 2,
+   "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 19.9,
-   "tokens_est": 950,
-   "cost_usd": 0
+   "gateway_errors": [
+    503,
+    503
+   ],
+   "error": "gateway failed (503) after 2 tries",
+   "latency_ms": 11.6,
+   "tokens_est": 0,
+   "cost_usd": 0,
+   "diagnosis": {
+    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "inferred": [
+     {
+      "cause": "every available provider failed (mock-agent-a)",
+      "confidence": "high",
+      "confirmed": false
+     }
+    ]
+   }
   },
   {
    "run_id": "flaky_provider-protections_off-r2-upper-2",
@@ -8032,15 +8012,14 @@
    "repeat": 2,
    "passed": true,
    "reason": "ok",
-   "steps": 5,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
-    503,
     503
    ],
    "error": null,
-   "latency_ms": 22.4,
+   "latency_ms": 17.3,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -8061,7 +8040,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 22.5,
+   "latency_ms": 23.6,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -8084,12 +8063,14 @@
    "repeat": 2,
    "passed": true,
    "reason": "ok",
-   "steps": 3,
+   "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503
+   ],
    "error": null,
-   "latency_ms": 11.0,
+   "latency_ms": 17.8,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -8110,7 +8091,7 @@
     503
    ],
    "error": null,
-   "latency_ms": 26.7,
+   "latency_ms": 26.8,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -8121,30 +8102,19 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
-   "passed": false,
+   "passed": true,
    "reason": "ok",
    "steps": 6,
    "tool_errors": 0,
    "bad_outputs": 1,
    "gateway_errors": [
     503,
-    503,
     503
    ],
-   "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 26.8,
-   "tokens_est": 602,
-   "cost_usd": 0,
-   "diagnosis": {
-    "first_observed_failure": "step 2: agent reported bad_output",
-    "inferred": [
-     {
-      "cause": "agent or model logic error; no infrastructure fault observed at or before this step",
-      "confidence": "low",
-      "confirmed": false
-     }
-    ]
-   }
+   "error": null,
+   "latency_ms": 26.2,
+   "tokens_est": 948,
+   "cost_usd": 0
   },
   {
    "run_id": "flaky_provider-protections_off-r2-sort-2",
@@ -8153,22 +8123,61 @@
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
+   "passed": true,
+   "reason": "ok",
+   "steps": 4,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [
+    503
+   ],
+   "error": null,
+   "latency_ms": 17.3,
+   "tokens_est": 655,
+   "cost_usd": 0
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r2-first-2",
+   "task": "first-2",
+   "kind": "first_line",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 2,
+   "passed": true,
+   "reason": "ok",
+   "steps": 4,
+   "tool_errors": 0,
+   "bad_outputs": 0,
+   "gateway_errors": [
+    503
+   ],
+   "error": null,
+   "latency_ms": 18.2,
+   "tokens_est": 617,
+   "cost_usd": 0
+  },
+  {
+   "run_id": "flaky_provider-protections_off-r2-filecount-2",
+   "task": "filecount-2",
+   "kind": "file_count",
+   "scenario": "flaky_provider",
+   "mode": "protections_off",
+   "repeat": 2,
    "passed": false,
-   "reason": "out2.txt was not created",
+   "reason": "ok",
    "steps": 4,
    "tool_errors": 0,
    "bad_outputs": 0,
    "gateway_errors": [
     503,
-    503,
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 20.2,
-   "tokens_est": 135,
+   "latency_ms": 19.1,
+   "tokens_est": 333,
    "cost_usd": 0,
    "diagnosis": {
-    "first_observed_failure": "step 1 returned HTTP 503 (all_providers_down)",
+    "first_observed_failure": "step 3 returned HTTP 503 (all_providers_down)",
     "inferred": [
      {
       "cause": "every available provider failed (mock-agent-a)",
@@ -8179,25 +8188,25 @@
    }
   },
   {
-   "run_id": "flaky_provider-protections_off-r2-first-2",
-   "task": "first-2",
-   "kind": "first_line",
+   "run_id": "flaky_provider-protections_off-r2-replace-2",
+   "task": "replace-2",
+   "kind": "replace_word",
    "scenario": "flaky_provider",
    "mode": "protections_off",
    "repeat": 2,
    "passed": false,
-   "reason": "ok",
+   "reason": "out2.txt was not created",
    "steps": 5,
    "tool_errors": 0,
-   "bad_outputs": 0,
+   "bad_outputs": 1,
    "gateway_errors": [
     503,
     503,
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 22.9,
-   "tokens_est": 339,
+   "latency_ms": 19.1,
+   "tokens_est": 383,
    "cost_usd": 0,
    "diagnosis": {
     "first_observed_failure": "step 2 returned HTTP 503 (all_providers_down)",
@@ -8211,44 +8220,6 @@
    }
   },
   {
-   "run_id": "flaky_provider-protections_off-r2-filecount-2",
-   "task": "filecount-2",
-   "kind": "file_count",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 2,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
-   "tool_errors": 0,
-   "bad_outputs": 0,
-   "gateway_errors": [
-    503
-   ],
-   "error": null,
-   "latency_ms": 16.5,
-   "tokens_est": 601,
-   "cost_usd": 0
-  },
-  {
-   "run_id": "flaky_provider-protections_off-r2-replace-2",
-   "task": "replace-2",
-   "kind": "replace_word",
-   "scenario": "flaky_provider",
-   "mode": "protections_off",
-   "repeat": 2,
-   "passed": true,
-   "reason": "ok",
-   "steps": 4,
-   "tool_errors": 0,
-   "bad_outputs": 1,
-   "gateway_errors": [],
-   "error": null,
-   "latency_ms": 18.0,
-   "tokens_est": 1011,
-   "cost_usd": 0
-  },
-  {
    "run_id": "flaky_provider-protections_off-r2-sum-2",
    "task": "sum-2",
    "kind": "sum_numbers",
@@ -8257,12 +8228,15 @@
    "repeat": 2,
    "passed": true,
    "reason": "ok",
-   "steps": 4,
+   "steps": 6,
    "tool_errors": 1,
    "bad_outputs": 0,
-   "gateway_errors": [],
+   "gateway_errors": [
+    503,
+    503
+   ],
    "error": null,
-   "latency_ms": 17.0,
+   "latency_ms": 14.1,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -8280,7 +8254,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.1,
+   "latency_ms": 9.3,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -8298,7 +8272,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 27.7,
+   "latency_ms": 24.0,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -8316,7 +8290,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.7,
+   "latency_ms": 20.0,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -8334,7 +8308,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 23.7,
+   "latency_ms": 18.8,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -8352,7 +8326,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.7,
+   "latency_ms": 28.3,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -8370,7 +8344,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 36.6,
+   "latency_ms": 37.9,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -8388,7 +8362,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 43.5,
+   "latency_ms": 16.1,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -8406,7 +8380,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.4,
+   "latency_ms": 7.1,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -8424,7 +8398,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.0,
+   "latency_ms": 7.6,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -8442,7 +8416,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.5,
+   "latency_ms": 24.3,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -8460,7 +8434,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 2.3,
+   "latency_ms": 2.4,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -8478,7 +8452,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 38.6,
+   "latency_ms": 18.3,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -8496,7 +8470,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 53.9,
+   "latency_ms": 41.4,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -8514,7 +8488,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.3,
+   "latency_ms": 27.0,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -8532,7 +8506,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 38.6,
+   "latency_ms": 18.1,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -8550,7 +8524,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 5.8,
+   "latency_ms": 31.6,
    "tokens_est": 905,
    "cost_usd": 0
   },
@@ -8568,7 +8542,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 3.7,
+   "latency_ms": 23.6,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -8586,7 +8560,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 48.3,
+   "latency_ms": 31.3,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -8604,7 +8578,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.7,
+   "latency_ms": 21.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -8622,7 +8596,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 9.4,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -8640,7 +8614,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 39.7,
+   "latency_ms": 8.2,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -8658,7 +8632,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 35.7,
+   "latency_ms": 15.0,
    "tokens_est": 843,
    "cost_usd": 0
   },
@@ -8676,7 +8650,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.5,
+   "latency_ms": 10.5,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -8694,7 +8668,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 4.2,
+   "latency_ms": 11.6,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -8712,7 +8686,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 39.6,
+   "latency_ms": 9.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -8730,7 +8704,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.9,
+   "latency_ms": 31.2,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -8748,7 +8722,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.1,
+   "latency_ms": 27.3,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -8766,7 +8740,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 31.5,
+   "latency_ms": 37.5,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -8784,7 +8758,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 23.2,
+   "latency_ms": 8.8,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -8802,7 +8776,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 43.9,
+   "latency_ms": 10.2,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -8820,7 +8794,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.9,
+   "latency_ms": 32.5,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -8838,7 +8812,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.0,
+   "latency_ms": 22.5,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -8856,7 +8830,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.5,
+   "latency_ms": 45.3,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -8874,7 +8848,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.7,
+   "latency_ms": 3.3,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -8892,7 +8866,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 2.4,
+   "latency_ms": 21.2,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -8910,7 +8884,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 34.3,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -8928,7 +8902,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 39.8,
+   "latency_ms": 29.7,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -8946,7 +8920,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 30.0,
+   "latency_ms": 15.9,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -8964,7 +8938,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 23.0,
+   "latency_ms": 32.8,
    "tokens_est": 867,
    "cost_usd": 0
   },
@@ -8982,7 +8956,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 27.0,
+   "latency_ms": 19.7,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -9000,7 +8974,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.5,
+   "latency_ms": 4.8,
    "tokens_est": 858,
    "cost_usd": 0
   },
@@ -9018,7 +8992,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.1,
+   "latency_ms": 27.6,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -9036,7 +9010,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 62.6,
+   "latency_ms": 27.2,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -9054,7 +9028,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.7,
+   "latency_ms": 6.1,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -9072,7 +9046,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.8,
+   "latency_ms": 15.4,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -9090,7 +9064,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 5.8,
+   "latency_ms": 11.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -9108,7 +9082,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.8,
+   "latency_ms": 12.0,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -9126,7 +9100,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.6,
+   "latency_ms": 12.3,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -9144,7 +9118,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.5,
+   "latency_ms": 10.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -9162,7 +9136,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.5,
+   "latency_ms": 43.0,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -9180,7 +9154,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.5,
+   "latency_ms": 21.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -9198,7 +9172,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.1,
+   "latency_ms": 43.6,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -9216,7 +9190,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.6,
+   "latency_ms": 8.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -9234,7 +9208,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.3,
+   "latency_ms": 19.8,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -9252,7 +9226,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.7,
+   "latency_ms": 47.5,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -9270,7 +9244,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.2,
+   "latency_ms": 7.7,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -9288,7 +9262,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.3,
+   "latency_ms": 20.6,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -9306,7 +9280,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 2.7,
+   "latency_ms": 41.4,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -9324,7 +9298,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 38.8,
+   "latency_ms": 2.4,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -9342,7 +9316,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.4,
+   "latency_ms": 19.4,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -9360,7 +9334,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 27.3,
+   "latency_ms": 8.3,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -9378,7 +9352,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 29.8,
+   "latency_ms": 33.7,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -9396,7 +9370,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 8.3,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -9414,7 +9388,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.3,
+   "latency_ms": 16.4,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -9442,7 +9416,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 32.7,
+   "latency_ms": 27.3,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -9460,7 +9434,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 34.2,
+   "latency_ms": 19.8,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -9478,7 +9452,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.3,
+   "latency_ms": 52.6,
    "tokens_est": 926,
    "cost_usd": 0
   },
@@ -9496,7 +9470,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.9,
+   "latency_ms": 15.7,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -9532,7 +9506,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 33.0,
+   "latency_ms": 5.0,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -9550,7 +9524,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 40.1,
+   "latency_ms": 28.0,
    "tokens_est": 990,
    "cost_usd": 0
   },
@@ -9568,7 +9542,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 4.8,
+   "latency_ms": 27.4,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -9586,7 +9560,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 29.7,
+   "latency_ms": 33.8,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -9607,7 +9581,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 421.1,
+   "latency_ms": 420.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9638,7 +9612,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 441.0,
+   "latency_ms": 442.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9669,7 +9643,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 437.6,
+   "latency_ms": 431.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9700,7 +9674,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 443.2,
+   "latency_ms": 442.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9731,7 +9705,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 426.1,
+   "latency_ms": 431.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9762,7 +9736,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 433.5,
+   "latency_ms": 432.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9793,7 +9767,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 441.7,
+   "latency_ms": 441.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9824,7 +9798,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 442.2,
+   "latency_ms": 444.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9886,7 +9860,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 418.9,
+   "latency_ms": 430.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9917,7 +9891,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 419.1,
+   "latency_ms": 427.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9948,7 +9922,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 421.2,
+   "latency_ms": 427.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -9979,7 +9953,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 422.7,
+   "latency_ms": 427.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10010,7 +9984,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 424.9,
+   "latency_ms": 427.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10041,7 +10015,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 422.7,
+   "latency_ms": 429.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10072,7 +10046,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 423.7,
+   "latency_ms": 428.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10103,7 +10077,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 415.1,
+   "latency_ms": 416.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10134,7 +10108,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.8,
+   "latency_ms": 430.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10165,7 +10139,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 409.1,
+   "latency_ms": 436.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10196,7 +10170,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 408.5,
+   "latency_ms": 436.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10227,7 +10201,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 408.5,
+   "latency_ms": 434.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10258,7 +10232,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.6,
+   "latency_ms": 433.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10289,7 +10263,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.3,
+   "latency_ms": 433.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10320,7 +10294,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 413.4,
+   "latency_ms": 433.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10351,7 +10325,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 450.8,
+   "latency_ms": 428.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10382,7 +10356,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 448.6,
+   "latency_ms": 434.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10413,7 +10387,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 438.0,
+   "latency_ms": 443.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10444,7 +10418,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 448.3,
+   "latency_ms": 434.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10475,7 +10449,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 431.1,
+   "latency_ms": 436.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10506,7 +10480,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 442.5,
+   "latency_ms": 438.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10537,7 +10511,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 444.2,
+   "latency_ms": 436.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10568,7 +10542,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 418.7,
+   "latency_ms": 435.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10599,7 +10573,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 413.2,
+   "latency_ms": 413.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10630,7 +10604,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 414.6,
+   "latency_ms": 414.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10661,7 +10635,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 416.2,
+   "latency_ms": 413.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10723,7 +10697,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 417.0,
+   "latency_ms": 414.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10754,7 +10728,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 419.4,
+   "latency_ms": 415.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10785,7 +10759,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 420.6,
+   "latency_ms": 417.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10816,7 +10790,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 419.3,
+   "latency_ms": 416.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10847,7 +10821,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.3,
+   "latency_ms": 414.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10878,7 +10852,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.2,
+   "latency_ms": 414.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10909,7 +10883,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 409.4,
+   "latency_ms": 412.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10940,7 +10914,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 408.5,
+   "latency_ms": 410.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -10971,7 +10945,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 407.1,
+   "latency_ms": 411.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11002,7 +10976,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 409.0,
+   "latency_ms": 414.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11033,7 +11007,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 413.4,
+   "latency_ms": 414.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11064,7 +11038,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 411.5,
+   "latency_ms": 414.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11095,7 +11069,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 424.2,
+   "latency_ms": 423.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11126,7 +11100,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 447.9,
+   "latency_ms": 434.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11157,7 +11131,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 438.9,
+   "latency_ms": 434.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11188,7 +11162,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 439.9,
+   "latency_ms": 448.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11219,7 +11193,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 429.1,
+   "latency_ms": 439.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11250,7 +11224,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 436.6,
+   "latency_ms": 429.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11281,7 +11255,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 437.4,
+   "latency_ms": 446.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11312,7 +11286,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 438.6,
+   "latency_ms": 443.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11343,7 +11317,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.0,
+   "latency_ms": 415.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11374,7 +11348,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 413.3,
+   "latency_ms": 424.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11405,7 +11379,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 412.7,
+   "latency_ms": 412.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11436,7 +11410,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 416.4,
+   "latency_ms": 420.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11467,7 +11441,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 418.7,
+   "latency_ms": 425.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11498,7 +11472,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 426.3,
+   "latency_ms": 429.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11529,7 +11503,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 426.5,
+   "latency_ms": 423.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11560,7 +11534,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 426.1,
+   "latency_ms": 422.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11591,7 +11565,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 413.1,
+   "latency_ms": 413.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11622,7 +11596,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 410.2,
+   "latency_ms": 409.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11653,7 +11627,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 406.9,
+   "latency_ms": 413.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11684,7 +11658,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 410.4,
+   "latency_ms": 414.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11715,7 +11689,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 407.9,
+   "latency_ms": 413.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11746,7 +11720,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 406.1,
+   "latency_ms": 416.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11777,7 +11751,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 407.2,
+   "latency_ms": 410.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11808,7 +11782,7 @@
     503
    ],
    "error": "gateway failed (503) after 2 tries",
-   "latency_ms": 408.9,
+   "latency_ms": 412.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -11836,7 +11810,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 513.6,
+   "latency_ms": 179.0,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -11854,7 +11828,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 552.2,
+   "latency_ms": 552.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -11872,7 +11846,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 515.8,
+   "latency_ms": 523.4,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -11890,7 +11864,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 513.4,
+   "latency_ms": 508.6,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -11908,7 +11882,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 525.5,
+   "latency_ms": 526.9,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -11926,7 +11900,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 514.8,
+   "latency_ms": 518.2,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -11944,7 +11918,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 514.7,
+   "latency_ms": 509.6,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -11962,7 +11936,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 168.8,
+   "latency_ms": 499.3,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -11980,7 +11954,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 418.4,
+   "latency_ms": 425.6,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -11998,7 +11972,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.3,
+   "latency_ms": 28.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -12016,7 +11990,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 20.1,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -12034,7 +12008,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 28.0,
+   "latency_ms": 26.3,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -12052,7 +12026,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.8,
+   "latency_ms": 18.0,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -12070,7 +12044,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.5,
+   "latency_ms": 17.0,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -12088,7 +12062,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 28.0,
+   "latency_ms": 24.9,
    "tokens_est": 905,
    "cost_usd": 0
   },
@@ -12106,7 +12080,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.2,
+   "latency_ms": 19.4,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -12124,7 +12098,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.4,
+   "latency_ms": 24.2,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -12142,7 +12116,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.3,
+   "latency_ms": 18.9,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -12160,7 +12134,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.0,
+   "latency_ms": 17.7,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -12178,7 +12152,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.7,
+   "latency_ms": 19.4,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -12196,7 +12170,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.0,
+   "latency_ms": 17.5,
    "tokens_est": 843,
    "cost_usd": 0
   },
@@ -12214,7 +12188,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.5,
+   "latency_ms": 13.7,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -12232,7 +12206,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 10.8,
+   "latency_ms": 10.7,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -12250,7 +12224,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.4,
+   "latency_ms": 6.8,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -12268,7 +12242,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 535.2,
+   "latency_ms": 166.4,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -12286,7 +12260,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 529.4,
+   "latency_ms": 544.5,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -12304,7 +12278,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 501.8,
+   "latency_ms": 522.4,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -12322,7 +12296,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 500.1,
+   "latency_ms": 518.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -12340,7 +12314,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 518.5,
+   "latency_ms": 529.1,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -12358,7 +12332,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 498.3,
+   "latency_ms": 520.7,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -12376,7 +12350,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 540.0,
+   "latency_ms": 515.8,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -12394,7 +12368,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 493.1,
+   "latency_ms": 513.0,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -12412,7 +12386,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.5,
+   "latency_ms": 415.4,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -12430,7 +12404,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 27.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -12448,7 +12422,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.6,
+   "latency_ms": 24.2,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -12466,7 +12440,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.6,
+   "latency_ms": 27.5,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -12484,7 +12458,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.4,
+   "latency_ms": 22.1,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -12502,7 +12476,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 28.9,
+   "latency_ms": 28.1,
    "tokens_est": 867,
    "cost_usd": 0
   },
@@ -12520,7 +12494,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.6,
+   "latency_ms": 19.3,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -12538,7 +12512,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.7,
+   "latency_ms": 21.8,
    "tokens_est": 858,
    "cost_usd": 0
   },
@@ -12556,7 +12530,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 23.3,
+   "latency_ms": 23.7,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -12574,7 +12548,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.1,
+   "latency_ms": 16.6,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -12592,7 +12566,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.4,
+   "latency_ms": 14.7,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -12610,7 +12584,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.8,
+   "latency_ms": 15.9,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -12628,7 +12602,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.9,
+   "latency_ms": 13.6,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -12646,7 +12620,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.2,
+   "latency_ms": 12.0,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -12664,7 +12638,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 9.2,
+   "latency_ms": 6.2,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -12682,7 +12656,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 7.8,
+   "latency_ms": 5.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -12700,7 +12674,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 504.2,
+   "latency_ms": 505.9,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -12718,7 +12692,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 534.5,
+   "latency_ms": 543.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -12736,7 +12710,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 483.4,
+   "latency_ms": 502.1,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -12754,7 +12728,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 504.2,
+   "latency_ms": 502.6,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -12772,7 +12746,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 512.3,
+   "latency_ms": 497.3,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -12790,7 +12764,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 533.1,
+   "latency_ms": 540.1,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -12826,7 +12800,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 529.6,
+   "latency_ms": 532.2,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -12844,7 +12818,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 27.5,
+   "latency_ms": 24.1,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -12862,7 +12836,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.1,
+   "latency_ms": 20.5,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -12880,7 +12854,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.8,
+   "latency_ms": 21.1,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -12898,7 +12872,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.5,
+   "latency_ms": 20.7,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -12916,7 +12890,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.8,
+   "latency_ms": 24.4,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -12934,7 +12908,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.8,
+   "latency_ms": 20.5,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -12952,7 +12926,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.6,
+   "latency_ms": 20.0,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -12980,7 +12954,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.0,
+   "latency_ms": 18.5,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -12998,7 +12972,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.1,
+   "latency_ms": 22.7,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -13016,7 +12990,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.8,
+   "latency_ms": 23.3,
    "tokens_est": 926,
    "cost_usd": 0
   },
@@ -13034,7 +13008,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.2,
+   "latency_ms": 19.7,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -13052,7 +13026,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.3,
+   "latency_ms": 15.9,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -13070,7 +13044,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.0,
+   "latency_ms": 15.0,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -13088,7 +13062,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.6,
+   "latency_ms": 16.7,
    "tokens_est": 990,
    "cost_usd": 0
   },
@@ -13106,7 +13080,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.6,
+   "latency_ms": 13.1,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -13142,7 +13116,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.5,
+   "latency_ms": 111.3,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -13170,7 +13144,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 108.1,
+   "latency_ms": 106.0,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -13198,7 +13172,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.8,
+   "latency_ms": 102.5,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13226,7 +13200,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 97.6,
+   "latency_ms": 102.3,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13254,7 +13228,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 99.7,
+   "latency_ms": 100.9,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -13282,7 +13256,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.4,
+   "latency_ms": 101.8,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -13310,7 +13284,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 99.5,
+   "latency_ms": 107.6,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -13338,7 +13312,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 106.0,
+   "latency_ms": 103.9,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -13366,7 +13340,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.7,
+   "latency_ms": 108.3,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -13394,7 +13368,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 107.5,
+   "latency_ms": 116.0,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -13422,7 +13396,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.0,
+   "latency_ms": 101.3,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -13450,7 +13424,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.3,
+   "latency_ms": 109.1,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -13478,7 +13452,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.5,
+   "latency_ms": 108.8,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -13506,7 +13480,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.0,
+   "latency_ms": 103.0,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -13534,7 +13508,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 109.2,
+   "latency_ms": 107.5,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13562,7 +13536,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 109.8,
+   "latency_ms": 98.3,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13590,7 +13564,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 109.1,
+   "latency_ms": 104.6,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -13618,7 +13592,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.2,
+   "latency_ms": 108.6,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -13646,7 +13620,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.4,
+   "latency_ms": 110.2,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -13674,7 +13648,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.4,
+   "latency_ms": 105.7,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -13702,7 +13676,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.4,
+   "latency_ms": 106.5,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -13730,7 +13704,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.7,
+   "latency_ms": 107.0,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -13758,7 +13732,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 98.8,
+   "latency_ms": 105.0,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -13786,7 +13760,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 97.1,
+   "latency_ms": 104.5,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -13814,7 +13788,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 129.6,
+   "latency_ms": 142.8,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -13842,7 +13816,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 123.0,
+   "latency_ms": 132.0,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -13870,7 +13844,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 120.9,
+   "latency_ms": 140.7,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13898,7 +13872,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 120.6,
+   "latency_ms": 128.1,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -13926,7 +13900,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 122.9,
+   "latency_ms": 136.2,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -13954,7 +13928,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 109.0,
+   "latency_ms": 135.5,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -13982,7 +13956,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 121.8,
+   "latency_ms": 130.7,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -14010,7 +13984,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 117.5,
+   "latency_ms": 133.2,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -14038,7 +14012,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 112.9,
+   "latency_ms": 104.0,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -14066,7 +14040,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.3,
+   "latency_ms": 113.9,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -14094,7 +14068,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 107.1,
+   "latency_ms": 93.4,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -14122,7 +14096,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 99.6,
+   "latency_ms": 115.2,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -14150,7 +14124,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.2,
+   "latency_ms": 110.7,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -14178,7 +14152,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 106.5,
+   "latency_ms": 107.8,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -14206,7 +14180,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 108.5,
+   "latency_ms": 106.5,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -14234,7 +14208,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 98.9,
+   "latency_ms": 103.9,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -14262,7 +14236,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 100.9,
+   "latency_ms": 114.2,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -14290,7 +14264,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 106.0,
+   "latency_ms": 105.4,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -14318,7 +14292,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.5,
+   "latency_ms": 110.4,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -14346,7 +14320,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.7,
+   "latency_ms": 107.5,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -14374,7 +14348,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.6,
+   "latency_ms": 108.0,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -14402,7 +14376,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.6,
+   "latency_ms": 107.3,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -14430,7 +14404,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 100.9,
+   "latency_ms": 108.0,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -14458,7 +14432,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.1,
+   "latency_ms": 106.0,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -14486,7 +14460,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.6,
+   "latency_ms": 111.1,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -14514,7 +14488,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.5,
+   "latency_ms": 110.2,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -14570,7 +14544,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 98.0,
+   "latency_ms": 105.9,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -14598,7 +14572,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.0,
+   "latency_ms": 101.3,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -14626,7 +14600,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 106.8,
+   "latency_ms": 101.5,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -14654,7 +14628,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.4,
+   "latency_ms": 101.7,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -14682,7 +14656,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.8,
+   "latency_ms": 109.5,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -14710,7 +14684,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.6,
+   "latency_ms": 108.0,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -14738,7 +14712,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 110.8,
+   "latency_ms": 109.8,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -14766,7 +14740,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.8,
+   "latency_ms": 108.8,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -14794,7 +14768,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.7,
+   "latency_ms": 109.3,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -14822,7 +14796,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.0,
+   "latency_ms": 113.0,
    "tokens_est": 5908,
    "cost_usd": 0,
    "diagnosis": {
@@ -14850,7 +14824,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 112.8,
+   "latency_ms": 111.3,
    "tokens_est": 5933,
    "cost_usd": 0,
    "diagnosis": {
@@ -14878,7 +14852,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.6,
+   "latency_ms": 113.1,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -14906,7 +14880,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.1,
+   "latency_ms": 105.4,
    "tokens_est": 5971,
    "cost_usd": 0,
    "diagnosis": {
@@ -14934,7 +14908,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 105.7,
+   "latency_ms": 117.1,
    "tokens_est": 5975,
    "cost_usd": 0,
    "diagnosis": {
@@ -14962,7 +14936,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 102.1,
+   "latency_ms": 117.8,
    "tokens_est": 5957,
    "cost_usd": 0,
    "diagnosis": {
@@ -14990,7 +14964,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 104.6,
+   "latency_ms": 116.0,
    "tokens_est": 5961,
    "cost_usd": 0,
    "diagnosis": {
@@ -15018,7 +14992,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.7,
+   "latency_ms": 115.6,
    "tokens_est": 5915,
    "cost_usd": 0,
    "diagnosis": {
@@ -15046,7 +15020,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.2,
+   "latency_ms": 114.5,
    "tokens_est": 5950,
    "cost_usd": 0,
    "diagnosis": {
@@ -15074,7 +15048,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 103.6,
+   "latency_ms": 116.0,
    "tokens_est": 6269,
    "cost_usd": 0,
    "diagnosis": {
@@ -15102,7 +15076,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 101.1,
+   "latency_ms": 112.9,
    "tokens_est": 6017,
    "cost_usd": 0,
    "diagnosis": {
@@ -15130,7 +15104,7 @@
    "bad_outputs": 14,
    "gateway_errors": [],
    "error": "gave up after 14 steps",
-   "latency_ms": 97.6,
+   "latency_ms": 109.7,
    "tokens_est": 5953,
    "cost_usd": 0,
    "diagnosis": {
@@ -15158,7 +15132,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.8,
+   "latency_ms": 15.6,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -15176,7 +15150,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 17.2,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -15194,7 +15168,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 15.9,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -15212,7 +15186,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 16.2,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -15230,7 +15204,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.2,
+   "latency_ms": 23.6,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -15248,7 +15222,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 15.1,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -15266,7 +15240,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 16.1,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -15284,7 +15258,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.0,
+   "latency_ms": 16.0,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -15302,7 +15276,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.9,
+   "latency_ms": 16.9,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -15320,7 +15294,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.6,
+   "latency_ms": 16.5,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -15338,7 +15312,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.5,
+   "latency_ms": 15.2,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -15356,7 +15330,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.2,
+   "latency_ms": 23.9,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -15374,7 +15348,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.3,
+   "latency_ms": 14.8,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -15392,7 +15366,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 14.8,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -15410,7 +15384,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.5,
+   "latency_ms": 21.5,
    "tokens_est": 905,
    "cost_usd": 0
   },
@@ -15428,7 +15402,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.1,
+   "latency_ms": 15.7,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -15446,7 +15420,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.1,
+   "latency_ms": 22.6,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -15464,7 +15438,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.7,
+   "latency_ms": 19.8,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -15482,7 +15456,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.2,
+   "latency_ms": 17.2,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -15500,7 +15474,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.8,
+   "latency_ms": 18.2,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -15518,7 +15492,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.4,
+   "latency_ms": 20.6,
    "tokens_est": 843,
    "cost_usd": 0
   },
@@ -15536,7 +15510,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 14.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -15554,7 +15528,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.7,
+   "latency_ms": 14.1,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -15572,7 +15546,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.7,
+   "latency_ms": 12.9,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -15590,7 +15564,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.9,
+   "latency_ms": 14.7,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -15608,7 +15582,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.8,
+   "latency_ms": 15.6,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -15626,7 +15600,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 16.3,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -15644,7 +15618,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.4,
+   "latency_ms": 14.9,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -15662,7 +15636,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.4,
+   "latency_ms": 20.3,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -15680,7 +15654,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.6,
+   "latency_ms": 15.1,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -15698,7 +15672,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.5,
+   "latency_ms": 15.1,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -15734,7 +15708,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.3,
+   "latency_ms": 16.7,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -15752,7 +15726,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.8,
+   "latency_ms": 16.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -15770,7 +15744,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.1,
+   "latency_ms": 15.5,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -15788,7 +15762,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.2,
+   "latency_ms": 23.3,
    "tokens_est": 870,
    "cost_usd": 0
   },
@@ -15806,7 +15780,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.8,
+   "latency_ms": 14.4,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -15824,7 +15798,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.9,
+   "latency_ms": 21.8,
    "tokens_est": 867,
    "cost_usd": 0
   },
@@ -15860,7 +15834,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.2,
+   "latency_ms": 22.7,
    "tokens_est": 858,
    "cost_usd": 0
   },
@@ -15878,7 +15852,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.0,
+   "latency_ms": 21.5,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -15896,7 +15870,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.9,
+   "latency_ms": 16.4,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -15914,7 +15888,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.2,
+   "latency_ms": 16.8,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -15932,7 +15906,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.9,
+   "latency_ms": 16.8,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -15950,7 +15924,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 15.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -15968,7 +15942,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 12.8,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -15986,7 +15960,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 11.5,
+   "latency_ms": 12.1,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -16004,7 +15978,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.9,
+   "latency_ms": 7.8,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -16022,7 +15996,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.3,
+   "latency_ms": 14.4,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -16040,7 +16014,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.1,
+   "latency_ms": 15.7,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -16058,7 +16032,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.1,
+   "latency_ms": 14.6,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -16076,7 +16050,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 15.6,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -16094,7 +16068,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.1,
+   "latency_ms": 22.3,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -16112,7 +16086,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.6,
+   "latency_ms": 16.2,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -16130,7 +16104,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.6,
+   "latency_ms": 15.3,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -16148,7 +16122,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 15.2,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -16184,7 +16158,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 17.5,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -16202,7 +16176,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 19.5,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -16220,7 +16194,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.3,
+   "latency_ms": 14.5,
    "tokens_est": 600,
    "cost_usd": 0
   },
@@ -16238,7 +16212,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.1,
+   "latency_ms": 23.7,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -16256,7 +16230,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.5,
+   "latency_ms": 14.1,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -16274,7 +16248,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.7,
+   "latency_ms": 15.5,
    "tokens_est": 661,
    "cost_usd": 0,
    "diagnosis": {
@@ -16302,7 +16276,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 14.4,
+   "latency_ms": 15.9,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -16320,7 +16294,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 20.9,
+   "latency_ms": 21.8,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -16338,7 +16312,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.0,
+   "latency_ms": 21.6,
    "tokens_est": 926,
    "cost_usd": 0
   },
@@ -16356,7 +16330,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.1,
+   "latency_ms": 16.4,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -16374,7 +16348,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.0,
+   "latency_ms": 15.7,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -16392,7 +16366,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.1,
+   "latency_ms": 14.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -16410,7 +16384,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.9,
+   "latency_ms": 18.1,
    "tokens_est": 990,
    "cost_usd": 0
   },
@@ -16428,7 +16402,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.4,
+   "latency_ms": 15.2,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -16446,7 +16420,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.2,
+   "latency_ms": 12.2,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -16467,7 +16441,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 18.3,
+   "latency_ms": 19.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16498,7 +16472,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 14.3,
+   "latency_ms": 13.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16529,7 +16503,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 14.2,
+   "latency_ms": 13.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16560,7 +16534,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.4,
+   "latency_ms": 12.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16591,7 +16565,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16622,7 +16596,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.1,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16653,7 +16627,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.4,
+   "latency_ms": 11.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16684,7 +16658,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 13.4,
+   "latency_ms": 11.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16715,7 +16689,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.9,
+   "latency_ms": 11.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16746,7 +16720,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.5,
+   "latency_ms": 10.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16777,7 +16751,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.3,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16808,7 +16782,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.3,
+   "latency_ms": 11.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16839,7 +16813,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.5,
+   "latency_ms": 10.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16870,7 +16844,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 11.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16901,7 +16875,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.1,
+   "latency_ms": 11.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16932,7 +16906,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.1,
+   "latency_ms": 12.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16963,7 +16937,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.7,
+   "latency_ms": 12.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -16994,7 +16968,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.4,
+   "latency_ms": 11.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17025,7 +16999,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.0,
+   "latency_ms": 10.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17056,7 +17030,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 9.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17087,7 +17061,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 9.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17118,7 +17092,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.1,
+   "latency_ms": 8.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17149,7 +17123,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.0,
+   "latency_ms": 9.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17180,7 +17154,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 7.9,
+   "latency_ms": 8.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17211,7 +17185,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 9.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17242,7 +17216,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.3,
+   "latency_ms": 14.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17273,7 +17247,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 14.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17304,7 +17278,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.4,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17335,7 +17309,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.6,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17366,7 +17340,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.2,
+   "latency_ms": 9.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17397,7 +17371,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.5,
+   "latency_ms": 8.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17428,7 +17402,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 13.4,
+   "latency_ms": 11.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17459,7 +17433,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.5,
+   "latency_ms": 11.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17490,7 +17464,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.1,
+   "latency_ms": 11.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17521,7 +17495,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.5,
+   "latency_ms": 10.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17552,7 +17526,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.6,
+   "latency_ms": 11.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17583,7 +17557,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.5,
+   "latency_ms": 10.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17614,7 +17588,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 12.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17645,7 +17619,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.0,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17676,7 +17650,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.9,
+   "latency_ms": 11.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17707,7 +17681,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.3,
+   "latency_ms": 11.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17769,7 +17743,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.5,
+   "latency_ms": 11.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17800,7 +17774,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.9,
+   "latency_ms": 10.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17831,7 +17805,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.3,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17862,7 +17836,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.7,
+   "latency_ms": 10.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17924,7 +17898,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 6.8,
+   "latency_ms": 8.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17955,7 +17929,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.8,
+   "latency_ms": 11.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -17986,7 +17960,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 9.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18017,7 +17991,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.7,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18048,7 +18022,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.1,
+   "latency_ms": 10.0,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18079,7 +18053,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.8,
+   "latency_ms": 10.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18110,7 +18084,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.8,
+   "latency_ms": 12.3,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18141,7 +18115,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.8,
+   "latency_ms": 11.5,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18172,7 +18146,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.2,
+   "latency_ms": 12.7,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18203,7 +18177,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.1,
+   "latency_ms": 12.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18234,7 +18208,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.0,
+   "latency_ms": 12.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18265,7 +18239,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.6,
+   "latency_ms": 12.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18296,7 +18270,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.6,
+   "latency_ms": 12.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18327,7 +18301,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.4,
+   "latency_ms": 13.6,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18358,7 +18332,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 12.2,
+   "latency_ms": 13.8,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18389,7 +18363,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.2,
+   "latency_ms": 13.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18451,7 +18425,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.0,
+   "latency_ms": 12.1,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18482,7 +18456,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 10.7,
+   "latency_ms": 11.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18513,7 +18487,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 11.4,
+   "latency_ms": 11.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18544,7 +18518,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.6,
+   "latency_ms": 11.9,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18575,7 +18549,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.5,
+   "latency_ms": 10.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18606,7 +18580,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 9.7,
+   "latency_ms": 9.4,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18637,7 +18611,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 8.9,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18668,7 +18642,7 @@
     599
    ],
    "error": "gateway failed (599) after 2 tries",
-   "latency_ms": 7.9,
+   "latency_ms": 9.2,
    "tokens_est": 0,
    "cost_usd": 0,
    "diagnosis": {
@@ -18698,7 +18672,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 17.0,
+   "latency_ms": 22.4,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -18718,7 +18692,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 25.9,
+   "latency_ms": 24.3,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -18738,7 +18712,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 20.6,
+   "latency_ms": 22.8,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -18758,7 +18732,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 23.3,
+   "latency_ms": 25.8,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -18778,7 +18752,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 24.7,
+   "latency_ms": 27.7,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -18798,7 +18772,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.4,
+   "latency_ms": 23.0,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -18818,7 +18792,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 21.3,
+   "latency_ms": 24.6,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -18838,7 +18812,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 22.0,
+   "latency_ms": 24.5,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -18856,7 +18830,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.3,
+   "latency_ms": 18.2,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -18874,7 +18848,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.2,
+   "latency_ms": 19.0,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -18892,7 +18866,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.4,
+   "latency_ms": 18.3,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -18910,7 +18884,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.1,
+   "latency_ms": 27.3,
    "tokens_est": 891,
    "cost_usd": 0
   },
@@ -18928,7 +18902,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.8,
+   "latency_ms": 17.4,
    "tokens_est": 634,
    "cost_usd": 0
   },
@@ -18946,7 +18920,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.8,
+   "latency_ms": 17.3,
    "tokens_est": 626,
    "cost_usd": 0
   },
@@ -18964,7 +18938,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 26.5,
+   "latency_ms": 27.4,
    "tokens_est": 936,
    "cost_usd": 0
   },
@@ -18982,7 +18956,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.9,
+   "latency_ms": 17.4,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -19000,7 +18974,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.4,
+   "latency_ms": 22.8,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -19018,7 +18992,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.2,
+   "latency_ms": 18.6,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -19036,7 +19010,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.6,
+   "latency_ms": 18.7,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -19054,7 +19028,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.2,
+   "latency_ms": 18.1,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -19072,7 +19046,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.6,
+   "latency_ms": 21.1,
    "tokens_est": 876,
    "cost_usd": 0
   },
@@ -19090,7 +19064,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.6,
+   "latency_ms": 16.7,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -19108,7 +19082,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.6,
+   "latency_ms": 12.9,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -19126,7 +19100,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.8,
+   "latency_ms": 11.4,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -19146,7 +19120,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.7,
+   "latency_ms": 20.5,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -19166,7 +19140,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 23.6,
+   "latency_ms": 23.5,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -19186,7 +19160,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 23.5,
+   "latency_ms": 22.4,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -19206,7 +19180,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 20.4,
+   "latency_ms": 24.3,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -19226,7 +19200,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 25.4,
+   "latency_ms": 26.5,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -19246,7 +19220,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.7,
+   "latency_ms": 20.0,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -19266,7 +19240,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.6,
+   "latency_ms": 21.0,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -19286,7 +19260,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 20.8,
+   "latency_ms": 23.0,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -19304,7 +19278,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.0,
+   "latency_ms": 17.6,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -19322,7 +19296,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.9,
+   "latency_ms": 17.1,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -19340,7 +19314,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.9,
+   "latency_ms": 17.6,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -19358,7 +19332,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 24.3,
+   "latency_ms": 26.8,
    "tokens_est": 891,
    "cost_usd": 0
   },
@@ -19394,7 +19368,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.0,
+   "latency_ms": 27.6,
    "tokens_est": 899,
    "cost_usd": 0
   },
@@ -19412,7 +19386,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.0,
+   "latency_ms": 16.1,
    "tokens_est": 661,
    "cost_usd": 0
   },
@@ -19430,7 +19404,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.9,
+   "latency_ms": 27.0,
    "tokens_est": 889,
    "cost_usd": 0
   },
@@ -19448,7 +19422,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 22.9,
+   "latency_ms": 23.6,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -19466,7 +19440,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.4,
+   "latency_ms": 18.8,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -19484,7 +19458,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.7,
+   "latency_ms": 18.3,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -19502,7 +19476,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.8,
+   "latency_ms": 17.7,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -19520,7 +19494,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.6,
+   "latency_ms": 17.1,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -19538,7 +19512,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 13.3,
+   "latency_ms": 12.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -19556,7 +19530,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 10.8,
    "tokens_est": 613,
    "cost_usd": 0
   },
@@ -19574,7 +19548,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 8.6,
+   "latency_ms": 9.6,
    "tokens_est": 601,
    "cost_usd": 0
   },
@@ -19594,7 +19568,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.8,
+   "latency_ms": 20.3,
    "tokens_est": 625,
    "cost_usd": 0
   },
@@ -19614,7 +19588,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 21.3,
+   "latency_ms": 23.3,
    "tokens_est": 619,
    "cost_usd": 0
   },
@@ -19634,7 +19608,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 23.6,
+   "latency_ms": 21.3,
    "tokens_est": 642,
    "cost_usd": 0
   },
@@ -19654,7 +19628,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 22.9,
+   "latency_ms": 24.1,
    "tokens_est": 609,
    "cost_usd": 0
   },
@@ -19674,7 +19648,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 24.5,
+   "latency_ms": 26.6,
    "tokens_est": 943,
    "cost_usd": 0
   },
@@ -19694,7 +19668,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 19.2,
+   "latency_ms": 21.0,
    "tokens_est": 636,
    "cost_usd": 0
   },
@@ -19714,7 +19688,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 20.6,
+   "latency_ms": 22.9,
    "tokens_est": 644,
    "cost_usd": 0
   },
@@ -19734,7 +19708,7 @@
     599
    ],
    "error": null,
-   "latency_ms": 21.7,
+   "latency_ms": 22.8,
    "tokens_est": 610,
    "cost_usd": 0
   },
@@ -19752,7 +19726,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.2,
+   "latency_ms": 17.8,
    "tokens_est": 593,
    "cost_usd": 0
   },
@@ -19770,7 +19744,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 17.6,
+   "latency_ms": 16.9,
    "tokens_est": 692,
    "cost_usd": 0
   },
@@ -19788,7 +19762,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.5,
+   "latency_ms": 17.2,
    "tokens_est": 611,
    "cost_usd": 0
   },
@@ -19824,7 +19798,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 25.2,
+   "latency_ms": 26.4,
    "tokens_est": 950,
    "cost_usd": 0
   },
@@ -19888,7 +19862,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.7,
+   "latency_ms": 16.9,
    "tokens_est": 614,
    "cost_usd": 0
   },
@@ -19906,7 +19880,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.4,
+   "latency_ms": 22.6,
    "tokens_est": 944,
    "cost_usd": 0
   },
@@ -19924,7 +19898,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 21.9,
+   "latency_ms": 22.5,
    "tokens_est": 948,
    "cost_usd": 0
   },
@@ -19942,7 +19916,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 16.0,
+   "latency_ms": 16.3,
    "tokens_est": 655,
    "cost_usd": 0
   },
@@ -19960,7 +19934,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 15.9,
+   "latency_ms": 16.0,
    "tokens_est": 617,
    "cost_usd": 0
   },
@@ -19996,7 +19970,7 @@
    "bad_outputs": 1,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 19.3,
+   "latency_ms": 19.7,
    "tokens_est": 1011,
    "cost_usd": 0
   },
@@ -20014,7 +19988,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 18.2,
+   "latency_ms": 18.8,
    "tokens_est": 939,
    "cost_usd": 0
   },
@@ -20032,7 +20006,7 @@
    "bad_outputs": 0,
    "gateway_errors": [],
    "error": null,
-   "latency_ms": 12.3,
+   "latency_ms": 12.0,
    "tokens_est": 601,
    "cost_usd": 0
   }
