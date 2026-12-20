@@ -18,12 +18,18 @@ from core.breaker import Breaker
 from core.chaos import MODES, ChaosProvider, ChaosSwitch
 from core.errors import AUTH
 from core.failover import route
-from core.sanitize import strip_reasoning
 from core.headers import missing_header, too_long_header
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
-from core.safety import (clamp_body, client_ip, daily_cap_wait, rate_limit_wait,
-                         real_providers_allowed, usage)
+from core.safety import (
+    clamp_body,
+    client_ip,
+    daily_cap_wait,
+    rate_limit_wait,
+    real_providers_allowed,
+    usage,
+)
+from core.sanitize import strip_reasoning
 from core.state import FallbackStore, make_redis_client
 from providers.mock import MockProvider
 from providers.openai_compat import build_real_providers

@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["frontend", ".venv", ".venv-ml"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.coverage.run]
+source = ["core"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

@@ -1,6 +1,6 @@
 """Slice 4: circuit breaker per provider."""
 from core.breaker import CLOSED, HALF_OPEN, OPEN, Breaker, BreakerState
-from core.errors import ProviderError, RATE_LIMITED, SERVER_ERROR
+from core.errors import RATE_LIMITED, SERVER_ERROR, ProviderError
 from core.failover import route
 from core.health import HealthGate, MemoryStore
 from tests.conftest import BODY, FakeProvider

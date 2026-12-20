@@ -6,8 +6,7 @@ put in the Authorization header — never logged.
 """
 import httpx
 
-from core.errors import (SERVER_ERROR, TIMEOUT, ProviderError, classify_status,
-                         parse_retry_after)
+from core.errors import SERVER_ERROR, TIMEOUT, ProviderError, classify_status, parse_retry_after
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -34,9 +33,9 @@ class OpenAICompatProvider:
                 self.url, json=payload, headers={"Authorization": f"Bearer {self._api_key}"}
             )
         except httpx.TimeoutException:
-            raise ProviderError(self.name, TIMEOUT)
+            raise ProviderError(self.name, TIMEOUT) from None
         except httpx.TransportError as e:  # DNS failure, connection refused, ...
-            raise ProviderError(self.name, SERVER_ERROR, detail=type(e).__name__)
+            raise ProviderError(self.name, SERVER_ERROR, detail=type(e).__name__) from e
 
         if resp.status_code >= 400:
             raise ProviderError(

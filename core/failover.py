@@ -43,7 +43,7 @@ class RouteResult:
     @property
     def failovers(self) -> int:
         """How many times we moved on to another provider after really calling one."""
-        called = []
+        called: list[str] = []
         for a in self.attempts:
             if not a.outcome.startswith("skipped") and (not called or called[-1] != a.provider):
                 called.append(a.provider)

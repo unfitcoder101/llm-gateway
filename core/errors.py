@@ -4,7 +4,7 @@ Providers raise ProviderError(kind=...). The failover loop only looks at
 `kind` to decide what to do next, so adding a new provider never changes
 the routing rules.
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 
 TIMEOUT = "timeout"            # connect or read timeout
@@ -50,7 +50,7 @@ def parse_retry_after(value: str | None) -> float | None:
             when = parsedate_to_datetime(value)
         except (TypeError, ValueError):
             return None
-        seconds = max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
+        seconds = max(0.0, (when - datetime.now(UTC)).total_seconds())
     if seconds < 0:
         return None
     return min(seconds, MAX_RETRY_AFTER_S)

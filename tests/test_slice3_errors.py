@@ -5,9 +5,17 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from core.errors import (AUTH, BAD_REQUEST, RATE_LIMITED, SERVER_ERROR, TIMEOUT,
-                         ProviderError, classify_status, parse_retry_after)
 from core.breaker import Breaker
+from core.errors import (
+    AUTH,
+    BAD_REQUEST,
+    RATE_LIMITED,
+    SERVER_ERROR,
+    TIMEOUT,
+    ProviderError,
+    classify_status,
+    parse_retry_after,
+)
 from core.failover import route
 from core.health import HealthGate, MemoryStore
 from main import create_app

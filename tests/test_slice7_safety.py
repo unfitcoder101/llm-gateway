@@ -8,7 +8,7 @@ from core.safety import clamp_body, client_ip, real_providers_allowed
 from core.state import FallbackStore
 from main import create_app
 from providers.mock import MockProvider
-from tests.conftest import BODY, HEADERS, PUBLIC_HEADERS, TEST_KEY, FakeProvider
+from tests.conftest import BODY, HEADERS, PUBLIC_HEADERS, FakeProvider
 from tests.test_slice6_state import DictRedis
 
 

@@ -21,7 +21,7 @@ import math
 import sys
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -132,7 +132,7 @@ def render(report, n, concurrency):
     fo = report["failover"]
     lines = [
         f"LOAD TEST ({LABEL})",
-        f"run at {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC · {n} requests per phase · "
+        f"run at {datetime.now(UTC):%Y-%m-%d %H:%M:%S} UTC · {n} requests per phase · "
         f"concurrency {concurrency}",
         "",
         "phase 1 - both mocks ok",
@@ -162,7 +162,7 @@ async def main():
         try:
             report = await run(client, args.n, args.concurrency)
         except httpx.ConnectError:
-            raise SystemExit(f"gateway not reachable at {args.url}")
+            raise SystemExit(f"gateway not reachable at {args.url}") from None
     print(report["text"])
     if args.save:
         out = Path(__file__).resolve().parent.parent / "docs" / "load-test-last-run.txt"
