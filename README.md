@@ -142,5 +142,13 @@ Reproduce results: `python -m bench.run --repeats 3 ...`, `python -m evals.route
 ## Future improvements
 Human-reviewed golden labels; feeding guardrail/JSON-validation failures into failover; sequential testing for canaries; shared cache; OpenTelemetry export; per-tenant routing policies.
 
+## Learn, demo, verify
+- Follow four requests through the code (normal, failover, broken stream, failed agent run): [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md), runnable with `python -m scripts.walkthrough <normal|failover|stream|agent>`.
+- Rewrite the core from memory: [exercises/README.md](exercises/README.md) (headers, limiter, breaker, failover loop, first-failure finder; your stub vs tests).
+- Narrated, simulated demo: `scripts/demo.sh` and [docs/DEMO.md](docs/DEMO.md) (video script, screenshot do/don't list).
+- What is proven and what is not: [docs/CLAIMS.md](docs/CLAIMS.md) (every claim mapped to a test or saved result, or marked UNVERIFIED).
+- Review golden labels yourself: `python -m evals.review --reviewer "Your Name"` (`--status` shows progress; nothing is auto-approved).
+- Real-provider baseline (you run it, it asks first): `scripts/run_real_baseline.sh`, see [docs/RUN-REAL.md](docs/RUN-REAL.md).
+
 ## More
-[docs/CONCEPTS.md](docs/CONCEPTS.md) · [LEARN.md](LEARN.md) · [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) · [docs/INTERVIEW.md](docs/INTERVIEW.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/RUN-REAL.md](docs/RUN-REAL.md) · [STATE.md](STATE.md) · [SPEC.md](SPEC.md)
+[docs/CONCEPTS.md](docs/CONCEPTS.md) · [docs/CLAIMS.md](docs/CLAIMS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [LEARN.md](LEARN.md) · [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) · [docs/INTERVIEW.md](docs/INTERVIEW.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/RUN-REAL.md](docs/RUN-REAL.md) · [STATE.md](STATE.md) · [SPEC.md](SPEC.md)

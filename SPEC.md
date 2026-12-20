@@ -93,3 +93,7 @@ load-test history/charts. Also not built: streaming, per-tenant quotas, per-user
 ---
 ## Platform build (branch `platform`, Phases 0-7): status
 See STATE.md for the precise list. Done: quality baseline, evals + tracing + forensics, reliability + streaming, demo agent + bench + runs UI, cache + routing + offline-trained router, prompt canary + guardrails, experiments + SLO + platform panel, multi-replica check. All measured results are simulated and saved in docs/results/. Unverified: Docker, nginx, Grafana, promtool, real providers, browser rendering.
+
+## Phase 8 (honesty pass on branch `platform`): status
+Done and tested: Docker image contents checked without Docker (found and fixed a missing `ml/`); output contracts so HTTP-200 junk fails over as `bad_output` (ADR 0008); 429 behaviour diagnosed (cooldown, not a bug); claims ledger `docs/CLAIMS.md` with a test that its evidence exists; as-deployed security tests built from `render.yaml`, new `PROXY_HOPS`; label review tool `python -m evals.review`; real-provider baseline script (written, never run); walkthrough, five exercises, narrated demo and demo doc.
+Definition of done for Phase 8 items = a test or a saved result, as listed in docs/CLAIMS.md. Still NOT done (needs you, a browser, Docker or real keys): human review of the 161 golden labels, viewing the UI in a browser, Docker/compose/nginx/promtool runs, GitHub push and CI, Render/Vercel deploy, any real-provider run, re-measuring the mutation score after the failover change. See STATE.md "Remaining work".

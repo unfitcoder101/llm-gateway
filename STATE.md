@@ -27,13 +27,14 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 2. View the UI in a browser: `uvicorn main:create_app --factory --port 8000` + `cd frontend && npm run dev`; check the "agent runs" and "platform" tabs.
 3. Run `promtool check rules ops/slo-rules.yml`, `nginx -t` and `docker compose --profile replicas --profile grafana config` (commands in docs/SLO.md, docs/MULTI-REPLICA.md). Needs Docker; ask the owner first.
 4. Real-provider runs: docs/RUN-REAL.md (never run here). Exercise `ApiEmbedder`.
-5. Wire output-guardrail/JSON-validation failures into failover so `bench` scenario `bad_json` can improve; apply guardrails to streams.
+5. (Done in Phase 8 for JSON contracts; still open: apply guardrails and contracts to streams, which is impossible before the first byte.)
 6. Shared (Redis) cache and rollout stats; sequential canary test.
 7. CI: the header comment in .github/workflows/ci.yml still mentions old wording; add `ml` tests only run locally (`.venv-ml`, torch parity test skips without torch).
 
 ## Known failures / caveats
-- Experiment `429_storm` verdict "did NOT match" (hypothesis wrong; see docs/EXPERIMENTS.md).
-- Bench `bad_json`: 0% with and without protections.
+- Experiment `429_storm`: the first hypothesis was wrong and was rewritten after diagnosis; all 8 experiments now "matched" (docs/EXPERIMENTS.md).
+- Bench `bad_json`: 0% without protections, 98.6% with output contracts (bench-mock-r3-contracts); old bench-mock-r3 (0/0) is kept.
+- Mutation score (94.3%) is STALE: failover.py/limiter.py changed afterwards; not re-run.
 - bench-mock-r3 meta git_sha is `fb39dfc+dirty` (run before commit).
 - Cascade escalated 0 times in the routing eval (wrong answers were fluent).
 
@@ -50,3 +51,4 @@ Types: `.venv/bin/mypy core providers evals forensics agent bench main.py config
 - [x] 7 Real-run script (written, NOT run): scripts/run_real_baseline.sh (LIMIT/RPM env; prints plan via `python -m evals.real_plan`, needs you to type the request count, throttled, concurrency 1, random gateway key for this run, keys loaded only by the app, saves under docs/results/real/<timestamp>/, never commits). tests/test_real_plan.py checks the plan, that the script never touches .env, and that a wrong confirmation aborts. Cost figures are estimates from placeholder catalog prices.
 - [x] 8 Learning assets: docs/WALKTHROUGH.md (4 scenes, each with code path, predict-then-run) + scripts/walkthrough.py (in-process, mock, deterministic) + tests/test_walkthrough.py (files/symbols exist, scene outputs match the text). exercises/ (5 exercises: SPEC.md, empty stub my_*.py, test file; `EXERCISES_USE_REFERENCE=1` points tests at core/). tests/test_exercises.py proves each passes against the reference and fails (not errors) against the untouched stub. Found+fixed a real bug on the way: window_decide(limit=0) IndexError. LEARN.md Phase 8 entry appended.
 - [x] 9 Demo kit: scripts/demo.sh (5 narrated acts, --fast, temp dir only, shows $WORK not real paths) + scripts/demo_run.py + docs/DEMO.md (90 s script, screenshot do/don't checklist). tests/test_demo_kit.py runs it end to end. bench.make_app gained an optional trace_db argument. Not done: nobody has recorded the video or viewed the UI in a browser.
+- [x] 10 Final verification (this commit): ruff clean; mypy clean (66 files); pytest 453 passed, 1 skipped (the PyTorch parity test, needs .venv-ml); coverage 94% (docs/results/coverage.md refreshed); frontend 23 tests pass and build OK; secret scan 0 findings; pip-audit clean; tests/test_documented_commands.py checks README/docs commands (modules, scripts, flags) exist.

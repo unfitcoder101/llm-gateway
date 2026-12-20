@@ -1,5 +1,7 @@
 # Mutation testing (mutmut) on core/breaker.py, core/limiter.py, core/failover.py
 
+> **STALE after Phase 8**: `core/failover.py` and `core/limiter.py` changed (output contracts, limit-zero fix) after this run (git fd63fff). The score was NOT re-measured. Re-run the command in this file before quoting it.
+
 Command: `.venv/bin/mutmut run` (config in pyproject.toml `[tool.mutmut]`), local machine, 2026-12-21, base git SHA fd63fff (+ uncommitted tests/test_failover_details.py).
 Tests used: the whole tests/ directory.
 
