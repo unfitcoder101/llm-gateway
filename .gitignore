@@ -11,3 +11,4 @@ traces.db*
 evals/out/
 mutants/
 .venv-ml/
+.coverage
