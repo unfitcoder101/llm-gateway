@@ -37,6 +37,26 @@ class Metrics:
         self.attempts = Counter(
             "gateway_provider_attempts", "Provider calls and skips by outcome",
             ["provider", "outcome"], registry=r)
+        self.hedges = Counter("gateway_hedges", "Speculative second calls started", registry=r)
+        self.hedge_wins = Counter("gateway_hedge_wins", "Hedged calls that answered first", registry=r)
+        self.shed = Counter("gateway_shed", "Provider skips due to the concurrency limit",
+                            ["provider"], registry=r)
+        self.retries_denied = Counter("gateway_retries_denied", "Retries refused by the retry budget",
+                                      registry=r)
+        self.coalesced = Counter("gateway_coalesced", "Requests that shared another's upstream call",
+                                 registry=r)
+        self.idem_replays = Counter("gateway_idempotent_replays", "Responses replayed for a repeated "
+                                    "Idempotency-Key", registry=r)
+        self.budget_denied = Counter("gateway_budget_denied", "Requests refused by a tenant budget",
+                                     ["reason"], registry=r)
+        self.stream_ttft = Histogram("gateway_stream_ttft_seconds", "Time to first streamed chunk",
+                                     buckets=LATENCY_BUCKETS, registry=r)
+        self.stream_gap = Histogram("gateway_stream_chunk_gap_seconds", "Gap between streamed chunks",
+                                    buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5),
+                                    registry=r)
+        self.streams = Counter("gateway_streams", "Finished streams by outcome", ["outcome"], registry=r)
+        self.stream_interrupted = Counter("gateway_stream_interrupted", "Streams that broke or "
+                                          "stalled after the first chunk was sent", registry=r)
         self.breaker = Gauge(
             "gateway_breaker_state", "0 closed, 1 half-open, 2 open", ["provider"], registry=r)
 
@@ -49,6 +69,15 @@ class Metrics:
             self.failovers.inc(result.failovers)
             for a in result.attempts:
                 self.attempts.labels(a.provider, a.outcome).inc()
+
+    def observe_protections(self, result):
+        """Count hedges / shedding / denied retries from one finished RouteResult."""
+        self.hedges.inc(getattr(result, "hedges", 0))
+        self.hedge_wins.inc(getattr(result, "hedge_wins", 0))
+        self.retries_denied.inc(getattr(result, "retries_denied", 0))
+        for a in result.attempts:
+            if a.outcome == "skipped_overloaded":
+                self.shed.labels(a.provider).inc()
 
     def set_breakers(self, snapshot: dict):
         for name, info in snapshot.items():

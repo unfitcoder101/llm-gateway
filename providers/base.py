@@ -12,3 +12,7 @@ class Provider(Protocol):
     is_real: bool
 
     async def chat(self, body: dict) -> dict: ...
+
+    def stream(self, body: dict):
+        """Async generator of text deltas (optional; needed only for stream=true)."""
+        ...

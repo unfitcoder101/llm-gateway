@@ -6,13 +6,17 @@ ChaosProvider wraps a provider and checks the switch before each call:
     fail -> raise a 503 server_error (looks like a real outage to failover)
     slow -> sleep `slow_s` seconds, then make the real call
     ok   -> just make the call
+  Streaming adds two modes (they do nothing for non-streaming calls):
+    break -> after BREAK_AFTER chunks, raise a 503 in the middle of the stream
+    stall -> after BREAK_AFTER chunks, hang forever (a stalled provider)
 Results produced this way are SIMULATED failures, not real provider outages.
 """
 import asyncio
 
 from core.errors import SERVER_ERROR, ProviderError
 
-MODES = ("ok", "fail", "slow")
+MODES = ("ok", "fail", "slow", "break", "stall")
+BREAK_AFTER = 2  # chunks delivered before a mid-stream break or stall
 
 
 class ChaosSwitch:
@@ -43,3 +47,23 @@ class ChaosProvider:
         if mode == "slow":
             await asyncio.sleep(self.slow_s)
         return await self.inner.chat(body)
+
+    async def stream(self, body: dict):
+        mode = await self.switch.get_mode(self.name)
+        if mode == "fail":
+            raise ProviderError(self.name, SERVER_ERROR, 503, detail="chaos: simulated failure")
+        if mode == "slow":
+            await asyncio.sleep(self.slow_s)
+        inner = self.inner.stream(body)
+        try:
+            n = 0
+            async for chunk in inner:
+                if mode in ("break", "stall") and n >= BREAK_AFTER:
+                    if mode == "break":
+                        raise ProviderError(self.name, SERVER_ERROR, 503,
+                                            detail="chaos: simulated mid-stream break")
+                    await asyncio.sleep(3600)  # stall: cancelled by the gateway's idle timeout
+                yield chunk
+                n += 1
+        finally:
+            await inner.aclose()  # propagate cancellation / early close to the wrapped provider

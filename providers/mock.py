@@ -12,18 +12,32 @@ import time
 class MockProvider:
     is_real = False
 
-    def __init__(self, name: str = "mock", latency_s: float = 0.05):
+    def __init__(self, name: str = "mock", latency_s: float = 0.05, chunk_delay_s: float = 0.01):
         if "mock" not in name:
             raise ValueError("mock provider names must contain 'mock'")
         self.name = name
         self.latency_s = latency_s  # simulated, configurable; not a measurement
+        self.chunk_delay_s = chunk_delay_s  # pause between streamed chunks (simulated)
+
+    def _text(self, body: dict) -> str:
+        last = next((m.get("content", "") for m in reversed(body.get("messages", []))
+                     if isinstance(m, dict)), "")
+        return f"[mock] Canned reply from {self.name}. You said: {str(last)[:200]}"
+
+    async def stream(self, body: dict):
+        """Yield the canned reply word by word (each yield = one SSE content chunk)."""
+        if self.latency_s:
+            await asyncio.sleep(self.latency_s)
+        words = self._text(body).split(" ")
+        for i, w in enumerate(words):
+            yield w + (" " if i < len(words) - 1 else "")
+            if self.chunk_delay_s:
+                await asyncio.sleep(self.chunk_delay_s)
 
     async def chat(self, body: dict) -> dict:
         if self.latency_s:
             await asyncio.sleep(self.latency_s)
-        last = next((m.get("content", "") for m in reversed(body.get("messages", []))
-                     if isinstance(m, dict)), "")
-        text = f"[mock] Canned reply from {self.name}. You said: {str(last)[:200]}"
+        text = self._text(body)
         return {
             "id": f"mock-{int(time.time() * 1000)}",
             "object": "chat.completion",

@@ -180,11 +180,20 @@ def test_output_tokens_clamped(settings, asked, expected):
 def test_only_safe_fields_are_forwarded(settings):
     rec = Recorder("mock-rec")
     c, _ = make(settings, [rec])
-    chat(c, body={"messages": [{"role": "user", "content": "hi"}], "stream": True,
-                  "tools": [{"x": 1}], "n": 5, "temperature": 0.3,
-                  "max_completion_tokens": 10_000})
+    chat(c, body={"messages": [{"role": "user", "content": "hi"}], "n": 5, "model": "gpt-x",
+                  "temperature": 0.3, "max_completion_tokens": 10_000, "logit_bias": {"1": 1}})
     assert set(rec.last_body) == {"messages", "max_tokens", "temperature"}
     assert rec.last_body["max_tokens"] == 256
+
+
+def test_tools_are_for_trusted_callers_only(settings):
+    rec = Recorder("mock-rec")
+    c, _ = make(settings, [rec])
+    body = {"messages": [{"role": "user", "content": "hi"}], "tools": [{"type": "function"}]}
+    pub = c.post("/v1/chat/completions", json=body, headers=PUBLIC_HEADERS)
+    assert pub.status_code == 400 and pub.json()["error"]["type"] == "tools_not_allowed"
+    assert chat(c, HEADERS, body=body).status_code == 200   # trusted caller
+    assert rec.last_body["tools"] == [{"type": "function"}]
 
 
 # ---------------- CORS ----------------

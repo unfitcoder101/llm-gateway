@@ -49,3 +49,9 @@ class MockReplayProvider:
                 "choices": [{"index": 0, "finish_reason": "stop",
                              "message": {"role": "assistant", "content": self.cassette[key]}}],
                 "created": int(time.time())}
+
+    async def stream(self, body: dict):
+        reply = await self.chat(body)
+        words = reply["choices"][0]["message"]["content"].split(" ")
+        for i, w in enumerate(words):
+            yield w + (" " if i < len(words) - 1 else "")

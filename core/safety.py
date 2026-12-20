@@ -7,12 +7,14 @@ Rules (defaults in config.py are settings, not measurements):
   - Global daily cap: N requests per UTC day across all callers.
   - Input clamp: total message text <= max_input_chars, at most MAX_MESSAGES messages.
   - Output clamp: max_tokens is always set and never above max_output_tokens.
-  - Only known-safe fields are forwarded (no streaming, no tools, n=1).
+  - Only known-safe fields are forwarded (never `stream`, `n`, `model`); `tools` only for trusted callers.
 """
 import hmac
 import math
 
 MAX_MESSAGES = 50
+MAX_TOOLS = 16           # tools may only be sent by trusted callers
+MAX_TOOLS_CHARS = 8000
 FORWARD_FIELDS = ("temperature", "top_p", "stop")  # plus messages + max_tokens
 DAY_S = 86_400
 
@@ -64,7 +66,7 @@ def _text_len(content) -> int:
     return len(str(content or ""))
 
 
-def clamp_body(body: dict, s) -> tuple[dict | None, str | None]:
+def clamp_body(body: dict, s, allow_tools: bool = False) -> tuple[dict | None, str | None]:
     """Return (safe body to forward, None) or (None, error type)."""
     messages = body["messages"]
     if len(messages) > MAX_MESSAGES:
@@ -75,6 +77,12 @@ def clamp_body(body: dict, s) -> tuple[dict | None, str | None]:
         return None, "input_too_long"
 
     safe = {"messages": messages}
+    if allow_tools and isinstance(body.get("tools"), list):
+        if len(body["tools"]) > MAX_TOOLS or len(str(body["tools"])) > MAX_TOOLS_CHARS:
+            return None, "too_many_tools"
+        safe["tools"] = body["tools"]
+        if "tool_choice" in body:
+            safe["tool_choice"] = body["tool_choice"]
     for f in FORWARD_FIELDS:
         if f in body:
             safe[f] = body[f]

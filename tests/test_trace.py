@@ -21,8 +21,11 @@ def make(settings):
     return _make
 
 
+KEYS = {"acme": "k-acme", "beta": "k-beta"}
+
+
 def hdr(tenant, rid, run=None, step=None):
-    h = {"x-tenant": tenant, "x-feature": "agent", "x-request-id": rid}
+    h = {"x-tenant": tenant, "x-feature": "agent", "x-request-id": rid, "x-tenant-key": KEYS[tenant]}
     if run:
         h["x-run-id"] = run
     if step is not None:

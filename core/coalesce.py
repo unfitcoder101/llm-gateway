@@ -11,6 +11,9 @@ import asyncio
 import hashlib
 import json
 from collections.abc import Awaitable, Callable
+from typing import TypeVar
+
+T = TypeVar("T")
 
 
 def request_fingerprint(tenant: str, trusted: bool, body: dict) -> str:
@@ -29,7 +32,7 @@ class Coalescer:
     def _drop(self, key: str):
         self._inflight.pop(key, None)
 
-    async def run(self, key: str, work: Callable[[], Awaitable]) -> tuple[object, bool]:
+    async def run(self, key: str, work: Callable[[], Awaitable[T]]) -> tuple[T, bool]:
         """Returns (result, was_follower)."""
         follower = key in self._inflight
         if not follower:

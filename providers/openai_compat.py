@@ -4,6 +4,8 @@ Groq and Gemini both expose an OpenAI-compatible endpoint, so one small class
 covers both. The API key is passed in from Settings (env vars) and only ever
 put in the Authorization header — never logged.
 """
+import json
+
 import httpx
 
 from core.errors import SERVER_ERROR, TIMEOUT, ProviderError, classify_status, parse_retry_after
@@ -43,6 +45,36 @@ class OpenAICompatProvider:
                 retry_after=parse_retry_after(resp.headers.get("retry-after")),
             )
         return resp.json()
+
+
+    async def stream(self, body: dict):
+        """Yield content deltas from the provider's SSE stream. Leaving this generator early
+        (cancel/aclose) closes the HTTP response, which tells the provider to stop."""
+        payload = {**body, "model": self.model, "stream": True}
+        try:
+            async with self._client.stream("POST", self.url, json=payload, headers={
+                    "Authorization": f"Bearer {self._api_key}"}) as resp:
+                if resp.status_code >= 400:
+                    await resp.aread()
+                    raise ProviderError(
+                        self.name, classify_status(resp.status_code), resp.status_code,
+                        retry_after=parse_retry_after(resp.headers.get("retry-after")))
+                async for line in resp.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        return
+                    try:
+                        delta = json.loads(data)["choices"][0]["delta"].get("content")
+                    except (ValueError, KeyError, IndexError):
+                        continue  # keep-alives / non-content events
+                    if delta:
+                        yield delta
+        except httpx.TimeoutException:
+            raise ProviderError(self.name, TIMEOUT) from None
+        except httpx.TransportError as e:
+            raise ProviderError(self.name, SERVER_ERROR, detail=type(e).__name__) from e
 
 
 def build_real_providers(s) -> dict:

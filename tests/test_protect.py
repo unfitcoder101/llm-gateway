@@ -3,7 +3,6 @@ All under concurrent execution (asyncio) as well as sequentially."""
 import asyncio
 import time
 
-import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 

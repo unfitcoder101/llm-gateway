@@ -28,6 +28,16 @@ def _pairs(v: str | None) -> dict[str, str]:
     return out
 
 
+def _budgets(v: str | None) -> dict[str, tuple[int, float]]:
+    """"acme:100000:2.5,beta:5000:0.1" -> {"acme": (100000, 2.5), "beta": (5000, 0.1)}"""
+    out = {}
+    for item in _list(v):
+        parts = item.split(":")
+        if len(parts) == 3:
+            out[parts[0]] = (int(parts[1]), float(parts[2]))
+    return out
+
+
 @dataclass
 class Settings:
     # --- provider secrets (empty = provider not configured) ---
@@ -41,6 +51,19 @@ class Settings:
     chaos_token: str = ""
     admin_token: str = ""           # protects /trace, /runs, /rollouts, /evals (closed if empty)
     tenant_keys: dict[str, str] = field(default_factory=dict)  # tenant -> key (TENANT_KEYS)
+
+    # --- reliability (all 0 = off, so defaults match slices 1-11) ---
+    tenant_daily_tokens: int = 0     # per-tenant daily token budget
+    tenant_daily_usd: float = 0.0    # per-tenant daily estimated-cost budget
+    tenant_budgets: dict[str, tuple[int, float]] = field(default_factory=dict)  # tenant -> (tokens, usd)
+    provider_max_concurrency: int = 0   # in-flight calls per provider; over it we shed
+    retry_budget_ratio: float = 0.0     # retries allowed as a fraction of requests (0 = unlimited)
+    hedge_after_s: float = 0.0          # start a backup call if the first is still running
+    hedge_budget_ratio: float = 0.1     # hedges allowed as a fraction of requests
+    coalesce_max_temperature: float = 0.2  # coalesce identical in-flight requests up to this temp
+    stream_ttft_timeout_s: float = 10.0  # no first chunk by then -> fail over (pre-commit)
+    stream_idle_timeout_s: float = 15.0  # no chunk for this long mid-stream -> interrupt
+    mock_chunk_delay_s: float = 0.01
 
     # --- tracing ---
     trace_db: str = ":memory:"      # SQLite path; from_env defaults to a file
@@ -103,6 +126,16 @@ class Settings:
         s.chaos_token = e("CHAOS_TOKEN", "")
         s.admin_token = e("ADMIN_TOKEN", "")
         s.tenant_keys = _pairs(e("TENANT_KEYS"))
+        s.tenant_daily_tokens = int(e("TENANT_DAILY_TOKENS", s.tenant_daily_tokens))
+        s.tenant_daily_usd = float(e("TENANT_DAILY_USD", s.tenant_daily_usd))
+        s.tenant_budgets = _budgets(e("TENANT_BUDGETS"))
+        s.provider_max_concurrency = int(e("PROVIDER_MAX_CONCURRENCY", s.provider_max_concurrency))
+        s.retry_budget_ratio = float(e("RETRY_BUDGET_RATIO", s.retry_budget_ratio))
+        s.hedge_after_s = float(e("HEDGE_AFTER_S", s.hedge_after_s))
+        s.hedge_budget_ratio = float(e("HEDGE_BUDGET_RATIO", s.hedge_budget_ratio))
+        s.stream_ttft_timeout_s = float(e("STREAM_TTFT_TIMEOUT_S", s.stream_ttft_timeout_s))
+        s.stream_idle_timeout_s = float(e("STREAM_IDLE_TIMEOUT_S", s.stream_idle_timeout_s))
+        s.mock_chunk_delay_s = float(e("MOCK_CHUNK_DELAY_S", s.mock_chunk_delay_s))
         s.trace_db = e("TRACE_DB", "traces.db")
         s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
         s.replay_cassette = e("REPLAY_CASSETTE", "")

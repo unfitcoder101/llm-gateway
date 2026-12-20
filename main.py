@@ -19,22 +19,10 @@ from config import Settings
 from core.auth import authenticate
 from core.breaker import Breaker
 from core.chaos import MODES, ChaosProvider, ChaosSwitch
-from core.cost import MODEL_PRICES, cost_usd, usage_of
-from core.errors import AUTH
-from core.failover import route
-from core.headers import missing_header, run_headers, too_long_header
 from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
-from core.redact import prompt_hash, prompt_text, redact, snippet
-from core.safety import (
-    clamp_body,
-    client_ip,
-    daily_cap_wait,
-    rate_limit_wait,
-    real_providers_allowed,
-    usage,
-)
-from core.sanitize import strip_reasoning
+from core.pipeline import Pipeline, error
+from core.safety import client_ip, rate_limit_wait, usage
 from core.state import FallbackStore, make_redis_client
 from core.trace import TraceStore
 from forensics.analyze import analyze_run
@@ -43,12 +31,6 @@ from providers.openai_compat import build_real_providers
 
 log = logging.getLogger("gateway")
 RECENT_REQUESTS = 50
-
-
-def error(status: int, message: str, kind: str, headers: dict | None = None,
-          **extra) -> JSONResponse:
-    return JSONResponse({"error": {"type": kind, "message": message, **extra}}, status,
-                        headers=headers)
 
 
 def build_providers(s: Settings) -> list:
@@ -60,7 +42,8 @@ def build_providers(s: Settings) -> list:
             from providers.replay import MockReplayProvider, load_cassette
             out.append(MockReplayProvider(name, load_cassette(s.replay_cassette)))
         elif name.startswith("mock"):
-            out.append(MockProvider(name, latency_s=s.mock_latency_s))
+            out.append(MockProvider(name, latency_s=s.mock_latency_s,
+                                    chunk_delay_s=s.mock_chunk_delay_s))
         elif name in real:
             out.append(real[name])
     return out
@@ -101,13 +84,18 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
     app.state.chaos = switch
     app.state.recent = deque(maxlen=RECENT_REQUESTS)  # newest first via appendleft
 
+    pipeline = Pipeline(s, store, app.state.gate, wrapped, metrics, traces, clock, app.state.recent)
+    app.state.pipeline = pipeline
+
     # Browsers may only call us from allowlisted origins. x-chaos-token is NOT an
     # allowed header, so a web page can never send it (only curl/ops tools can).
     app.add_middleware(
         CORSMiddleware, allow_origins=s.allowed_origins, allow_methods=["GET", "POST"],
         allow_headers=["content-type", "authorization", "x-tenant", "x-feature",
-                       "x-request-id", "x-run-id", "x-step"],
-        expose_headers=["x-served-by", "x-request-id", "retry-after", "x-cost-estimate-usd"])
+                       "x-request-id", "x-run-id", "x-step", "idempotency-key"],
+        expose_headers=["x-served-by", "x-request-id", "retry-after", "x-cost-estimate-usd",
+                        "x-budget-remaining-tokens", "x-budget-remaining-usd", "idempotent-replay",
+                        "x-coalesced"])
 
     async def too_many(request, bucket: str):
         """Per-IP rate limit. Returns a 429 response, or None if under the limit."""
@@ -180,102 +168,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request):
-        start = time.perf_counter()
-        resp, result = await handle_chat(request)
-        metrics.observe_chat(resp.status_code, result, time.perf_counter() - start)
-        return resp
-
-    async def handle_chat(request: Request):
-        """Returns (response, RouteResult or None if rejected before routing)."""
-        name = missing_header(request.headers)
-        if name:
-            return (error(400, f"missing required header: {name}", "missing_header"), None)
-        name = too_long_header(request.headers)
-        if name:
-            return (error(400, f"header too long: {name}", "bad_header"), None)
-        run_id, step, bad = run_headers(request.headers)
-        if bad:
-            return (error(400, f"invalid header: {bad}", "bad_header"), None)
-        if limited := await too_many(request, "chat"):
-            return (limited, None)
-
-        try:
-            body = await request.json()
-        except ValueError:
-            return (error(400, "body must be JSON", "bad_request"), None)
-        if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
-            return (error(400, "body must be an object with a 'messages' list",
-                          "bad_request"), None)
-        body, problem = clamp_body(body, s)
-        if problem:
-            limit = (f"max {s.max_input_chars} characters" if problem == "input_too_long"
-                     else "too many messages")
-            return (error(413, f"request too large: {limit}", problem), None)
-
-        rid = request.headers["x-request-id"]
-        # Global daily cap, counted only for requests that will reach a provider.
-        wait = await daily_cap_wait(store, s.daily_cap, clock())
-        if wait is not None:
-            return (error(429, f"daily demo cap of {s.daily_cap} requests reached",
-                          "daily_cap_reached",
-                          {"retry-after": str(wait), "x-request-id": rid}), None)
-
-        # Real providers need the gateway key (and the demo flag); others get mocks only.
-        providers = app.state.providers
-        if not real_providers_allowed(request.headers.get("authorization"), s):
-            providers = [p for p in providers if not p.is_real]
-
-        start = time.perf_counter()
-        result = await route(providers, body, gate=app.state.gate,
-                             retries=s.retries_per_provider, backoff_base_s=s.backoff_base_s,
-                             call_timeout_s=s.call_timeout_s)
-        resp = _respond(result, rid)
-        latency_ms = round((time.perf_counter() - start) * 1000, 1)
-        cost = await _trace(request, body, result, resp, rid, run_id, step, latency_ms)
-        resp.headers["x-cost-estimate-usd"] = f"{cost:.8f}"
-
-        app.state.recent.appendleft({
-            "ts": clock(),
-            "request_id": rid,
-            "tenant": request.headers["x-tenant"],
-            "feature": request.headers["x-feature"],
-            "served_by": result.provider,
-            "status": resp.status_code,
-            "latency_ms": latency_ms,
-            "failovers": result.failovers,
-            "attempts": [a.__dict__ for a in result.attempts],
-        })
-        return resp, result
-
-    async def _trace(request, body, result, resp, rid, run_id, step, latency_ms):
-        """Write one trace row. A tracing failure must never fail the user's request."""
-        try:
-            text = prompt_text(body["messages"])
-            out = (result.response or {}).get("choices", [{}])[0].get("message", {}).get(
-                "content", "") if result.response else ""
-            tin, tout, est = usage_of(result.response, text, out or "")
-            model = (result.response or {}).get("model", "")
-            rec = {
-                "request_id": rid, "run_id": run_id, "step": step,
-                "tenant": request.headers["x-tenant"], "feature": request.headers["x-feature"],
-                "ts": clock(), "status": resp.status_code, "served_by": result.provider,
-                "route": {"considered": [p.name for p in app.state.providers],
-                          "failovers": result.failovers},
-                "cache": "none", "tokens_in": tin, "tokens_out": tout,
-                "tokens_estimated": int(est),
-                "cost_usd": cost_usd(model, tin, tout) if model in MODEL_PRICES else 0.0,
-                "latency_ms": latency_ms, "prompt_hash": prompt_hash(body["messages"]),
-                "prompt_snippet": snippet(body["messages"]),
-                "prompt_full": text if s.trace_full_prompts else None,
-                "error_type": None if resp.status_code < 400 else
-                json.loads(resp.body).get("error", {}).get("type"),
-                "response_snippet": redact(" ".join((out or "").split()))[:80] or None,
-            }
-            await traces.record(rec, [a.__dict__ for a in result.attempts])
-            return rec["cost_usd"]
-        except Exception:
-            log.exception("trace write failed request_id=%s", rid)
-            return 0.0
+        return await pipeline.chat(request)
 
     def principal(request):
         return authenticate(request.headers, s)
@@ -339,29 +232,3 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
         return {"ok": True}
 
     return app
-
-
-def _respond(result, rid: str) -> JSONResponse:
-    """Turn a RouteResult into the HTTP response."""
-    h = {"x-request-id": rid}
-    if result.stopped is not None:
-        # 401/403 or a rejected request: do NOT fail over silently.
-        a = result.stopped
-        if a.outcome == AUTH:
-            log.error("provider auth error provider=%s status=%s request_id=%s",
-                      a.provider, a.status, rid)
-            return error(502, f"provider '{a.provider}' rejected the gateway's credentials "
-                         f"({a.status}); not failing over. Check its API key.",
-                         "provider_auth_error", h)
-        log.error("provider rejected request provider=%s status=%s request_id=%s",
-                  a.provider, a.status, rid)
-        return error(502, f"provider '{a.provider}' rejected the request ({a.status})",
-                     "provider_rejected_request", h)
-
-    if result.provider is None:
-        log.warning("all providers down request_id=%s attempts=%s", rid, result.attempts)
-        return error(503, "no provider could answer; try again shortly",
-                     "all_providers_down", h, attempts=[a.__dict__ for a in result.attempts])
-
-    return JSONResponse(strip_reasoning(result.response),
-                        headers={**h, "x-served-by": result.provider})
