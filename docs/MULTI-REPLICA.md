@@ -26,8 +26,10 @@ It is also a test: `tests/test_multi_replica.py`.
 - Idempotency keys no longer protect against a retry that lands on a different replica.
 - When Redis returns, state is shared again; counters that accumulated in memory are not merged back.
 
-## nginx and Grafana (syntax-checked only)
-- `ops/nginx.conf`: least-connections upstream with passive health checks, retries on the other replica, SSE-safe (`proxy_buffering off`), overwrites `X-Forwarded-For`. Run the gateways with `TRUST_PROXY_HEADERS=true` **only** behind it.
-- Compose profiles: `docker compose --profile replicas up --build` (gateway-a, gateway-b, nginx on :8080) and `--profile grafana` (Grafana with a provisioned Prometheus datasource and dashboard). **Neither was started** (Docker was not run in this build). What was checked: YAML/JSON parse, brace balance and `;` termination in nginx.conf, profiles present, memory limits present, no inline Grafana password (`tests/test_ops_configs.py`). Check for real with:
-  `docker run --rm -v "$PWD/ops/nginx.conf:/etc/nginx/nginx.conf:ro" nginx:1.27-alpine nginx -t`
-- Set a Grafana admin password through a Docker secret/file; do not commit one.
+## nginx and Grafana (run in Docker, Phase 9)
+- `ops/nginx.conf`: least-connections upstream with passive health checks, retries on the other replica, SSE-safe (`proxy_buffering off`), overwrites `X-Forwarded-For`. Run the gateways with `TRUST_PROXY_HEADERS=true` **only** behind it. `nginx -t` passes (`docs/results/docker/config-checks.txt`).
+- Compose profiles: `NGINX_PORT=8081 GRAFANA_ADMIN_PASSWORD=<yours> docker compose -f docker-compose.yml -f ops/compose.mocks-only.yml --profile replicas --profile grafana up --build` (gateway-a, gateway-b, nginx on `$NGINX_PORT` (default 8080), Grafana on localhost:3000). The override file keeps `.env` out of the containers (mock providers only). Every container has a memory cap; measured use is in `docs/results/docker/memory-usage-replicas.txt`.
+- Measured (simulated, mock providers, local machine; raw: `docs/results/docker/multi-replica-compose.txt`): breaker opened on replica A by traffic sent only to A was already `open` on B, and B then skipped mock-a (`skipped_breaker_open` +6, no new mock-a calls) without ever having seen it fail.
+- Grafana 11.2.0 (`docs/results/docker/grafana.txt`): datasource health OK, folder "Gateway" and dashboard "LLM gateway" provisioned, all 6 panel queries run through Grafana's own query API with no errors. The cache panel is empty unless the cache is enabled. Not done here: Grafana was queried through its API, not looked at in a browser.
+- A bug found this way: the SLO ratio rules were empty when there were no 5xx series (fixed with `or vector(0)`, regression test in `tests/test_ops_configs.py`).
+- Set a Grafana admin password yourself (`GRAFANA_ADMIN_PASSWORD`); do not commit one. Port 8080 may be taken on your machine (it was here): use `NGINX_PORT`.

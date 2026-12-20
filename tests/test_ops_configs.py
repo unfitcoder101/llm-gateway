@@ -56,3 +56,14 @@ def test_optional_services_are_behind_profiles_and_grafana_files_parse():
     assert len(d["panels"]) >= 5
     for f in Path("ops/grafana/provisioning").rglob("*.yml"):
         assert yaml.safe_load(f.read_text())["apiVersion"] == 1
+
+
+def test_slo_error_ratios_survive_a_gateway_with_no_5xx_series():
+    """Found in Grafana: with no 5xx series the ratio was empty ("No data") exactly when all was fine."""
+    import re
+    from pathlib import Path
+    text = Path("ops/slo-rules.yml").read_text()
+    numerators = re.findall(r'sum\(rate\(gateway_requests_total\{status=~"5\.\."\}\[\w+\]\)\)', text)
+    assert len(numerators) == 4
+    for n in numerators:
+        assert f"({n} or vector(0))" in text

@@ -52,6 +52,7 @@ services:
       PROVIDER_ORDER: mock-a,mock-b
       TRUST_PROXY_HEADERS: "true"       # only because nginx sits in front and overwrites X-Forwarded-For
       TRACE_DB: ":memory:"
+      ADMIN_TOKEN: ""
     depends_on: [redis]
     deploy:
       resources:
@@ -70,7 +71,7 @@ services:
   nginx:
     profiles: ["replicas"]
     image: nginx:1.27-alpine
-    ports: ["8080:8080"]
+    ports: ["${NGINX_PORT:-8080}:8080"]       # set NGINX_PORT if 8080 is taken on your machine
     volumes:
       - ./ops/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on: [gateway-a, gateway-b]
@@ -81,10 +82,12 @@ services:
   grafana:
     profiles: ["grafana"]
     image: grafana/grafana-oss:11.2.0
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]    # localhost only
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin    # set your own; never commit it
+      # Set your own: export GRAFANA_ADMIN_PASSWORD=... (never commit it). The fallback is only safe because
+      # the port above is bound to localhost.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-locally}
       GF_ANALYTICS_REPORTING_ENABLED: "false"
     volumes:
       - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro

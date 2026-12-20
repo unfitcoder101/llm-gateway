@@ -1,0 +1,28 @@
+# simulated, mock providers, local machine. Grafana 11.2.0 provisioned from ops/grafana. 2026-12-20T20:53:09Z
+## health
+{
+  "database": "ok",
+  "version": "11.2.0",
+  "commit": "2a88694fd3ced0335bf3726cc5d0adc2d1858855"
+}
+## datasources
+[('Prometheus', 'prometheus', 'http://prometheus:9090')]
+## datasource health check
+{"details":{"application":"Prometheus","features":{"rulerApiEnabled":false}},"message":"Successfully queried the Prometheus API.","status":"OK"}
+## dashboard search: folder 'Gateway' + dashboard 'LLM gateway' (uid llm-gateway) provisioned
+## dashboard loaded: LLM gateway | panels: 6
+- panel 'Requests by status (per second)': status=200 series=2 error=None sample_values=[0.8727322320721416, 0]
+- panel 'p95 latency (s)': status=200 series=1 error=None sample_values=[0.3042734506926691]
+- panel 'Failovers per second': status=200 series=1 error=None sample_values=[0.05454446282794859]
+- panel 'Breaker state by provider (0 closed, 1 half-open, 2 open)': status=200 series=6 error=None sample_values=[2, 0, 2, 0]
+- panel 'Cache lookups by result': status=200 series=1 error=None sample_values=[]
+- panel 'SLO error budget burn (1h, x)': status=200 series=1 error=None sample_values=[]
+
+## after fixing the SLO rules (or vector(0)); same panel queries via Grafana /api/ds/query, 2026-12-20T20:55:12Z
+- panel 'Requests by status (per second)': status=200 series=2 error=None sample_values=[0, 0]
+- panel 'p95 latency (s)': status=200 series=1 error=None sample_values=[0.298922757901138]
+- panel 'Failovers per second': status=200 series=1 error=None sample_values=[0]
+- panel 'Breaker state by provider (0 closed, 1 half-open, 2 open)': status=200 series=6 error=None sample_values=[2, 0, 2, 0]
+- panel 'Cache lookups by result': status=200 series=1 error=None sample_values=[]
+- panel 'SLO error budget burn (1h, x)': status=200 series=1 error=None sample_values=[0]
+(Cache panel stays empty here on purpose: the cache is off by default, so no gateway_cache_total series exist.)

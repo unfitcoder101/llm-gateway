@@ -1,0 +1,7 @@
+llmgw-nginx-1 6.75MiB / 48MiB
+llmgw-gateway-a-1 48.38MiB / 192MiB
+llmgw-gateway-b-1 51.92MiB / 192MiB
+llmgw-grafana-1 140.7MiB / 192MiB
+llmgw-prometheus-1 27.44MiB / 256MiB
+llmgw-gateway-1 59.99MiB / 256MiB
+llmgw-redis-1 4.07MiB / 64MiB

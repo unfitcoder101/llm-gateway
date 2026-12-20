@@ -1,5 +1,7 @@
 # SLO recording rules and multi-window, multi-burn-rate alerts for the gateway.
 # SLI: share of chat responses that were NOT 5xx (gateway_requests_total, label status).
+# A healthy gateway has NO 5xx series, so every error numerator uses `or vector(0)`; without it the ratio is empty
+# ("No data") exactly when everything is fine (found by looking at the Grafana panel in Docker).
 # SLO target: 99.5% over 30 days. EXAMPLE TARGET: a policy choice for this demo, not a measured value.
 # Error budget = 1 - 0.995 = 0.005. Burn rate = (observed error ratio) / 0.005.
 # Alert rule (Google SRE Workbook style): page when BOTH a long and a short window burn fast, so the alert
@@ -12,19 +14,19 @@ groups:
     rules:
       - record: gateway:slo_error_ratio:rate5m
         expr: |
-          sum(rate(gateway_requests_total{status=~"5.."}[5m]))
+          (sum(rate(gateway_requests_total{status=~"5.."}[5m])) or vector(0))
           / clamp_min(sum(rate(gateway_requests_total[5m])), 1e-9)
       - record: gateway:slo_error_ratio:rate30m
         expr: |
-          sum(rate(gateway_requests_total{status=~"5.."}[30m]))
+          (sum(rate(gateway_requests_total{status=~"5.."}[30m])) or vector(0))
           / clamp_min(sum(rate(gateway_requests_total[30m])), 1e-9)
       - record: gateway:slo_error_ratio:rate1h
         expr: |
-          sum(rate(gateway_requests_total{status=~"5.."}[1h]))
+          (sum(rate(gateway_requests_total{status=~"5.."}[1h])) or vector(0))
           / clamp_min(sum(rate(gateway_requests_total[1h])), 1e-9)
       - record: gateway:slo_error_ratio:rate6h
         expr: |
-          sum(rate(gateway_requests_total{status=~"5.."}[6h]))
+          (sum(rate(gateway_requests_total{status=~"5.."}[6h])) or vector(0))
           / clamp_min(sum(rate(gateway_requests_total[6h])), 1e-9)
       - record: gateway:slo_error_budget_burn:rate1h
         expr: gateway:slo_error_ratio:rate1h / 0.005

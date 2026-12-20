@@ -19,8 +19,7 @@ The long window proves the burn is sustained; the short window makes the alert s
 
 ## What is verified and what is not
 - Verified: YAML parses, both rule files are loaded and mounted, every series an alert uses is recorded, each alert has two windows (`tests/test_ops_configs.py`).
-- **Not verified:** `promtool check rules` is not installed here and Prometheus was not started (Docker not used). Run this before relying on it:
-  `docker run --rm -v "$PWD/ops:/ops" --entrypoint promtool prom/prometheus:v3.5.0 check rules /ops/slo-rules.yml`
+- Verified in Docker (Phase 9): `promtool check rules` succeeds (7 + 5 rules) and a running Prometheus 3.5.0 loaded all three rule groups healthy (`docs/results/docker/`). Command: `docker run --rm -v "$PWD/ops:/ops:ro" --entrypoint promtool prom/prometheus:v3.5.0 check rules /ops/slo-rules.yml`
 - Not simulated: no outage was replayed through Prometheus, so alert timing is the textbook behaviour of the pattern, not something measured on this stack.
 
 ## Honest caveats

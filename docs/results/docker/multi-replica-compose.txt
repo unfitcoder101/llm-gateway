@@ -1,0 +1,22 @@
+# simulated, mock providers, local machine. Two gateway replicas + nginx(:8081) + one Redis (restarted clean first). 2026-12-20T20:52:46Z
+## 1. baseline breaker state on A and on B
+replica a: {'mock-a': 'closed', 'mock-b': 'closed'} backend= redis
+replica b: {'mock-a': 'closed', 'mock-b': 'closed'} backend= redis
+## 2. chaos mock-a=fail set THROUGH nginx (lands on one replica; shared via Redis)
+{"provider":"mock-a","mode":"fail"}
+## 3. 12 requests sent ONLY to replica A (direct, inside its container): (status, served_by)
+[(200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b')]
+## 4. breaker state now, A and B (B received NO chat traffic so far)
+replica a: {'mock-a': 'open', 'mock-b': 'closed'} backend= redis
+replica b: {'mock-a': 'open', 'mock-b': 'closed'} backend= redis
+## 5. mock-a attempt counters on B BEFORE sending B any traffic
+['gateway_provider_attempts_total{outcome="server_error",provider="mock-a"} 4.0', 'gateway_provider_attempts_total{outcome="skipped_breaker_open",provider="mock-a"} 8.0']
+## 6. 6 requests sent ONLY to replica B directly
+[(200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b'), (200, 'mock-b')]
+## 7. mock-a attempt counters on B AFTER (server_error stays 4.0 = B made no new call to mock-a; skipped_breaker_open rose 8 -> 14 = B skipped it 6 times, i.e. it respected the breaker A opened. The pre-existing counts come from an earlier aborted attempt in the same containers, not from this run's traffic to A)
+['gateway_provider_attempts_total{outcome="server_error",provider="mock-a"} 4.0', 'gateway_provider_attempts_total{outcome="skipped_breaker_open",provider="mock-a"} 14.0']
+## 8. 20 requests through nginx; x-served-by distribution
+  20 HTTP/1.1 200 OK
+  20 x-served-by: mock-b
+## 9. reset chaos
+{"provider":"mock-a","mode":"ok"}
