@@ -28,12 +28,13 @@ Protections ON = two providers, retry + backoff, breaker, retry budget, hedging.
 ```bash
 .venv/bin/python -m bench.run --repeats 3 --out docs/results/bench-mock-r3 --export-candidates evals/candidates.jsonl
 ```
-Saved result: `docs/results/bench-mock-r3.md` (summary) and `.json` (every raw run, with its diagnosis).
+Saved result: `docs/results/bench-mock-r3.md (before contracts) and `docs/results/bench-mock-r3-contracts.md` (current)` (summary) and `.json` (every raw run, with its diagnosis).
 
 ## How to read the result (and what it does NOT say)
 - ON vs OFF is compared on the same (task, repeat) pairs with a paired bootstrap interval and McNemar's exact test.
 - The big differences (provider down / slow / mid-stream break) are the *expected* mechanical effect of having a second provider, not a surprise.
-- `bad_json` shows **no** improvement from the gateway: the junk arrives as a valid HTTP 200, so failover cannot help. Output validation (Phase 5 guardrails) is the layer that could. This is a real limit, kept in the table on purpose.
+- `bad_json`: in the first run (`bench-mock-r3`, before output contracts) the gateway showed **no** improvement (0% vs 0%) because junk arrives as HTTP 200. After ADR 0008 the agent declares `x-expect: json` and the gateway validates and fails over: `docs/results/bench-mock-r3-contracts.md` shows 0% (protections off, no validation) vs 98.6% (on). Both files are kept. This is a mechanism check on a scripted mock, not a claim about real models.
+- A side effect that mattered: with contracts on, the policy's *own* seeded invalid-JSON mistakes (same junk from both providers) became 502s and the pass rate in the no-fault scenario dropped to 87.5% until the agent learned to treat an all-invalid 502 as a bad output and ask again (see git history of agent/loop.py).
 - `mid_stream_break` recovers only because the agent retries and the breaker eventually opens; the broken stream itself is never failed over (`docs/STREAMING.md`).
 - Costs are 0 (mocks). Token counts are `chars/4` estimates.
 
