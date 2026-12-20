@@ -5,7 +5,15 @@ import { BenchTable, CacheTable, CanaryTimeline, RoutingTable } from './Platform
 describe('platform panel', () => {
   it('renders bench rows with off/on rates', () => {
     const html = renderToStaticMarkup(<BenchTable bench={{ scenarios: { provider_down: { off: 0, on: 0.986 } } }} />)
-    expect(html).toContain('provider_down'); expect(html).toContain('99%'); expect(html).toContain('0%')
+    expect(html).toContain('provider_down'); expect(html).toContain('98.6%'); expect(html).toContain('0.0%')
+  })
+  it('colours a bar by its value, not by its column: a high rate is never red', () => {
+    const html = renderToStaticMarkup(<BenchTable bench={{ scenarios: { none: { off: 0.986, on: 0.986 }, down: { off: 0, on: 0.986 } } }} />)
+    expect(html.match(/class="bad"/g)).toHaveLength(1) // only the 0% bar
+  })
+  it('platform tables are not the request-id table, so the mobile rule that hides its first column cannot hide scenario names', () => {
+    const html = renderToStaticMarkup(<BenchTable bench={{ scenarios: { none: { off: 1, on: 1 } } }} />)
+    expect(html).not.toContain('requests')
   })
   it('renders routing rows and flags high wrong-hit rates', () => {
     expect(renderToStaticMarkup(<RoutingTable routing={{ rows: [{ mode: 'always-cheap', pass_rate: 0.69, cost_usd: 0.000097, strong_share: 0 }] }} />)).toContain('always-cheap')

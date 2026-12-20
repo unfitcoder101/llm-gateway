@@ -37,6 +37,7 @@ describe('panels render', () => {
     expect(html).toContain('half-open in 20s')
     expect(html).toContain('operator only')
     expect(html).toContain('not configured on this server') // gemini absent from /status
+    expect(html).toContain('class="unconfigured"') // shown as one compact line, not a full empty card
     expect(html).toContain('aria-label="chaos for mock-a"')
     expect(html).not.toContain('aria-label="chaos for groq"')
     expect(html).toContain('fail (simulated)')

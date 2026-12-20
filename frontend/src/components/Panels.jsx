@@ -12,6 +12,18 @@ export function providerColors(names) {
   return Object.fromEntries(names.map((n, i) => [n, i === 0 ? 'var(--accent)' : greys[(i - 1) % greys.length]]))
 }
 
+// Brand mark: one request, two routes. The dashed route is the failover path.
+function Mark() {
+  return (
+    <svg className="mark" viewBox="0 0 28 20" aria-hidden="true">
+      <circle cx="3" cy="10" r="2.4" fill="currentColor" />
+      <path d="M5.4 10H12c3 0 3-6 7-6h6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M12 10c3 0 3 6 7 6h6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2.2 2.2" opacity=".75" />
+      <circle cx="25.4" cy="4" r="1.8" fill="currentColor" /><circle cx="25.4" cy="16" r="1.8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  )
+}
+
 function Lock() {
   return (
     <svg className="lock" viewBox="0 0 16 16" aria-hidden="true">
@@ -27,8 +39,8 @@ export function StatusStrip({ status, down, fetchedAt, now }) {
   const pct = u ? Math.min(100, (u.requests_today / Math.max(1, u.daily_cap)) * 100) : 0
   return (
     <header className="strip">
-      <div className="brand">LLM&nbsp;GATEWAY <span className="dim">// control room</span></div>
-      <Stat label="link" value={down ? 'DOWN' : status ? 'LIVE' : '…'} tone={down ? 'bad' : 'ok'}
+      <div className="brand"><Mark />LLM&nbsp;GATEWAY <span className="dim">// control room</span></div>
+      <Stat label="link" value={<><i className={`pulse ${down ? 'off' : status ? 'on' : ''}`} aria-hidden="true" />{down ? 'DOWN' : status ? 'LIVE' : '…'}</>} tone={down ? 'bad' : 'ok'}
         hint={down ? 'retrying every 2s' : status ? `updated ${Math.max(0, Math.round((now - fetchedAt) / 1000))}s ago` : ''} />
       <Stat label="state" value={status ? status.state_backend.toUpperCase() : '—'}
         tone={status?.state_backend === 'redis' ? 'ok' : 'warn'}
@@ -69,18 +81,19 @@ export function ProviderRow({ status, fetchedAt, now, colors, onChaos, busy }) {
   const requests = status?.requests || []
   const names = [...KNOWN, ...providers.map((p) => p.name).filter((n) => !KNOWN.includes(n))]
   const chrono = [...requests].reverse() // oldest -> newest for the lanes
+  const missing = names.filter((n) => !providers.some((x) => x.name === n))
   return (
+    <>
+    {missing.length ? (
+      <p className="unconfigured" aria-label="providers not configured">
+        {missing.map((n) => <span key={n} className="tag">{n} · {n.startsWith('mock') ? 'MOCK' : 'REAL'}</span>)}
+        <span className="dim small">not configured on this server{status ? ' (the public demo only needs the mocks)' : ''}</span>
+      </p>
+    ) : null}
     <section className="providers" aria-label="providers">
       {names.map((name) => {
         const p = providers.find((x) => x.name === name)
-        if (!p) {
-          return (
-            <article key={name} className="card off">
-              <div className="card-head"><span className="pname">{name}</span><span className="tag">{name.startsWith('mock') ? 'MOCK' : 'REAL'}</span></div>
-              <p className="dim small">not configured on this server</p>
-            </article>
-          )
-        }
+        if (!p) return null
         const v = breakerView(p, fetchedAt, now)
         const last = lastLatency(name, requests)
         const isMock = p.kind === 'mock'
@@ -118,6 +131,7 @@ export function ProviderRow({ status, fetchedAt, now, colors, onChaos, busy }) {
         )
       })}
     </section>
+    </>
   )
 }
 
@@ -148,6 +162,9 @@ export function Timeline({ requests, colors }) {
       <h2>failover timeline <span className="dim">last {chrono.length} · oldest → newest</span></h2>
       <svg className="timeline" viewBox={`0 0 ${50 * W} 44`} preserveAspectRatio="none" role="img"
         aria-label="each bar is one request, coloured by the provider that served it">
+        {Array.from({ length: 50 - chrono.length }, (_, i) => (
+          <rect key={`g${i}`} x={i * W + 1} y={10} width={W - 2} height={30} fill="none" stroke="var(--line)" />
+        ))}
         {chrono.map((r, i) => {
           const x = (50 - chrono.length + i) * W
           const fill = r.served_by ? colors[r.served_by] || 'var(--p5)' : 'var(--bad)'
@@ -175,7 +192,7 @@ function RecentTable({ requests }) {
   const rows = (requests || []).slice(0, 8)
   if (!rows.length) return <p className="dim small">no requests yet</p>
   return (
-    <table className="recent">
+    <table className="recent requests">
       <thead><tr><th>request</th><th>served by</th><th>status</th><th>latency</th><th>failovers</th></tr></thead>
       <tbody>
         {rows.map((r, i) => (

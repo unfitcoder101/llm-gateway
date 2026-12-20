@@ -6,19 +6,21 @@ import { getPlatformSummary, runCanary } from '../api.js'
 
 const pct = (x, d = 0) => (x == null ? 'n/a' : `${(x * 100).toFixed(d)}%`)
 
-function Bar({ value, tone = 'ok' }) {
-  return <span className="bar" role="img" aria-label={pct(value)}><i className={tone} style={{ width: `${Math.max(1, (value || 0) * 100)}%` }} /></span>
+// The colour follows the VALUE (red only when most runs failed), never the column it sits in.
+function Bar({ value }) {
+  const tone = (value || 0) < 0.5 ? 'bad' : ''
+  return <span className="bar" role="img" aria-label={pct(value, 1)}><i className={tone} style={{ width: `${Math.max(1, (value || 0) * 100)}%` }} /></span>
 }
 
 export function BenchTable({ bench }) {
   return (
-    <table className="recent">
+    <table className="recent fixed">
       <thead><tr><th>simulated fault</th><th>protections off</th><th>protections on</th></tr></thead>
       <tbody>
         {Object.entries(bench.scenarios).map(([s, v]) => (
           <tr key={s}><td className="mono">{s}</td>
-            <td><Bar value={v.off} tone="bad" /> {pct(v.off)}</td>
-            <td><Bar value={v.on} /> {pct(v.on)}</td></tr>
+            <td><Bar value={v.off} /> <span className="num">{pct(v.off, 1)}</span></td>
+            <td><Bar value={v.on} /> <span className="num">{pct(v.on, 1)}</span></td></tr>
         ))}
       </tbody>
     </table>
@@ -27,7 +29,7 @@ export function BenchTable({ bench }) {
 
 export function RoutingTable({ routing }) {
   return (
-    <table className="recent">
+    <table className="recent fixed">
       <thead><tr><th>mode</th><th>pass</th><th>cost (tier-equiv. USD)</th><th>strong share</th></tr></thead>
       <tbody>
         {routing.rows.map((r) => (
