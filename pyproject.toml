@@ -23,4 +23,7 @@ show_missing = true
 [tool.mutmut]
 paths_to_mutate = ["core/breaker.py", "core/limiter.py", "core/failover.py"]
 tests_dir = ["tests/"]
-also_copy = ["scripts/", "config.py", "main.py", "providers/", "forensics/", "evals/", "core/", "pytest.ini"]
+also_copy = ["scripts/", "config.py", "main.py", "providers/", "forensics/", "evals/", "core/", "pytest.ini",
+             "experiments/", "bench/", "agent/", "ml/", "exercises/", "docs/", "ops/", "frontend/public/", "render.yaml",
+             "Dockerfile", "docker-compose.yml", "requirements.txt", "requirements-dev.txt", "README.md", "STATE.md",
+             "SPEC.md", "LEARN.md", "CLAUDE.md", ".github/"]
