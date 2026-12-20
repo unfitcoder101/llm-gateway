@@ -98,3 +98,12 @@ async def test_judge_must_differ_from_tested_provider(settings):
     rep = await judge_report(jc, items, results, load_calibration())
     assert rep["judged"] == 3 and rep["judge_good_rate"] == 1.0
     assert rep["calibration"]["accuracy"] == 0.5     # always-GOOD judge on a 50/50 calibration set
+
+
+async def test_streaming_run_measures_ttft_and_scores_the_same_text(client):
+    items = load_items(["classification", "factual_qa"])[:20]
+    plain = await run_eval(client, items, "baseline", concurrency=4)
+    streamed = await run_eval(client, items, "baseline", concurrency=4, stream=True)
+    assert [r["passed"] for r in plain] == [r["passed"] for r in streamed]
+    assert all(r["ttft_ms"] is not None and r["ttft_ms"] <= r["latency_ms"] for r in streamed)
+    assert all(r["ttft_ms"] is None for r in plain)

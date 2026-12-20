@@ -92,8 +92,8 @@ class Pipeline:
         run_id, step, bad = run_headers(h)
         if bad:
             return error(400, f"invalid header: {bad}", "bad_header"), None
-        if problem := tenant_identity_problem(h, s):
-            return error(problem[0], problem[2], problem[1]), None
+        if ident := tenant_identity_problem(h, s):
+            return error(ident[0], ident[2], ident[1]), None
         ip = client_ip(request, s.trust_proxy_headers)
         wait = await rate_limit_wait(self.store, f"chat:{ip}", s.rate_limit_per_min, self.clock())
         if wait is not None:
