@@ -41,6 +41,9 @@ def build_providers(s: Settings) -> list:
         if name == "mock-replay":
             from providers.replay import MockReplayProvider, load_cassette
             out.append(MockReplayProvider(name, load_cassette(s.replay_cassette)))
+        elif name.startswith("mock-agent"):
+            from providers.mock_agent import MockAgentProvider
+            out.append(MockAgentProvider(name, s.mock_agent_seed, s.mock_agent_mistake_rate))
         elif name.startswith("mock"):
             out.append(MockProvider(name, latency_s=s.mock_latency_s,
                                     chunk_delay_s=s.mock_chunk_delay_s))

@@ -64,6 +64,8 @@ class Settings:
     stream_ttft_timeout_s: float = 10.0  # no first chunk by then -> fail over (pre-commit)
     stream_idle_timeout_s: float = 15.0  # no chunk for this long mid-stream -> interrupt
     mock_chunk_delay_s: float = 0.01
+    mock_agent_seed: int = 0            # scripted mock agent policy (providers/mock_agent.py)
+    mock_agent_mistake_rate: float = 0.0
 
     # --- tracing ---
     trace_db: str = ":memory:"      # SQLite path; from_env defaults to a file
@@ -136,6 +138,8 @@ class Settings:
         s.stream_ttft_timeout_s = float(e("STREAM_TTFT_TIMEOUT_S", s.stream_ttft_timeout_s))
         s.stream_idle_timeout_s = float(e("STREAM_IDLE_TIMEOUT_S", s.stream_idle_timeout_s))
         s.mock_chunk_delay_s = float(e("MOCK_CHUNK_DELAY_S", s.mock_chunk_delay_s))
+        s.mock_agent_seed = int(e("MOCK_AGENT_SEED", s.mock_agent_seed))
+        s.mock_agent_mistake_rate = float(e("MOCK_AGENT_MISTAKE_RATE", s.mock_agent_mistake_rate))
         s.trace_db = e("TRACE_DB", "traces.db")
         s.trace_full_prompts = _bool(e("TRACE_STORE_FULL_PROMPTS"))
         s.replay_cassette = e("REPLAY_CASSETTE", "")
