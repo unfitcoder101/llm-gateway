@@ -55,7 +55,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | R46 | Mutation score 97.2% (381 of 392 mutants killed) on breaker/limiter/failover; the 11 survivors are listed and categorised | `docs/results/mutation.md`, `docs/results/mutation-run.log`; command `.venv/bin/mutmut run`; gaps it found are pinned by `tests/test_failover_gaps.py::test_retries_means_exactly_that_many_extra_calls` | RESULT |
 | R47 | The CI workflow is green on GitHub | none on GitHub (never pushed). Local replay only: `docs/results/ci-dry-run.txt`, `ci-dry-run-python313.txt`, `actionlint.txt` | UNVERIFIED on GitHub; RESULT locally |
 | R48 | The Docker image builds and runs; the default stack and the `replicas` + `grafana` profiles start healthy | `docs/results/docker/smoke-and-chaos.txt`, `multi-replica-compose.txt`, `grafana.txt`, `memory-usage*.txt` (mock providers, local Docker Desktop) | RESULT |
-| R49 | Deployed on Render/Vercel as documented | none: never deployed | UNVERIFIED |
+| R49 | Deployed on Render/Vercel with Upstash Redis, mock-only | [2026-12-24 deployment evidence](results/live-deployment-2026-12-24.md) | LIVE bounded smoke tests (diagnostic branch); restored-main verification pending |
 | R50 | The UI renders correctly in a browser | 36 screenshots in `docs/screenshots/` (headless Chromium, desktop and mobile), console logs in `desktop-console-log.json`; vitest render tests | RESULT (headless Chromium only; no other browser, no real device) |
 | R51 | Anything about real providers (quality, latency, cost, uptime) | none: no real call was ever made | UNVERIFIED |
 

@@ -74,3 +74,9 @@ Code measured at `2445a78`; everything after it is results, docs, tests and the 
 - `.coverage` is no longer tracked.
 **Not done / unverified:** nothing was run against a real Upstash, Render or Vercel; what Upstash does after the free 500K commands, its free connection limit, and whether TCP `MGET` bills as one command are unknown; Render's idle time and `X-Forwarded-For` shape are unconfirmed (PROXY_HOPS stays 0 until you run the DEPLOY.md section 6 check); stale-connection behaviour after a Render sleep (redis-py has no retries here) is untested; mutation testing was not re-run (the changed code is core/state.py, outside the mutated core).
 **Next, in order:** `scripts/predeploy_check.sh`; push the branch (you); Upstash -> Render -> Vercel as in docs/DEPLOY.md; then `scripts/postdeploy_check.sh $GW $UI`.
+
+## Live deployment update (2026-12-24 IST)
+- Public control room: https://llm-gateway-delta-pearl.vercel.app. Gateway: https://llm-gateway-rzzf.onrender.com. Shared state reported Redis.
+- Main at `4719ba7`: owner ran predeploy, 494 passed, 1 skipped, 92.96% core coverage. Browser mock requests, failover, circuit breaker opening and recovery, agent protections on/off, and canary rollback worked.
+- Diagnostic branch `diagnose-render-proxy` at `336505b`: 497 passed, 1 skipped, 92.98% core coverage. Five redacted observations showed the client was third from right; `PROXY_HOPS=3` on Render, postdeploy 11 passed, 0 failed, 0 skipped. See `docs/results/live-deployment-2026-12-24.md`.
+- Next: restore main on Render, remove the temporary ADMIN_TOKEN, keep PROXY_HOPS=3, run final checks including controlled forged-header comparison. No real provider traffic or paid infrastructure was used.

@@ -6,6 +6,8 @@ differently, look for the closest match.
 
 Nothing in this guide puts a secret in git. Secrets are pasted into each provider's dashboard only.
 
+Live deployment and bounded smoke-test evidence: [2026-12-24 report](results/live-deployment-2026-12-24.md).
+
 ---
 
 ## 0. Prepare two random secrets (on your laptop)
@@ -55,8 +57,7 @@ Keep them in your password manager. They are not your Groq/Gemini keys; they are
    | `GROQ_API_KEY` / `GEMINI_API_KEY` | optional; leave empty for a mock-only demo |
 
    Already set by the file: `PORT=8000`, `DEMO_USE_REAL_PROVIDERS=false`,
-   `TRUST_PROXY_HEADERS=true` (Render's proxy sets `X-Forwarded-For`, so per-IP limits see the
-   real client IP), `REDIS_TIMEOUT_S=1.0`, `REDIS_CONNECT_TIMEOUT_S=5.0`.
+   `TRUST_PROXY_HEADERS=true`, `PROXY_HOPS=3` (third address from the right on this observed deployment; verify the forwarding chain on yours), `REDIS_TIMEOUT_S=1.0`, `REDIS_CONNECT_TIMEOUT_S=5.0`.
 5. Click **Apply** / **Create**. The first build takes a while (it builds the Docker image).
 6. When it says **Live**, copy the URL, e.g. `https://llm-gateway-xxxx.onrender.com`.
 
@@ -99,7 +100,7 @@ returns 429. **The last check sends up to `rate_limit_per_min + 1` (31 by defaul
 row**; they use part of the public daily cap and your IP gets 429 on chat for about a minute. Pass
 `--skip-burst` to leave that check out. The script sends no key or token of any kind. It was tested
 against a local gateway with mock providers and a real local `redis-server`
-(`tests/test_postdeploy_check.py`); it has **not** been run against a real deployment.
+(`tests/test_postdeploy_check.py`) and passed all 11 checks on the live diagnostic deployment on 2026-12-24.
 
 Before pushing, `scripts/predeploy_check.sh` runs static checks (every `render.yaml` variable is read by
 `config.py` and documented here, no real values in `render.yaml`, `frontend/vercel.json` parses, no
@@ -168,7 +169,7 @@ Public visitors stay on mocks. To let *your own* requests reach Groq/Gemini:
 | `ENFORCE_CONTRACTS` | `true` | Validate replies when a request sends `x-expect: json` or `response_format`. |
 | `BAD_OUTPUT_COUNTS_TOWARD_BREAKER` | `false` | See `docs/adr/0008-bad-output.md`. |
 | `CACHE_ENABLED`, `ROUTING_MODE` | `false`, `off` | Cache/routing stay off in the public demo. |
-| `PROXY_HOPS` | `0` | Number of trusted proxies that **append** to `X-Forwarded-For`. `0` takes the first entry, which a client can forge if the proxy appends. **Verify on your Render service (below) and set `1` if forging works.** |
+| `PROXY_HOPS` | `3` | Index counted from the right, with 1 selecting the last address. On this deployed Render service, two changing proxy addresses followed the stable client address. A forged prefix was retained. Re-verify this chain when deployment topology changes. |
 
 The Dockerfile also sets `TRACE_DB=/data/traces.db` (a writable directory for the non-root user; Render's disk is ephemeral, so traces vanish on redeploy). The UI's `platform` tab reads a static file, `frontend/public/platform-summary.json` (built by `scripts/build_platform_summary.py` from `docs/results/`); `frontend/vercel.json` needs no new variables.
 
@@ -195,14 +196,14 @@ curl -s -o /dev/null -w "options %{http_code}\n" $GW/demo/options
 curl -s -o /dev/null -w "agent-run %{http_code}\n" -X POST "$GW/demo/agent-run?task=copy-1&scenario=provider_down&protections=on"
 curl -s -o /dev/null -w "public-runs %{http_code}\n" $GW/public/runs
 # 6. is X-Forwarded-For forgeable? send 40 requests, each with a different forged first entry.
-#    If you see NO 429 at all (limit is 30/min per IP), the first entry is forgeable: set PROXY_HOPS=1 and redeploy.
+#    If no 429 occurs within the rolling 60-second window, inspect the forwarding chain and time the burst.
 for i in $(seq 40); do curl -s -o /dev/null -w "%{http_code} " $GW/v1/chat/completions -H 'content-type: application/json' \
   -H 'x-tenant: sec' -H 'x-feature: v' -H "x-request-id: xff-$i" -H "X-Forwarded-For: 10.9.8.$i" \
   -d '{"messages":[{"role":"user","content":"hi"}]}'; done; echo
 # 7. secrets never appear in public responses (expect no output)
 curl -s $GW/status $GW/metrics | grep -iE "gsk_|AIza|rediss://|$GATEWAY_API_KEY" || true
 ```
-None of these was run against a real deployment (nothing was deployed); the offline equivalents are in `tests/test_as_deployed.py`.
+The live post-deployment script and a separate anonymized forwarding-chain diagnostic were run on 2026-12-24. The individual commands above are additional checks; do not infer that every one was executed on the deployed service. Offline equivalents are in `tests/test_as_deployed.py`.
 
 ## Upstash audit: every Redis command the gateway uses
 
@@ -280,7 +281,7 @@ What that means for the free plan (500,000 commands per month), by arithmetic on
 ## Troubleshooting
 
 "Verified" = checked in this repo's code or tests, or on the cited vendor page. "Unverified" = reasoned
-from documentation, not seen on a real deployment (none exists yet). Run
+from documentation or still awaiting a deployment-specific test. Run
 `scripts/postdeploy_check.sh` first; its FAIL row usually names the problem.
 
 | Symptom | How to confirm | Fix |
@@ -288,9 +289,9 @@ from documentation, not seen on a real deployment (none exists yet). Run
 | **UI banner "Gateway unreachable at ..."** (CORS) | The banner prints the URL it is calling. Browser console says "blocked by CORS policy". `curl -si -H "Origin: $UI" $GW/health \| grep -i access-control-allow-origin` prints nothing. Verified: the gateway only answers origins listed in `ALLOWED_ORIGINS` (`main.py`), compared as exact strings. | Set `ALLOWED_ORIGINS` on Render to the exact Vercel origin: `https://name.vercel.app`, no trailing slash, `https` not `http`. Preview deployments have different URLs and need adding. If the banner shows `http://localhost:8000`, the URL is the problem, not CORS (see the Vercel row). A sleeping Render instance shows the same banner until it wakes (unverified: how long). |
 | **`/status` says `memory`, not `redis`** | `curl $GW/status`; Render logs contain `REDIS UNREACHABLE (<error>)`; `redis_up 0` in `$GW/metrics`. Verified in `core/state.py`. If the logs show nothing: `REDIS_URL` was set to an empty value, which means memory-only on purpose (`main.py`). | Check `REDIS_URL` is the TCP string from Upstash and starts with `rediss://` (Upstash docs: a non-TLS client gets a connection reset). Check the password in it. If the error is a timeout, raise `REDIS_CONNECT_TIMEOUT_S` (e.g. 10) and/or `REDIS_TIMEOUT_S` (e.g. 2.0) and redeploy, or move the Upstash database to a region near Render. The gateway keeps serving from memory and reconnects by itself (ping every 2 s). `REDIS COMMAND REJECTED` lines instead mean Redis answered with an error: read the message (possibly the plan's command limit; unverified). |
 | **Render build failure or 502** | Render deploy log (build step) or service log. Verified: the image was built and run on a Mac in Phase 9 (Docker was **not** started in this prep). The `Dockerfile` binds `0.0.0.0` and `$PORT` (default 8000). Render's docs say a web service must bind `0.0.0.0` on the `PORT` it provides. | Build error: read the first red line of the build log (an unpinned or failing dependency is the usual cause; the project needs Python 3.13 in the image). 502 right after a deploy or a long idle: the instance is still starting; wait and retry (unverified how long). 502 that does not go away: see the PORT row. |
-| **Slow first request** | The first call after idle takes much longer than later ones. Not measured here (no deployment). | Expected on the free plan: the container is stopped when idle and starts on the next request (stated in this guide's step 2; the exact idle time was not confirmed on Render's pages). The gateway opens its Redis connection at startup (`warm_up`) so the first user request does not pay the TLS handshake. Keep the first request a `/health` ping, or accept it. A paid instance does not sleep. |
+| **Slow first request** | The first call after idle takes much longer than later ones. Cold-start duration has not been measured systematically. | Expected on the free plan: the container is stopped when idle and starts on the next request (stated in this guide's step 2; the exact idle time was not confirmed on Render's pages). The gateway opens its Redis connection at startup (`warm_up`) so the first user request does not pay the TLS handshake. Keep the first request a `/health` ping, or accept it. A paid instance does not sleep. |
 | **Wrong PORT** (deploy never goes Live, health check fails, 502) | Render log shows no `Uvicorn running on http://0.0.0.0:<port>`, or a port different from the `PORT` variable. Verified: `CMD` uses `${PORT:-8000}`, and `render.yaml` sets `PORT=8000`, so they agree. | Do not override the Docker start command in Render. Keep `PORT` as in `render.yaml`, or delete the variable and let Render supply its own (Render's docs name 10000 as its default; the `CMD` follows whatever is set). |
-| **429 immediately, for everyone** (`rate limit: 30 requests per minute per IP`) | `$GW/status` -> `usage.rate_limit_left` is 0 from the first request. Verified in `core/safety.py`: with `TRUST_PROXY_HEADERS=false` every caller shares the proxy's IP and therefore one bucket. With `PROXY_HOPS` too high or too low the wrong `X-Forwarded-For` entry is used. | Keep `TRUST_PROXY_HEADERS=true` on Render. Then check which entry is the client: the check in section 6, step 6 (40 requests with forged first entries). **No 429 at all** means the first entry is forgeable: set `PROXY_HOPS=1`. **429 for everyone** while it is 1 means the proxy chain adds more addresses than assumed (how Render builds the header is unverified): try `PROXY_HOPS=0`, or 2. |
+| **429 immediately, for everyone**, or no 429 during a timely bounded burst | Compare `usage.rate_limit_left` after a normal request and with a controlled forged forwarded header. | On this deployment, hop 0 trusted a forged prefix and hops 1 and 2 selected changing proxy addresses. Hop 3 selects the observed stable client address. Verify the chain and rerun `scripts/postdeploy_check.sh` when topology changes. |
 | **Vercel blank page, or UI calls the wrong gateway** | Blank: browser console error and the Vercel build log. Wrong gateway: the banner and footer print the URL being polled; verified in `frontend/src/api.js`: `VITE_GATEWAY_URL` is baked in at build time and falls back to `http://localhost:8000` when unset. | Root Directory must be `frontend` (step 3). Set `VITE_GATEWAY_URL` (no trailing slash) for the **Production** environment, then **redeploy**: editing it does not change an existing build. A blank page with a clean console is unverified; check the build log for a failed `npm ci` or `vite build`. An `https` page cannot call an `http` gateway (browser rule, not tested here): use the `https://` Render URL. |
 
 ## Checklist

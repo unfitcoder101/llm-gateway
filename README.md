@@ -4,10 +4,17 @@
 multi-step agent run, finds the **first** step that went wrong, recovers where it can, and turns the
 failure into a regression test.
 
-> Everything measured here is **simulated** (mock providers or synthetic cassettes, one local machine).
-> Nothing in this repo claims a real model's quality, latency or uptime. Real providers are never
-> called by the tests, the benchmarks or the public demo. The mock provider is always labelled `mock`.
+> Benchmark and evaluation results are **simulated** (mock providers or synthetic cassettes on a local machine).
+> Real providers are never called by the tests, benchmarks or public demo. Live deployment checks measure actual infrastructure with mock traffic. No real-model quality, latency, cost or uptime is claimed.
 
+
+## Live demo
+
+[Open the Gateway Control Room](https://llm-gateway-delta-pearl.vercel.app) · [Gateway health](https://llm-gateway-rzzf.onrender.com/health) · [API docs](https://llm-gateway-rzzf.onrender.com/docs)
+
+Deployed on Vercel (React), Render (Docker/FastAPI) and Upstash (Redis). Try a normal mock request, set `mock-a` to FAIL, send again to see failover, then restore OK and wait for the recovery probe. The Agent Runs tab compares protections on/off; Platform includes a simulated prompt canary and saved evaluation results.
+
+On 2026-12-24, all 11 post-deployment checks passed on the diagnostic deployment, including streaming, CORS, Redis connectivity, unauthorized access rejection and HTTP 429 after a bounded burst. Live browser checks exercised failover, breaker recovery, a simulated agent outage and prompt rollback. See [deployment evidence](docs/results/live-deployment-2026-12-24.md). The free backend may need time to wake from idle. This is a shared public mock demo: do not submit private prompts or sensitive tenant/feature labels.
 
 <table>
 <tr>
@@ -112,7 +119,7 @@ Circuit breaker (ratio over a count window, half-open probes), retries with back
 - Threat model: `docs/THREAT-MODEL.md`.
 
 ## Known limitations
-- **Never verified:** any real provider (quality, latency, cost, uptime: no real call was ever made); the GitHub Actions run (the repo has since been pushed but its run was not checked; the CI jobs were replayed locally, see `docs/results/ci-dry-run*.txt`); a Render, Vercel or Upstash deployment (the deploy guide, `scripts/predeploy_check.sh` and `scripts/postdeploy_check.sh` were tested only against a local mock gateway and a local `redis-server`; Upstash compatibility was checked against its documentation, not against a real database).
+- **Still unverified:** real-provider quality, latency, cost and uptime; the latest GitHub Actions run; and sustained live load or uptime. The public mock deployment and bounded checks are documented above. A final spoofed-header check on the restored main deployment is pending. Free-tier resources and ephemeral trace storage limit the demo.
 - Browser checks used headless Chromium only (two widths); other browsers and real devices were not tried. Grafana was queried through its API, not looked at by a person.
 - Golden-set labels are all `draft` until a human reviews them (`python -m evals.review`); the judge is not calibrated against humans beyond a 14-item file.
 - Routing and cascade evidence is synthetic (assumed tier accuracies). The API embedder was never exercised (needs a key).

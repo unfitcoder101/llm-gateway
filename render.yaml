@@ -49,4 +49,4 @@ services:
       - key: ROUTING_MODE
         value: "off"
       - key: PROXY_HOPS
-        value: "0"                # 0 = first X-Forwarded-For entry. VERIFY on Render (docs/DEPLOY.md); use 1 if the proxy appends.
+        value: "3"                # Third from right on this observed Render chain; verify when deploying elsewhere.
