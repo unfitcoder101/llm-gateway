@@ -418,3 +418,5 @@ Rebuild exercise: write `core/compat.py` from the three Lua scripts without look
 
 ### Live deployment: forwarding-chain diagnosis
 The live rate-limit burst passed with PROXY_HOPS=0, but a forged first address selected a fresh bucket. PROXY_HOPS=1 and 2 gave inconsistent remaining allowances. The correct trusted hop count is not established. An admin-only diagnostic returns per-process address fingerprints and reserved test markers, with no raw IPs or tokens. Compare normal and forged requests before selecting a proxy setting. This is an inspection tool; it does not alter the limiter.
+
+The first full local run found that the included router was not enumerated by the existing route inventory test on the installed FastAPI version. Register the diagnostic directly via `add_api_route` and explicitly test direct route enumeration; keep the main app's route inventory assertion unchanged.
