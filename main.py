@@ -23,7 +23,7 @@ from core.health import HealthGate, MemoryStore
 from core.metrics import Metrics
 from core.pipeline import Pipeline, error
 from core.prompts import PromptRegistry
-from core.proxy_diagnostics import router as proxy_diagnostics_router
+from core.proxy_diagnostics import register_proxy_diagnostics
 from core.safety import client_ip, rate_limit_wait, usage
 from core.state import FallbackStore, make_redis_client
 from core.trace import TraceStore
@@ -92,7 +92,7 @@ def create_app(settings: Settings | None = None, providers: list | None = None,
 
     app = FastAPI(title="Self-Healing LLM Gateway", lifespan=lifespan)
     app.state.settings = s
-    app.include_router(proxy_diagnostics_router)
+    register_proxy_diagnostics(app)
     app.state.metrics = metrics
     app.state.store = store
     app.state.traces = traces
