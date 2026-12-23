@@ -5,13 +5,12 @@ import hmac
 import ipaddress
 import secrets
 
-from fastapi import APIRouter, Request
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from core.auth import authenticate
 from core.safety import client_ip
 
-router = APIRouter()
 _SALT = secrets.token_bytes(32)
 _TEST_IPS = {"192.0.2.11": "test-a", "198.51.100.22": "test-b"}
 
@@ -29,7 +28,6 @@ def fingerprint(value: str | None) -> str | None:
     return hmac.new(_SALT, address.encode(), hashlib.sha256).hexdigest()[:16]
 
 
-@router.get("/admin/proxy-diagnostics", include_in_schema=False)
 async def proxy_diagnostics(request: Request):
     s = request.app.state.settings
     who = authenticate(request.headers, s)
@@ -49,3 +47,8 @@ async def proxy_diagnostics(request: Request):
         "peer": fingerprint(request.client.host if request.client else None),
         "selected": fingerprint(client_ip(request, s.trust_proxy_headers, s.proxy_hops)),
     }, headers=no_cache)
+
+
+def register_proxy_diagnostics(app: FastAPI) -> None:
+    """Register directly so the route is visible to the gateway route inventory."""
+    app.add_api_route("/admin/proxy-diagnostics", proxy_diagnostics, methods=["GET"], include_in_schema=False)
