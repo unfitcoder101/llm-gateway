@@ -1,0 +1,544 @@
+[
+  {
+    "id": "classification-001",
+    "category": "classification",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the sentiment of the text. Answer with exactly one word: positive, negative, or neutral."
+      },
+      {
+        "role": "user",
+        "content": "I love this phone, the battery lasts for days."
+      }
+    ],
+    "scorer": {
+      "type": "exact",
+      "normalize": true
+    },
+    "expected": "positive",
+    "label_status": "reviewed",
+    "reviewed_by": "[withheld for public evidence]",
+    "reviewed_at": "2026-12-23T21:27:15+00:00"
+  },
+  {
+    "id": "classification-002",
+    "category": "classification",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the sentiment of the text. Answer with exactly one word: positive, negative, or neutral."
+      },
+      {
+        "role": "user",
+        "content": "Best purchase I have made all year!"
+      }
+    ],
+    "scorer": {
+      "type": "exact",
+      "normalize": true
+    },
+    "expected": "positive",
+    "label_status": "draft"
+  },
+  {
+    "id": "classification-003",
+    "category": "classification",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the sentiment of the text. Answer with exactly one word: positive, negative, or neutral."
+      },
+      {
+        "role": "user",
+        "content": "The staff were friendly and the room was spotless."
+      }
+    ],
+    "scorer": {
+      "type": "exact",
+      "normalize": true
+    },
+    "expected": "positive",
+    "label_status": "draft"
+  },
+  {
+    "id": "classification-004",
+    "category": "classification",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the sentiment of the text. Answer with exactly one word: positive, negative, or neutral."
+      },
+      {
+        "role": "user",
+        "content": "Absolutely fantastic service, I will be back."
+      }
+    ],
+    "scorer": {
+      "type": "exact",
+      "normalize": true
+    },
+    "expected": "positive",
+    "label_status": "draft"
+  },
+  {
+    "id": "classification-005",
+    "category": "classification",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Classify the sentiment of the text. Answer with exactly one word: positive, negative, or neutral."
+      },
+      {
+        "role": "user",
+        "content": "This book kept me hooked from the first page."
+      }
+    ],
+    "scorer": {
+      "type": "exact",
+      "normalize": true
+    },
+    "expected": "positive",
+    "label_status": "draft"
+  },
+  {
+    "id": "extraction-001",
+    "category": "extraction",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the fields from the text. Reply with only a JSON object with keys: vendor (string), date (string, YYYY-MM-DD), amount (number)."
+      },
+      {
+        "role": "user",
+        "content": "Invoice from Acme Corp dated 2024-01-15 for $120.5. Payment is due in 30 days."
+      }
+    ],
+    "scorer": {
+      "type": "extraction",
+      "schema": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "date",
+          "amount"
+        ],
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expected": {
+      "vendor": "Acme Corp",
+      "date": "2024-01-15",
+      "amount": 120.5
+    },
+    "label_status": "draft"
+  },
+  {
+    "id": "extraction-002",
+    "category": "extraction",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the fields from the text. Reply with only a JSON object with keys: vendor (string), date (string, YYYY-MM-DD), amount (number)."
+      },
+      {
+        "role": "user",
+        "content": "Invoice from Blue Harbor Ltd dated 2025-07-21 for $64.9. Payment is due in 30 days."
+      }
+    ],
+    "scorer": {
+      "type": "extraction",
+      "schema": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "date",
+          "amount"
+        ],
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expected": {
+      "vendor": "Blue Harbor Ltd",
+      "date": "2025-07-21",
+      "amount": 64.9
+    },
+    "label_status": "draft"
+  },
+  {
+    "id": "extraction-003",
+    "category": "extraction",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the fields from the text. Reply with only a JSON object with keys: vendor (string), date (string, YYYY-MM-DD), amount (number)."
+      },
+      {
+        "role": "user",
+        "content": "Invoice from Cedar & Sons dated 2025-01-02 for $310.2. Payment is due in 30 days."
+      }
+    ],
+    "scorer": {
+      "type": "extraction",
+      "schema": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "date",
+          "amount"
+        ],
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expected": {
+      "vendor": "Cedar & Sons",
+      "date": "2025-01-02",
+      "amount": 310.2
+    },
+    "label_status": "draft"
+  },
+  {
+    "id": "extraction-004",
+    "category": "extraction",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the fields from the text. Reply with only a JSON object with keys: vendor (string), date (string, YYYY-MM-DD), amount (number)."
+      },
+      {
+        "role": "user",
+        "content": "Invoice from Delta Freight dated 2025-03-11 for $99. Payment is due in 30 days."
+      }
+    ],
+    "scorer": {
+      "type": "extraction",
+      "schema": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "date",
+          "amount"
+        ],
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expected": {
+      "vendor": "Delta Freight",
+      "date": "2025-03-11",
+      "amount": 99
+    },
+    "label_status": "draft"
+  },
+  {
+    "id": "extraction-005",
+    "category": "extraction",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract the fields from the text. Reply with only a JSON object with keys: vendor (string), date (string, YYYY-MM-DD), amount (number)."
+      },
+      {
+        "role": "user",
+        "content": "Invoice from Evergreen Foods dated 2023-11-03 for $505. Payment is due in 30 days."
+      }
+    ],
+    "scorer": {
+      "type": "extraction",
+      "schema": {
+        "type": "object",
+        "required": [
+          "vendor",
+          "date",
+          "amount"
+        ],
+        "properties": {
+          "vendor": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "expected": {
+      "vendor": "Evergreen Foods",
+      "date": "2023-11-03",
+      "amount": 505
+    },
+    "label_status": "draft"
+  },
+  {
+    "id": "factual_qa-001",
+    "category": "factual_qa",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": "What is the capital of France?"
+      }
+    ],
+    "scorer": {
+      "type": "contains",
+      "any_of": [
+        "paris"
+      ]
+    },
+    "expected": "paris",
+    "label_status": "draft"
+  },
+  {
+    "id": "factual_qa-002",
+    "category": "factual_qa",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": "What is the capital of Japan?"
+      }
+    ],
+    "scorer": {
+      "type": "contains",
+      "any_of": [
+        "tokyo"
+      ]
+    },
+    "expected": "tokyo",
+    "label_status": "draft"
+  },
+  {
+    "id": "factual_qa-003",
+    "category": "factual_qa",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": "What is the chemical symbol for gold?"
+      }
+    ],
+    "scorer": {
+      "type": "contains",
+      "any_of": [
+        "au"
+      ]
+    },
+    "expected": "au",
+    "label_status": "draft"
+  },
+  {
+    "id": "factual_qa-004",
+    "category": "factual_qa",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": "How many days are in a leap year?"
+      }
+    ],
+    "scorer": {
+      "type": "contains",
+      "any_of": [
+        "366"
+      ]
+    },
+    "expected": "366",
+    "label_status": "draft"
+  },
+  {
+    "id": "factual_qa-005",
+    "category": "factual_qa",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer the question in one short sentence."
+      },
+      {
+        "role": "user",
+        "content": "Who wrote the play Romeo and Juliet?"
+      }
+    ],
+    "scorer": {
+      "type": "contains",
+      "any_of": [
+        "shakespeare"
+      ]
+    },
+    "expected": "shakespeare",
+    "label_status": "draft"
+  },
+  {
+    "id": "instruction_following-001",
+    "category": "instruction_following",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a sentence about the ocean using only lowercase letters, with no capital letters at all."
+      }
+    ],
+    "scorer": {
+      "type": "constraints",
+      "checks": [
+        {
+          "lowercase": true
+        }
+      ]
+    },
+    "expected": [
+      {
+        "lowercase": true
+      }
+    ],
+    "label_status": "draft"
+  },
+  {
+    "id": "instruction_following-002",
+    "category": "instruction_following",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a sentence about a library using only lowercase letters, with no capital letters at all."
+      }
+    ],
+    "scorer": {
+      "type": "constraints",
+      "checks": [
+        {
+          "lowercase": true
+        }
+      ]
+    },
+    "expected": [
+      {
+        "lowercase": true
+      }
+    ],
+    "label_status": "draft"
+  },
+  {
+    "id": "instruction_following-003",
+    "category": "instruction_following",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a sentence about winter using only lowercase letters, with no capital letters at all."
+      }
+    ],
+    "scorer": {
+      "type": "constraints",
+      "checks": [
+        {
+          "lowercase": true
+        }
+      ]
+    },
+    "expected": [
+      {
+        "lowercase": true
+      }
+    ],
+    "label_status": "draft"
+  },
+  {
+    "id": "instruction_following-004",
+    "category": "instruction_following",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a sentence about coffee using only lowercase letters, with no capital letters at all."
+      }
+    ],
+    "scorer": {
+      "type": "constraints",
+      "checks": [
+        {
+          "lowercase": true
+        }
+      ]
+    },
+    "expected": [
+      {
+        "lowercase": true
+      }
+    ],
+    "label_status": "draft"
+  },
+  {
+    "id": "instruction_following-005",
+    "category": "instruction_following",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a sentence about a train using only lowercase letters, with no capital letters at all."
+      }
+    ],
+    "scorer": {
+      "type": "constraints",
+      "checks": [
+        {
+          "lowercase": true
+        }
+      ]
+    },
+    "expected": [
+      {
+        "lowercase": true
+      }
+    ],
+    "label_status": "draft"
+  }
+]

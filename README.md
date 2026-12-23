@@ -4,8 +4,7 @@
 multi-step agent run, finds the **first** step that went wrong, recovers where it can, and turns the
 failure into a regression test.
 
-> Benchmark and evaluation results are **simulated** (mock providers or synthetic cassettes on a local machine).
-> Real providers are never called by the tests, benchmarks or public demo. Live deployment checks measure actual infrastructure with mock traffic. No real-model quality, latency, cost or uptime is claimed.
+> Most benchmarks and evaluations are **simulated** (mock providers or synthetic cassettes on a local machine). The separately documented [real Groq pilot](docs/results/groq-pilot-2026-12-24/README.md) used 20 opt-in local calls. CI and the public demo never call real models. No production-quality, cost, reliability or uptime claim is made.
 
 
 ## Live demo
@@ -118,17 +117,21 @@ Circuit breaker (ratio over a count window, half-open probes), retries with back
 - The demo agent's file tools are confined to a temp dir and tested against traversal and symlinks, but they are **not a production sandbox**.
 - Threat model: `docs/THREAT-MODEL.md`.
 
+## Real-provider pilot (local, not production)
+
+On 2026-12-24, the owner ran 20 real GPT-OSS 20B requests through the local gateway on Groq (5 requests/minute, 1 concurrent, no retries or alternate providers): **20/20 HTTP 200**, **20/20 deterministic scorer passes**, p50/p95 **476.4/864.7 ms**. Provider usage was 2,074 input and 1,485 completion tokens; the paid-rate reference estimate was $0.00088718, not a charge. Only 1 of 20 labels was human-reviewed; the sample was a non-random prefix with narrow tasks. The [evaluation report, saved responses and dataset snapshot](docs/results/groq-pilot-2026-12-24/README.md) document limits and reproducibility. Scores were reproduced offline from the uploaded files. This result does not measure real failover, production latency, or general model accuracy.
+
 ## Known limitations
-- **Still unverified:** real-provider quality, latency, cost and uptime, and sustained live load or uptime. The public mock deployment, bounded checks and controlled forwarded-header tests are documented above. Proxy topology can change and must be re-verified. Free-tier resources and ephemeral trace storage limit the demo.
+- **Still unverified:** broad real-provider quality, real failover, streaming TTFT, production real-provider latency, actual billed cost, sustained live load and uptime. The public mock deployment, bounded checks and controlled forwarded-header tests are documented above. Proxy topology can change and must be re-verified. Free-tier resources and ephemeral trace storage limit the demo.
 - Browser checks used headless Chromium only (two widths); other browsers and real devices were not tried. Grafana was queried through its API, not looked at by a person.
-- Golden-set labels are all `draft` until a human reviews them (`python -m evals.review`); the judge is not calibrated against humans beyond a 14-item file.
+- Golden-set labels remain `draft` until a human reviews them (`python -m evals.review`); only 1/20 labels in the real pilot was human-reviewed. The judge is not calibrated against humans beyond a 14-item file.
 - Routing and cascade evidence is synthetic (assumed tier accuracies). The API embedder was never exercised (needs a key).
 - Output contracts, output guardrails and prompt-rollout outcomes do not apply to streaming (the first byte is already sent). A PII/secret guardrail finding flags or blocks but does not trigger failover; only a broken output *contract* does. Valid-but-wrong JSON is invisible to the gateway.
 - Cache, coalescing, retry/hedge budgets and rollout statistics are per replica; traces are per process SQLite.
 - Mid-stream failures cannot be healed by the gateway (only by the caller retrying).
 - Mock latency is a configured delay: the load-test numbers measure this process and the mocks, not a provider. The 98.6% ceiling in the bench is the scripted mock agent's own seeded mistakes.
 - Mutation testing leaves 11 survivors (documented); coverage is 93% (92.96% at the last run) with the PyTorch parity test skipped outside `.venv-ml`.
-- No real-provider run was made (see `docs/RUN-REAL.md` and `scripts/run_real_baseline.sh` for what you would run).
+- The bounded [real-provider pilot](docs/results/groq-pilot-2026-12-24/README.md) is the only recorded real inference run. It is not a quality benchmark. See [docs/RUN-REAL.md](docs/RUN-REAL.md) for the opt-in runner.
 
 ## The problem
 
@@ -217,7 +220,7 @@ Human-reviewed golden labels; feeding guardrail/JSON-validation failures into fa
 - Narrated, simulated demo: `scripts/demo.sh` and [docs/DEMO.md](docs/DEMO.md) (video script, screenshot do/don't list).
 - What is proven and what is not: [docs/CLAIMS.md](docs/CLAIMS.md) (every claim mapped to a test or saved result, or marked UNVERIFIED).
 - Review golden labels yourself: `python -m evals.review --reviewer "Your Name"` (`--status` shows progress; nothing is auto-approved).
-- Real-provider baseline (you run it, it asks first): `scripts/run_real_baseline.sh`, see [docs/RUN-REAL.md](docs/RUN-REAL.md).
+- Real-provider pilot (plan only by default; `--run` requests confirmation): `python -m evals.groq_baseline`, see [docs/RUN-REAL.md](docs/RUN-REAL.md).
 
 ## More
 [docs/CONCEPTS.md](docs/CONCEPTS.md) · [docs/CLAIMS.md](docs/CLAIMS.md) · [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) · [LEARN.md](LEARN.md) · [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) · [docs/INTERVIEW.md](docs/INTERVIEW.md) · [docs/DEPLOY.md](docs/DEPLOY.md) · [docs/RUNBOOK.md](docs/RUNBOOK.md) · [docs/RUN-REAL.md](docs/RUN-REAL.md) · [STATE.md](STATE.md) · [SPEC.md](SPEC.md)

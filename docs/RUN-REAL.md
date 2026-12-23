@@ -1,45 +1,28 @@
-# Running against REAL providers (you run these; the assistant never did)
+# Running against real providers (explicit opt-in only)
 
-Real calls cost quota and need your keys. Put keys in `.env` (never commit it) or export them.
-Nothing in this repo was run against a real provider; every saved result so far is
-"simulated, mock providers, local machine".
+The owner ran a bounded local Groq pilot on 2026-12-24. See [the evidence and limits](results/groq-pilot-2026-12-24/README.md). Tests, CI, mock benchmarks, and the public deployment do not make real-provider calls.
 
-## 1. Start a gateway with real providers enabled
+## Safe Groq-only pilot
+
+Keep provider keys in your local `.env` or environment. Never paste keys into chat, commit them, or print them. Confirm the key belongs to a Free Plan project with sufficient remaining quota; paid use requires a separate explicit spending decision. Model availability and limits change. The old default model IDs and illustrative catalog prices may no longer reflect active offerings.
+
 ```bash
-export GROQ_API_KEY=...        # your key
-export GEMINI_API_KEY=...      # your key
-export GATEWAY_API_KEY=pick-a-long-random-string
-export DEMO_USE_REAL_PROVIDERS=true
-export RATE_LIMIT_PER_MIN=100000 DAILY_CAP=1000000 MAX_INPUT_CHARS=10000
-.venv/bin/uvicorn main:create_app --factory --port 8000
+# Plan: no network calls, balanced five-item prefix per category
+.venv/bin/python -m evals.groq_baseline
+# Opt in only when you have confirmed the budget; enter the requested count
+.venv/bin/python -m evals.groq_baseline --run
 ```
 
-## 2. Run the golden evals through it (small first!)
-```bash
-export GATEWAY_API_KEY=pick-a-long-random-string
-.venv/bin/python -m evals.run --url http://localhost:8000 --api-key-env GATEWAY_API_KEY \
-  --label "real providers, local machine" --concurrency 2 --max-rpm 20 --limit 20 \
-  --out docs/results/real-first-20
-```
-Then drop `--limit` for the full 161 items.
+This runner uses a local in-process ASGI gateway, no listening public server, one Groq model (`openai/gpt-oss-20b`), memory state, one concurrent request, 5 RPM, 20 maximum provider attempts, zero retries, no fallback or cache, no streaming. Reduce the pilot with `--per-category 1` (four requests); reduce RPM with `--rpm 2`. Results are recorded in `evals/out/groq-*/` including a dataset snapshot, JSON report, markdown report and local traces DB. Review before sharing. Never upload a trace database, keys, or private prompts.
 
-## 3. Judge with a DIFFERENT provider
-Start a second gateway on port 8001 whose `PROVIDER_ORDER` starts with a different provider
-than the one under test, and pass it as the judge (see `docs/EVALS.md`).
+## Review and reproduce without spending quota
 
-## 4. Real routing, cascade and cache (optional, small)
-```bash
-export PROVIDER_ORDER=groq,gemini ROUTING_MODE=complexity CACHE_ENABLED=true
-```
-Look at `x-routing-reason`, `x-cost-estimate-usd` and `x-cache` on each reply. Prices in `core/catalog.py` are placeholders: verify them against the providers' pricing pages before quoting any cost. To measure real routing quality, replace the synthetic tier cassettes in `evals/route_eval.py` with runs against your two models.
+Use `python -m evals.review --status` and `python -m evals.review --reviewer "Your Name" --category classification` (repeat for other categories). A draft score is not an independent human-validated quality claim. Never enter a choice letter after selecting edit: the next prompt expects the corrected answer. Review a varied/held-out sample before interpreting accuracy. Re-score saved responses with `evals.scorers.score` rather than calling a provider again when only labels/scorers change.
 
-## 5. Real embedder for the semantic cache sweep
-`ApiEmbedder` (`core/embed.py`) targets an OpenAI-compatible `/embeddings` endpoint and has never been called here. Wire it into `evals/semantic_eval.py` with your own `EMBED_MODEL` and key, re-run the sweep, and pick the threshold from *your* numbers.
+## Optional advanced runs (not done in this pilot)
 
-## 6. Record a real cassette (so CI can replay it)
-`--record` is not implemented; copy the replies from the saved JSON `results[].response`
-into a cassette with `providers.replay.request_key(messages)` as the key. Review for sensitive text first.
+The older `scripts/run_real_baseline.sh` can use multiple providers and retries; its planner uses placeholder prices and is not a hard bound on attempts. Do not run it as-is for a free-quota single-provider test. Review current model IDs, provider permissions, prices, retries, fallback, output/token limits, and the budget first. Real routing, cascade, multi-provider comparisons, SSE TTFT and API embeddings remain unverified. `ApiEmbedder` is in `core/embed.py`; see `docs/EVALS.md` for evaluation details. Real cassette recording is not implemented; carefully review any saved replies for sensitive content before replay use.
 
 ## Before quoting any number
-Check `label_status` (all drafts until you review them), confirm the date and git SHA in the report,
-and verify prices in `core/catalog.py` against the provider's pricing page.
+
+Report the run date and git SHA (including dirty status), exact model ID, dataset snapshot and label-review fraction, request count, settings, provider-token usage, latency measurement location and method, and whether charging was verified. Prices are not a receipt. Do not extrapolate a small non-random prefix or mock fault experiment to production quality or uptime. Keep the public demo mock-only.

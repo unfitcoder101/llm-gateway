@@ -57,7 +57,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | R48 | The Docker image builds and runs; the default stack and the `replicas` + `grafana` profiles start healthy | `docs/results/docker/smoke-and-chaos.txt`, `multi-replica-compose.txt`, `grafana.txt`, `memory-usage*.txt` (mock providers, local Docker Desktop) | RESULT |
 | R49 | Deployed on Render/Vercel with Upstash Redis, mock-only | [2026-12-24 deployment evidence](results/live-deployment-2026-12-24.md) | LIVE bounded smoke tests on diagnostic and restored main; controlled spoof check passed |
 | R50 | The UI renders correctly in a browser | 36 screenshots in `docs/screenshots/` (headless Chromium, desktop and mobile), console logs in `desktop-console-log.json`; vitest render tests | RESULT (headless Chromium only; no other browser, no real device) |
-| R51 | Anything about real providers (quality, latency, cost, uptime) | none: no real call was ever made | UNVERIFIED |
+| R51 | Local, opt-in Groq pilot: 20/20 HTTP 200, all 20 responses match the deterministic scorers, only one human-reviewed label | [2026-12-24 real pilot](results/groq-pilot-2026-12-24/README.md), baseline.json and public dataset snapshot; offline score reproduction | RESULT (small exploratory, non-random sample; not general quality) |
 
 ## README: measured results
 | # | Claim | Evidence | Status |
@@ -71,7 +71,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | M7 | Routing comparison (synthetic tiers with INVENTED accuracies) | `docs/results/routing-synthetic.md` | RESULT (synthetic) |
 | M8 | Guardrails: 21/32 attacks flagged, 1/26 benign flagged (58 hand-written prompts) | `docs/results/guardrails-eval.md` | RESULT |
 | M9 | Load test against MOCK providers (200 requests per phase, concurrency 10): latency percentiles and the measured time of one failover request. Says nothing about real providers or uptime. | `docs/results/load-test-mock.txt`; command in its header | RESULT (simulated) |
-| M10 | Real-provider latency, uptime and failover time | none: no real call was ever made | UNVERIFIED |
+| M10 | Local Groq pilot p50/p95 476.4/864.7 ms; 2,074 input and 1,485 completion tokens; paid-rate reference estimate $0.00088718 | [real pilot](results/groq-pilot-2026-12-24/README.md) | RESULT (n=20, no real failover, no TTFT, no invoice, no production latency or uptime claim) |
 
 ## docs/INTERVIEW.md
 | # | Claim | Evidence | Status |
@@ -84,7 +84,7 @@ Status: **TEST** = an automated test pins it; **RESULT** = a saved run in `docs/
 | I6 | Public chaos is mock-only; real needs `x-chaos-token`, not CORS-allowed | `tests/test_slice5_mock_chaos_status.py::test_chaos_on_real_provider_needs_token`, `tests/test_slice7_safety.py::test_browser_cannot_send_chaos_token` | TEST |
 | I7 | Tenant is not a Prometheus label | R44 | TEST |
 | I8 | Sliding window replaced the fixed window | R12 | TEST |
-| I9 | "Labels are drafts, routing evidence is synthetic, nothing ran against real providers" | `STATE.md`, R51 | stated limit |
+| I9 | Routing/chaos evidence remains synthetic; the separate local real Groq pilot has 19 draft labels and one reviewed label | `STATE.md`, R51 | stated limit |
 
 ## docs/CONCEPTS.md
 | # | Claim | Evidence | Status |
