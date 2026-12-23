@@ -26,7 +26,7 @@ end
 local oldest = redis.call('ZRANGE', key, 0, 0, 'WITHSCORES')
 return {0, tostring(tonumber(oldest[2]) + window - now)}
 """
-
+          
 # Reserve `amount` from a counter only if it stays within `limit` (0 = unlimited).
 # KEYS[1]=key  ARGV: amount, limit, ttl_s    returns {1|0, used_after_or_current}
 TAKE_LUA = """
