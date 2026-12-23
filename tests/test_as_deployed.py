@@ -69,7 +69,7 @@ def test_render_yaml_defaults_are_the_safe_ones(monkeypatch):
     assert kinds["groq"] == "real" and kinds["mock-a"] == "mock"      # real ones exist (keys set) but are locked
 
 
-ADMIN_ROUTES = [("GET", "/trace/d-1"), ("GET", "/runs"), ("GET", "/runs/r1"), ("GET", "/runs/r1/diagnosis"),
+ADMIN_ROUTES = [("GET", "/admin/proxy-diagnostics"), ("GET", "/trace/d-1"), ("GET", "/runs"), ("GET", "/runs/r1"), ("GET", "/runs/r1/diagnosis"),
                 ("POST", "/runs/r1/events"), ("GET", "/rollouts"), ("POST", "/rollouts/demo-json")]
 
 
@@ -91,7 +91,7 @@ def test_route_inventory_has_no_unexpected_endpoint_and_no_eval_endpoint(monkeyp
               ("POST", "/chaos/{provider}"), ("POST", "/v1/chat/completions"), ("POST", "/demo/agent-run"),
               ("POST", "/demo/canary"), ("GET", "/public/canary"), ("GET", "/demo/options"),
               ("GET", "/public/runs"), ("GET", "/public/runs/{run_id}")}
-    protected = {("GET", "/trace/{request_id}"), ("GET", "/runs"), ("GET", "/runs/{run_id}"),
+    protected = {("GET", "/admin/proxy-diagnostics"), ("GET", "/trace/{request_id}"), ("GET", "/runs"), ("GET", "/runs/{run_id}"),
                  ("GET", "/runs/{run_id}/diagnosis"), ("POST", "/runs/{run_id}/events"), ("GET", "/rollouts"),
                  ("POST", "/rollouts/{name}")}
     docs = {(m, p) for m, p in got if p in ("/docs", "/redoc", "/openapi.json", "/docs/oauth2-redirect")}
