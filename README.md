@@ -14,7 +14,7 @@ failure into a regression test.
 
 Deployed on Vercel (React), Render (Docker/FastAPI) and Upstash (Redis). Try a normal mock request, set `mock-a` to FAIL, send again to see failover, then restore OK and wait for the recovery probe. The Agent Runs tab compares protections on/off; Platform includes a simulated prompt canary and saved evaluation results.
 
-On 2026-12-24, all 11 post-deployment checks passed on the diagnostic deployment, including streaming, CORS, Redis connectivity, unauthorized access rejection and HTTP 429 after a bounded burst. Live browser checks exercised failover, breaker recovery, a simulated agent outage and prompt rollback. See [deployment evidence](docs/results/live-deployment-2026-12-24.md). The free backend may need time to wake from idle. This is a shared public mock demo: do not submit private prompts or sensitive tenant/feature labels.
+On 2026-12-24, all 11 post-deployment checks passed on both the diagnostic and restored main deployments, including streaming, CORS, Redis connectivity, unauthorized access rejection and HTTP 429 after a bounded burst. The exhausted request allowance remained zero for normal, forged single-address and forged two-address forwarded headers. [CI for the verified main commit](https://github.com/unfitcoder101/llm-gateway/actions/runs/51425753631) passed backend, replay eval, frontend and Docker jobs. Live browser checks exercised failover, breaker recovery, a simulated agent outage and prompt rollback. See [deployment evidence](docs/results/live-deployment-2026-12-24.md). The free backend may need time to wake from idle. This is a shared public mock demo: do not submit private prompts or sensitive tenant/feature labels.
 
 <table>
 <tr>
@@ -119,7 +119,7 @@ Circuit breaker (ratio over a count window, half-open probes), retries with back
 - Threat model: `docs/THREAT-MODEL.md`.
 
 ## Known limitations
-- **Still unverified:** real-provider quality, latency, cost and uptime; the latest GitHub Actions run; and sustained live load or uptime. The public mock deployment and bounded checks are documented above. A final spoofed-header check on the restored main deployment is pending. Free-tier resources and ephemeral trace storage limit the demo.
+- **Still unverified:** real-provider quality, latency, cost and uptime, and sustained live load or uptime. The public mock deployment, bounded checks and controlled forwarded-header tests are documented above. Proxy topology can change and must be re-verified. Free-tier resources and ephemeral trace storage limit the demo.
 - Browser checks used headless Chromium only (two widths); other browsers and real devices were not tried. Grafana was queried through its API, not looked at by a person.
 - Golden-set labels are all `draft` until a human reviews them (`python -m evals.review`); the judge is not calibrated against humans beyond a 14-item file.
 - Routing and cascade evidence is synthetic (assumed tier accuracies). The API embedder was never exercised (needs a key).
