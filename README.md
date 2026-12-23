@@ -1,4 +1,4 @@
-# Self-Healing LLM Gateway
+# Self-Healing LLM Gateway              
 
 **An observability and reliability layer for LLM agents.** It routes and protects LLM calls, traces a
 multi-step agent run, finds the **first** step that went wrong, recovers where it can, and turns the
@@ -100,10 +100,10 @@ One request timed alone while mock-a had just started failing: HTTP 200, served 
 **Eval harness** on a synthetic replay cassette: 88.8% overall (n=161); it proves the harness and the regression gate work, not any model's quality.
 **Routing, cache, guardrails, experiments, multi-replica:** `docs/ROUTING-CACHE.md`, `docs/EXPERIMENTS.md`, `docs/results/guardrails-eval.md`, `docs/MULTI-REPLICA.md`. Headlines: no threshold makes the trigram semantic cache safe; even a real embedder reused ~13% of near-miss pairs at 0.9; a 20% retry budget cut retry amplification from 4.0x to about 1.4x (`docs/EXPERIMENTS.md`); checking a canary after every request at alpha 0.05 wrongly rolled back about a quarter of identical variants, so the default alpha is now 0.001.
 
-## Reliability mechanisms
+## Reliability mechanisms      
 Circuit breaker (ratio over a count window, half-open probes), retries with backoff and jitter, retry budget, hedging with a budget, concurrency limits with shedding, atomic Redis primitives with identical in-memory twins, idempotency keys, request coalescing, tenant budgets in micro-USD, SSE commit-point rule. Tested with unit tests, Hypothesis property tests, a real-socket disconnect test, real-Redis tests and mutation testing (mutmut 97.2% on the breaker, limiter and failover loop, `docs/results/mutation.md`).
 
-## Security model
+## Security model      
 - Keys and tokens are read only from environment variables; `.env` is never committed or printed (`scripts/secret_scan.py` runs in CI).
 - Public callers reach **mock providers only**, including for streaming. Real providers and `tools` need `Authorization: Bearer GATEWAY_API_KEY` **and** `DEMO_USE_REAL_PROVIDERS=true`.
 - Trace, run, rollout and admin endpoints need an admin token or a tenant key; another tenant's data looks like "not found". The public demo exposes only sanitized mock data.
