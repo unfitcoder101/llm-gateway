@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from core.proxy_diagnostics import router
+from core.proxy_diagnostics import register_proxy_diagnostics
 
 
 def make_client(admin_token=""):
@@ -14,8 +14,14 @@ def make_client(admin_token=""):
         admin_token=admin_token, tenant_keys={"alice": "tenant-key"},
         trust_proxy_headers=True, proxy_hops=2,
     )
-    app.include_router(router)
+    register_proxy_diagnostics(app)
     return TestClient(app)
+
+
+def test_proxy_route_is_visible_to_inventory():
+    c = make_client()
+    routes = {(m, r.path) for r in c.app.routes if hasattr(r, "methods") for m in r.methods}
+    assert ("GET", "/admin/proxy-diagnostics") in routes
 
 
 def test_proxy_diagnostics_requires_admin():
