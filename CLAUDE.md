@@ -1,11 +1,11 @@
-# Rules for this repo
+# Rules for this repo                                          
 - Never commit .env or any secret. Read keys only from environment variables.
 - The mock provider must always be labelled "mock" in code, UI and docs.
 - Never invent numbers (latency, uptime, failover time). Only report measured values,
-  and call chaos results "simulated".
+  and call chaos results "simulated".        
 - Keep core logic in small, readable, commented modules:
   core/headers.py, core/failover.py, core/breaker.py
-  (the owner must be able to explain and rewrite them from memory).
+  (the owner must be able to explain and rewrite them from memory).        
 - Keep Docker services small (Mac with limited resources).
 - After every slice: run tests, commit, and append to LEARN.md.
 - Disk is tight (about 7 GB free at the start): keep Docker images small (slim/alpine),
